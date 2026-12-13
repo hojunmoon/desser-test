@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="style.css?v=9">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <script src="ga.js?v=1" async></script>
+<script src="avatar.js?v=1"></script>
+<script src="profile.js?v=1"></script>
 </head>
 <body>
 <style>
@@ -126,6 +128,10 @@ if(!skip){
 .grid h3{font-size:17px;margin-bottom:3px;letter-spacing:-.02em}
 .grid p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
 .badge{display:inline-block;font-size:11px;font-weight:800;background:var(--brand);color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.02em}
+.mc{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:14px;align-items:center;margin-top:14px;background:var(--card);border-radius:22px;padding:12px 14px;color:var(--ink);text-decoration:none;box-shadow:var(--sh)}
+.mc svg{display:block;border-radius:16px}
+.mc b{font-size:17px}.mc p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.ar2{color:var(--mute);font-size:22px;font-weight:600}
 .ft{display:grid;gap:6px;justify-items:center}
 .ft b{color:var(--ink);font-size:15px}
 @media (min-width:760px){
@@ -162,7 +168,7 @@ if(!skip){
 }
 @media (min-width:1100px){.bn a{flex-basis:calc(33.333% - 8px)}}
 </style>
-<nav class="top"><a href="index.html">몽글테스트</a><a class="tl" href="contact.html">쪽지 보내기</a></nav>
+<nav class="top"><a href="index.html">몽글테스트</a><a class="tl" href="card.html" id="myc">내 카드</a></nav>
 <div id="home">
 <section class="hx">
  <div><p class="pill">무료 · 로그인 없이 · 1분부터</p><h1>오늘, 나를 알아보는<br><em>가장 가벼운 방법</em></h1><p class="lead">귀여운 1분 테스트부터 성격 검사, 사주, 매일 바뀌는 두뇌 게임까지 한곳에 모았어요.</p>
@@ -174,6 +180,7 @@ if(!skip){
  <a href="word.html" style="background:#5b3fd6"><span class="dt">매일 랭킹</span><div><h3>오늘의 단어</h3><p>유사도로 비밀 단어 맞히기</p></div><span id="dgw"></span></a>
  <a href="sudoku.html" style="background:#1f8a8a"><span class="dt">매일 랭킹</span><div><h3>스도쿠 대결</h3><p>모두 같은 문제, 누가 빠를까</p></div><span id="dgs"></span></a>
 </div>
+<a class="mc" href="card.html"><span id="mcav"></span><div><b id="mct">내 몽글 카드 만들기</b><p id="mcp">캐릭터를 꾸미면 랭킹에 함께 올라가요</p></div><span class="ar2">›</span></a>
 <div class="sec"><h2>카테고리</h2><small>눌러서 들어가 보세요</small></div>
 <div class="cb" id="cb"></div>
 <div class="sec"><h2>지금 많이 하는 것</h2></div>
@@ -252,7 +259,8 @@ const items=id=>L.filter(x=>(x.cat||'cute')===id);
 $('cb').innerHTML=C.map(c=>{const ci=CI[c.id]||{c:'#555',ic:[],t:''},it=items(c.id),ic=ci.ic.slice(0,4);return `<a href="#${c.id}" style="background:${ci.c}"><div class="tp"><div class="ic">${ic.map(k=>`<span>${I[k]||''}</span>`).join('')}</div><small>${it.length}개</small></div><div><h2>${c.n}</h2><p>${c.d}</p></div><span class="ar" aria-hidden="true">›</span></a>`}).join('');
 $('nT').textContent=L.length+'개';
 {const k=new Date(Date.now()+9*3600e3);$('today').textContent=`${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 문제`;}
-$('dgw').innerHTML=I.abc||'';$('dgs').innerHTML=I.grid||'';
+$('dgw').innerHTML=I.abc||'';
+{const P=(typeof MP!=='undefined')?MP.get():{},c=P.a||'1072';$('mcav').innerHTML=AV.svg(c,64);if(P.n){$('mct').textContent=P.n+'의 몽글 카드';$('mcp').textContent='결과 '+Object.keys(P.r||{}).length+'개 모음 · 눌러서 꾸미기'}}$('dgs').innerHTML=I.grid||'';
 $('art').innerHTML=[['#ff5c8a','mac'],['#3f51b5','tiles'],['#1c1714','seal'],['#ffb547','bag'],['#2a9d8f','ennea'],['#5b3fd6','abc']].map(([c,k])=>`<span style="background:${c}">${I[k]||''}</span>`).join('');
 const route=()=>{const h=location.hash.slice(1),c=C.find(x=>x.id===h);
  if(!c){$('home').hidden=false;$('catv').hidden=true;return}

@@ -10,6 +10,7 @@ function nickOk(n) {
   const s = n.toLowerCase().replace(/[0-9_]/g, '');
   return !NICK_BAD.some(w => s.includes(w));
 }
+function av(a) { a = String(a || ''); return /^[0-9a-z]{4}$/.test(a) ? a : ''; }
 function clean(v, n) { return String(v || '').replace(/[<>]/g, '').trim().slice(0, n); }
 
 function doGet(e) {
@@ -17,14 +18,14 @@ function doGet(e) {
     const wd = Number(e.parameter.date);
     const rows = tab('word').getDataRange().getValues()
       .filter(r => Number(r[1]) === wd)
-      .map(r => ({ n: String(r[2]), g: Number(r[3]), s: Number(r[4]) }))
+      .map(r => ({ n: String(r[2]), g: Number(r[3]), s: Number(r[4]), a: String(r[5] || '') }))
       .sort((a, b) => a.g - b.g || a.s - b.s).slice(0, 50);
     return out(rows);
   }
   const d = Number(e.parameter.date), l = Number(e.parameter.level);
   const rows = tab('scores').getDataRange().getValues()
     .filter(r => Number(r[1]) === d && Number(r[2]) === l)
-    .map(r => ({ n: String(r[3]), s: Number(r[4]), m: Number(r[5]), h: Number(r[6]) }))
+    .map(r => ({ n: String(r[3]), s: Number(r[4]), m: Number(r[5]), h: Number(r[6]), a: String(r[7] || '') }))
     .sort((a, b) => a.s - b.s).slice(0, 50);
   return out(rows);
 }
@@ -39,7 +40,7 @@ function score(b) {
   const name = clean(b.n, 12).replace(/["'&]/g, '');
   const d = Number(b.d), l = Number(b.l), s = Number(b.s);
   if (!nickOk(name) || !(l >= 0 && l <= 2) || !(s >= MIN_SEC[l] && s < 36000) || !/^\d{8}$/.test(String(b.d))) return out({ ok: false });
-  tab('scores').appendRow([new Date(), d, l, name, s, Number(b.m) || 0, Number(b.h) || 0]);
+  tab('scores').appendRow([new Date(), d, l, name, s, Number(b.m) || 0, Number(b.h) || 0, av(b.a)]);
   return out({ ok: true });
 }
 
@@ -47,7 +48,7 @@ function word(b) {
   const name = clean(b.n, 12).replace(/["'&]/g, '');
   const d = Number(b.d), g = Number(b.g), s = Number(b.s);
   if (!nickOk(name) || !/^\d{8}$/.test(String(b.d)) || !(g >= 1 && g <= 2000) || !(s >= 5 && s < 86400)) return out({ ok: false });
-  tab('word').appendRow([new Date(), d, name, g, s]);
+  tab('word').appendRow([new Date(), d, name, g, s, av(b.a)]);
   return out({ ok: true });
 }
 

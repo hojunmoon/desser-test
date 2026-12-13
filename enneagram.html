@@ -52,6 +52,7 @@
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
 <script src="share.js?v=1"></script>
+<script src="profile.js?v=1"></script>
 <script src="likert.js?v=6"></script>
 <script>
 {
@@ -87,7 +88,7 @@ const show=(sc)=>{ // sc: 9개 점수(0~100)
 };
 const m=location.hash.match(/^#r-(\d+(?:-\d+){8})$/);
 if(m)show(m[1].split('-').map(Number));
-$('goBtn').onclick=()=>{$('intro').style.display='none';$('lk').style.display='block';runLikert({key:'enn',items,per:9,onDone:a=>{const s=new Array(9).fill(0);items.forEach((it,i)=>s[it.ty]+=a[i]-1);show(s.map(v=>Math.round(v/20*100)))}})};
+$('goBtn').onclick=()=>{$('intro').style.display='none';$('lk').style.display='block';runLikert({key:'enn',items,per:9,onDone:a=>{const s=new Array(9).fill(0);items.forEach((it,i)=>s[it.ty]+=a[i]-1);const sc=s.map(v=>Math.round(v/20*100)),tp=sc.indexOf(Math.max(...sc));if(typeof MP!=='undefined')MP.rec('ennea','에니어그램',`${tp+1}번 ${E[tp].n}`);show(sc)}})};
 const L=[['mbti-quick.html','5분 성격유형 약식 검사','#7b6cf0'],['mbti.html','성격유형 정밀 검사','#3f51b5'],['saju.html','내 사주 풀어보기','#5b4bdb'],['index.html','처음으로','#ff6f9c']];
 $('more').innerHTML=L.map(x=>`<a href="${x[0]}" style="background:${x[2]}">${x[1]}</a>`).join('');
 }

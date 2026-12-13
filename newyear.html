@@ -93,6 +93,7 @@ select{width:100%;font:inherit;font-size:16px;min-height:50px;border-radius:10px
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
 <script src="saju-calc.js?v=6"></script>
+<script src="profile.js?v=1"></script>
 <script src="share.js?v=1"></script>
 <script>
 {
@@ -127,7 +128,7 @@ $('y').innerHTML=opt(1930,2026,i=>i+'년');$('y').value='1997';$('m').innerHTML=
 const fillD=()=>{const n=new Date(+$('y').value,+$('m').value,0).getDate(),v=+$('d').value||1;$('d').innerHTML=opt(1,n,i=>i+'일');$('d').value=Math.min(v,n)};fillD();$('y').onchange=fillD;$('m').onchange=fillD;
 $('go').onclick=()=>{const y=+$('y').value,m=+$('m').value,d=+$('d').value,r=saju(y,m,d,null,0,0),ds=r.day[0],g=tg(ds,3),zi=r.year[1];
  $('me').innerHTML=`<div class="zh"><span class="big">${STH[ds]}</span><div><h3>${NM[ds]} 일간 · ${Z[zi][1]}띠</h3><p>2027년 정미년은 나에게 <b style="color:#a4161a">${TG[g]}</b>의 해</p></div></div><p style="margin:0">${Y27[g]}</p><div class="ln"><div><b>${Z[zi][1]}띠의 한 해</b>${Z[zi][3]} — ${Z[zi][5]}</div></div><div class="lk"><span>행운의 색 · ${Z[zi][8]}</span><span>행운의 숫자 · ${Z[zi][9]}</span></div>`;
- $('me').style.display='block';show(zi)};
+ $('me').style.display='block';show(zi);if(typeof MP!=='undefined'){MP.rec('zodiac','띠',Z[zi][1]+'띠');MP.rec('ny27','2027년',TG[g]+'의 해')}};
 const h=location.hash.match(/^#z(\d{1,2})$/);if(h&&Z[+h[1]])show(+h[1]);
 }
 </script>

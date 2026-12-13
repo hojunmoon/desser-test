@@ -19,5 +19,5 @@ function mbPage(full){
  };
  const m=location.hash.match(/^#([EI][SN][TF][JP])-(\d+)-(\d+)-(\d+)-(\d+)$/);
  if(m){show([m[2],m[3],m[4],m[5]].map(Number));return}
- $('goBtn').onclick=()=>{$('intro').style.display='none';$('lk').style.display='block';runLikert({key:full?'mbf':'mbq',items,per:full?8:7,onDone:a=>show(mbScore(items,a))})};
+ $('goBtn').onclick=()=>{$('intro').style.display='none';$('lk').style.display='block';runLikert({key:full?'mbf':'mbq',items,per:full?8:7,onDone:a=>{const p=mbScore(items,a),ty=mbType(p);if(typeof MP!=='undefined')MP.rec('mbti','성격유형',ty+' '+MB_T[ty].n);show(p)}})};
 }

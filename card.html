@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 몽글 카드 | 몽글테스트</title>
+<meta name="claude:search" content="닉네임과 몽글이 캐릭터(몸 색, 표정, 소품, 배경)를 꾸며 나만의 프로필 카드를 만드는 페이지입니다. 지금까지 받은 테스트 결과와 두뇌 게임 연속 참여 기록이 카드에 모이고, 랭킹에 기록을 올리면 꾸민 캐릭터가 함께 표시됩니다. 카드를 이미지로 저장할 수 있는 모바일 화면입니다.">
+<meta name="description" content="닉네임과 몽글이 캐릭터를 꾸며 나만의 카드를 만들어 보세요. 테스트 결과와 연속 참여 기록이 모이고, 랭킹에도 내 캐릭터가 올라가요.">
+<link rel="canonical" href="https://mongletest.com/card.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="내 몽글 카드 | 몽글테스트">
+<meta property="og:description" content="몽글이 캐릭터를 꾸며 나만의 카드를 만들고, 랭킹에 올려 보세요.">
+<meta property="og:url" content="https://mongletest.com/card.html">
+<meta property="og:image" content="https://mongletest.com/og/home.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+.pc{background:var(--card);border-radius:28px;box-shadow:var(--sh);overflow:hidden}
+.pc .bgx{display:flex;justify-content:center;padding:26px 0 18px;transition:background .2s}
+.pc .bgx svg{filter:drop-shadow(0 10px 16px rgba(0,0,0,.14))}
+.pc .bd{padding:18px 20px 22px;text-align:center}
+.pc h1{font-size:30px}
+.pc .ttl{display:inline-block;margin-top:8px;background:var(--tint);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700}
+.pc .stt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.pc .stt div{background:var(--soft);border-radius:14px;padding:10px;font-size:12px;color:var(--mute)}
+.pc .stt b{display:block;font-size:18px;color:var(--ink)}
+.pc ul{list-style:none;padding:0;margin:14px 0 0;text-align:left;display:grid;gap:6px}
+.pc li{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:14px}
+.pc li span{color:var(--mute)}
+.pc li b{text-align:right}
+.pc .none{font-size:14px;color:var(--mute);margin-top:12px}
+.ed{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:22px 18px;margin-top:14px}
+.ed h2{font-size:19px;margin:20px 0 10px}
+.ed h2:first-child{margin-top:0}
+.nk{display:flex;gap:8px}
+.nk input{flex:1;font:inherit;font-size:17px;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--page);color:var(--ink)}
+.nk input:focus{outline:none;border-color:var(--bg)}
+#nmsg{font-size:13px;color:#d64545;min-height:18px;margin:6px 2px 0}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sw button{min-height:0;aspect-ratio:1;border-radius:14px;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw button.on{border-color:var(--ink)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:42px;padding:0 14px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px;border:2px solid transparent}
+.ch button.on{background:var(--ink);color:var(--page)}
+select{width:100%;font:inherit;font-size:16px;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--page);color:var(--ink);padding:0 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.row2 button{font-weight:800}
+.sv{background:var(--bg);color:#fff}
+.rn{background:var(--soft);color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media (min-width:760px){.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}.lay .pc{position:sticky;top:70px}.ed{margin-top:0}}
+</style>
+<script src="ga.js?v=1" async></script>
+</head>
+<body style="--bg:#ff5c8a;--dk:#d6336c">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a><a class="tl" href="index.html">처음으로</a></nav>
+<div class="lay">
+<section class="pc" id="pc" aria-live="polite"></section>
+<section class="ed">
+ <h2>닉네임</h2>
+ <div class="nk"><input id="nm" maxlength="12" placeholder="2~12자" autocomplete="nickname"></div>
+ <p id="nmsg" role="alert"></p>
+ <h2>몸 색</h2><div class="sw" id="sb"></div>
+ <h2>표정</h2><div class="ch" id="sf"></div>
+ <h2>소품</h2><div class="ch" id="si"></div>
+ <h2>배경</h2><div class="sw" id="sg"></div>
+ <h2>대표 칭호</h2><select id="tt"></select>
+ <div class="row2"><button class="rn" id="rnd" type="button">랜덤으로 꾸미기</button><button class="sv" id="save" type="button">카드 저장하기</button></div>
+ <div class="acts"><button class="again" id="img" type="button">카드 이미지로 저장</button></div>
+ <p id="toast" class="note" role="status"></p>
+ <p class="note">카드는 이 기기에만 저장돼요. 스도쿠나 오늘의 단어 랭킹에 기록을 올리면 꾸민 캐릭터와 닉네임이 함께 표시돼요. 다른 기기에서는 다시 꾸며야 해요.</p>
+</section>
+</div>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>내 몽글 카드는요</h2>
+ <p>몽글테스트에서 받은 결과가 하나씩 카드에 모여요. 성격유형 검사, 에니어그램, 사주, 신년운세, 귀여운 테스트 결과가 자동으로 기록되고, 오늘의 단어와 스도쿠를 매일 풀면 연속 참여 기록도 쌓여요.</p>
+ <p>대표 칭호로 가장 마음에 드는 결과를 골라 카드에 걸어 보세요. 완성한 카드는 이미지로 저장해 인스타 스토리나 카톡 프로필에 올릴 수 있어요.</p>
+ <h3>더 채워 보세요</h3>
+ <div class="more"><a href="mbti-quick.html" style="background:#5a4fcf">5분 성격유형 검사</a><a href="word.html" style="background:#5b3fd6">오늘의 단어</a><a href="sudoku.html" style="background:#1f8a8a">스도쿠 대결</a><a href="saju.html" style="background:#1c1714">내 사주 풀어보기</a></div>
+</section>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<script src="nick.js?v=1"></script>
+<script src="avatar.js?v=1"></script>
+<script src="profile.js?v=1"></script>
+<script src="share.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=MP.get(),A=AV.dec(P.a||'0000');let nick=P.n||'';try{nick=nick||localStorage.getItem('nick')||''}catch(e){}
+$('nm').value=nick;
+const R=()=>Object.entries(P.r||{}).sort((a,b)=>b[1].t-a[1].t);
+const st=g=>{const s=(P.s||{})[g];if(!s)return 0;const y=new Date(Date.now()+9*3600e3-864e5).toISOString().slice(0,10).replace(/-/g,'');return(s.last===MP.day()||s.last===y)?s.n:0};
+function card(){
+ const code=AV.enc(A),nm=$('nm').value.trim()||'이름 없는 몽글이',rs=R(),t=(P.r||{})[$('tt').value];
+ $('pc').innerHTML=`<div class="bgx" style="background:${AV.bg[A.g]}">${AV.svg(code,170)}</div><div class="bd"><h1>${esc(nm)}</h1>${t?`<span class="ttl">${esc(t.v)}</span>`:''}<div class="stt"><div>오늘의 단어 연속<b>${st('word')}일</b></div><div>스도쿠 연속<b>${st('sudoku')}일</b></div></div>${rs.length?`<ul>${rs.slice(0,8).map(([k,x])=>`<li><span>${esc(x.l)}</span><b>${esc(x.v)}</b></li>`).join('')}</ul>`:'<p class="none">아직 모은 결과가 없어요. 테스트를 하면 여기에 쌓여요!</p>'}</div>`;
+ [...$('sb').children].forEach((b,i)=>b.classList.toggle('on',i===A.b));[...$('sg').children].forEach((b,i)=>b.classList.toggle('on',i===A.g));
+ [...$('sf').children].forEach((b,i)=>b.classList.toggle('on',i===A.f));[...$('si').children].forEach((b,i)=>b.classList.toggle('on',i===A.i));
+}
+$('sb').innerHTML=AV.body.map((c,i)=>`<button type="button" data-i="${i}" style="background:${c}" aria-label="몸 색 ${i+1}"></button>`).join('');
+$('sg').innerHTML=AV.bg.map((c,i)=>`<button type="button" data-i="${i}" style="background:${c}" aria-label="배경 ${AV.bgs[i]}"></button>`).join('');
+$('sf').innerHTML=AV.faces.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
+$('si').innerHTML=AV.items.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
+const pick=(id,key)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;A[key]=+b.dataset.i;card()};
+pick('sb','b');pick('sg','g');pick('sf','f');pick('si','i');
+$('tt').innerHTML='<option value="">칭호 없음</option>'+R().map(([k,x])=>`<option value="${esc(k)}">${esc(x.l)} · ${esc(x.v)}</option>`).join('');
+$('tt').value=P.tt&&(P.r||{})[P.tt]?P.tt:'';$('tt').onchange=card;$('nm').oninput=()=>{$('nmsg').textContent='';card()};
+$('rnd').onclick=()=>{A={b:Math.random()*AV.body.length|0,f:Math.random()*AV.faces.length|0,i:Math.random()*AV.items.length|0,g:Math.random()*AV.bg.length|0};card()};
+$('save').onclick=()=>{const n=$('nm').value.trim();const bad=nickCheck(n);if(bad){$('nmsg').textContent=bad;$('nm').focus();return}
+ P=MP.get();P.a=AV.enc(A);P.n=n;P.tt=$('tt').value;MP.set(P);try{localStorage.setItem('nick',n)}catch(e){}$('toast').textContent='카드를 저장했어요! 랭킹에 기록을 올리면 이 캐릭터가 함께 보여요.'};
+$('img').onclick=()=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const nm=$('nm').value.trim()||'이름 없는 몽글이',t=(P.r||{})[$('tt').value],rs=R().slice(0,5);
+ x.fillStyle=AV.bg[A.g];x.fillRect(0,0,W,H);x.fillStyle='#ffffff';const r=60,X=80,Y=520,w=W-160,h=H-600;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill();
+ const img=new Image();img.onload=()=>{x.drawImage(img,W/2-300,80,600,533);const F='"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';x.textAlign='center';x.fillStyle='#121216';x.font=`800 76px ${F}`;x.fillText(nm,W/2,Y+130);
+  let y=Y+200;if(t){x.font=`700 40px ${F}`;x.fillStyle='#ff5c8a';x.fillText(t.v,W/2,y);y+=70}
+  x.font=`600 34px ${F}`;x.fillStyle='#6c6c78';x.fillText(`오늘의 단어 ${st('word')}일 연속 · 스도쿠 ${st('sudoku')}일 연속`,W/2,y);y+=70;
+  x.textAlign='left';rs.forEach(([k,o])=>{x.fillStyle='#f2f2f5';x.beginPath();x.roundRect?x.roundRect(X+40,y-46,w-80,66,18):x.rect(X+40,y-46,w-80,66);x.fill();x.fillStyle='#6c6c78';x.font=`600 30px ${F}`;x.fillText(o.l,X+70,y);x.fillStyle='#121216';x.font=`800 32px ${F}`;x.textAlign='right';x.fillText(o.v,X+w-70,y);x.textAlign='left';y+=84});
+  x.textAlign='center';x.fillStyle='#ff5c8a';x.font=`800 34px ${F}`;x.fillText('mongletest.com',W/2,H-70);
+  cv.toBlob(async b=>{const f=new File([b],'mongle-card.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}
+   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mongle-card.png';document.body.appendChild(a);a.click();a.remove();$('toast').textContent='이미지를 저장했어요.'},'image/png')};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(AV.svg(AV.enc(A),600))};
+card();
+}
+</script>
+</body>
+</html>

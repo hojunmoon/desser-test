@@ -60,6 +60,8 @@ tr.hit td{background:color-mix(in srgb,#2fb36d 16%,transparent);font-weight:700}
 .rkb h2 small{font-size:13px;color:var(--mute);font-weight:600}
 .rkb ol{list-style:none;padding:0;margin:10px 0 0}
 .rkb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.rkb .who{display:flex;align-items:center;gap:8px}.rkb .who svg{flex:none;border-radius:8px}
+.rkb li{align-items:center}
 .rkb li .no{color:var(--mute);font-weight:700;text-align:center}
 .rkb li.me{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px}
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
@@ -97,6 +99,8 @@ tr.hit td{background:color-mix(in srgb,#2fb36d 16%,transparent);font-weight:700}
 <script src="config.js?v=2"></script>
 <script src="share.js?v=1"></script>
 <script src="nick.js?v=1"></script>
+<script src="avatar.js?v=1"></script>
+<script src="profile.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id),API=window.MONGLE_API||'';
@@ -123,20 +127,20 @@ function showEnd(){
   (can?`<div style="text-align:left;margin-top:16px"><label for="nm" style="font-size:14px;font-weight:600">랭킹에 올릴 닉네임 (12자까지)</label><input id="nm" maxlength="12"><button class="share" id="reg" style="width:100%">랭킹 등록하기</button></div>`:'')+
   `<div class="acts"><button class="again" id="sh">${G.done?'기록 자랑하기':'친구에게 보내기'}</button></div><div id="toast" role="status"></div><p style="font-size:13px">다음 문제는 내일 0시(한국 시간)에 열려요.</p>`;
  $('win').style.display='block';$('q').disabled=true;$('sb').disabled=true;
- if(can){try{$('nm').value=localStorage.getItem('nick')||''}catch(e){}$('reg').onclick=async()=>{const n=$('nm').value.trim();const bad=nickCheck(n);if(bad){$('toast').textContent=bad;return $('nm').focus()}try{localStorage.setItem('nick',n)}catch(e){}$('reg').disabled=true;$('reg').textContent='등록 중…';
-  try{await fetch(API,{method:'POST',body:JSON.stringify({t:'word',d:D,n,g:G.g.length,s:sec})});G.sent=1;save();showEnd();$('toast').textContent='랭킹에 등록했어요!';loadRank()}catch(e){$('toast').textContent='등록하지 못했어요.';$('reg').disabled=false;$('reg').textContent='랭킹 등록하기'}}}
+ if(can){try{$('nm').value=localStorage.getItem('nick')||''}catch(e){}$('nm').insertAdjacentHTML('afterend','<p style="font-size:13px;margin:0 0 8px"><a href="card.html">내 몽글 카드</a>에서 꾸민 캐릭터가 랭킹에 함께 보여요.</p>');$('reg').onclick=async()=>{const n=$('nm').value.trim();const bad=nickCheck(n);if(bad){$('toast').textContent=bad;return $('nm').focus()}try{localStorage.setItem('nick',n)}catch(e){}$('reg').disabled=true;$('reg').textContent='등록 중…';
+  try{await fetch(API,{method:'POST',body:JSON.stringify({t:'word',d:D,n,g:G.g.length,s:sec,a:(typeof MP!=='undefined'&&MP.get().a)||''})});G.sent=1;save();showEnd();$('toast').textContent='랭킹에 등록했어요!';loadRank()}catch(e){$('toast').textContent='등록하지 못했어요.';$('reg').disabled=false;$('reg').textContent='랭킹 등록하기'}}}
  $('sh').onclick=async()=>{try{await shareText(G.done?`오늘의 단어 ${G.g.length}번 만에 맞힘 🔤 너는 몇 번? ${location.origin+location.pathname}`:`오늘의 단어 너무 어렵다… 너는 맞힐 수 있어? ${location.origin+location.pathname}`);$('toast').textContent='복사했어요.'}catch(e){$('toast').textContent='복사가 막혀 있어요.'}};
 }
 async function loadRank(){$('rkD').textContent=DL;if(!API){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹판을 준비하고 있어요.</li>';return}
  try{const a=await(await fetch(`${API}?game=word&date=${D}`)).json();let me='';try{me=localStorage.getItem('nick')||''}catch(e){}
-  $('rkL').innerHTML=a.length?a.slice(0,20).map((x,i)=>`<li class="${x.n===me?'me':''}"><span class="no">${i+1}</span><span>${esc(x.n)}</span><b>${+x.g}번 · ${(+x.s/60|0)}:${String(+x.s%60).padStart(2,'0')}</b></li>`).join(''):'<li class="empty" style="display:block">아직 맞힌 사람이 없어요. 첫 번째가 되어 보세요!</li>'}
+  $('rkL').innerHTML=a.length?a.slice(0,20).map((x,i)=>`<li class="${x.n===me?'me':''}"><span class="no">${i+1}</span><span class="who">${AV.ok(x.a)?AV.svg(x.a,30):''}${esc(x.n)}</span><b>${+x.g}번 · ${(+x.s/60|0)}:${String(+x.s%60).padStart(2,'0')}</b></li>`).join(''):'<li class="empty" style="display:block">아직 맞힌 사람이 없어요. 첫 번째가 되어 보세요!</li>'}
  catch(e){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹을 불러오지 못했어요.</li>'}}
 $('f').onsubmit=e=>{e.preventDefault();const w=$('q').value.trim().replace(/\s+/g,'');$('q').value='';$('msg').className='';
  if(!w)return;const i=M.get(w);
  if(i===undefined){$('msg').className='bad';$('msg').textContent=`'${w}'은(는) 사전에 없는 단어예요. 다른 명사로 시도해 보세요.`;return}
  if(G.g.some(g=>g.i===i)){$('msg').textContent=`'${w}'은(는) 이미 넣은 단어예요.`;return}
  if(!G.t0)G.t0=Date.now();G.g.push({w,i});$('msg').textContent='';
- if(R[i]===1){G.done=1;G.t=Date.now()}save();draw();$('q').focus()};
+ if(R[i]===1){G.done=1;G.t=Date.now();if(typeof MP!=='undefined')MP.streak('word')}save();draw();$('q').focus()};
 let arm=0;$('gu').onclick=()=>{if(!S)return;if(!arm){arm=1;$('gu').textContent='정말 포기할까요? 한 번 더 누르면 정답 공개';setTimeout(()=>{arm=0;$('gu').textContent='포기하고 정답 보기'},4000);return}G.gave=1;G.t=Date.now();save();draw()};
 (async()=>{loadRank();
  try{const [v,d]=await Promise.all([fetch('kword/vocab.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`kword/${D}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})]);

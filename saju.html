@@ -181,6 +181,7 @@ h1,h2,h3,.jua{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:0
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
 
+<script src="profile.js?v=1"></script>
 <script src="share.js?v=1"></script>
 <script src="saju-calc.js?v=6"></script>
 <script>
@@ -255,7 +256,7 @@ const show=(y,m,d,h,mi,adj,sex)=>{
  $('res').style.display='block';$('toast').textContent='';$('res').scrollIntoView({behavior:'smooth'});
  const q=`${y}_${m}_${d}`+(h==null?'':`_${h}_${mi}`)+(adj?'_a':'')+'_'+sex;try{history.replaceState(null,'','#s'+q)}catch(e){}
 };
-$('f').onsubmit=e=>{e.preventDefault();const h=$('h').value===''?null:+$('h').value;show(+$('y').value,+$('m').value,+$('d').value,h,h==null?0:+$('mi').value,$('adj').checked,sx())};
+$('f').onsubmit=e=>{e.preventDefault();const h=$('h').value===''?null:+$('h').value;show(+$('y').value,+$('m').value,+$('d').value,h,h==null?0:+$('mi').value,$('adj').checked,sx());if(typeof MP!=='undefined'){MP.rec('saju','사주 일간',$('me').querySelector('h3').textContent+' 일간');const z=($('pnote').textContent.match(/(\S+띠)/)||[])[1];if(z)MP.rec('zodiac','띠',z)}};
 $('again').onclick=()=>{$('res').style.display='none';window.scrollTo(0,0)};
 $('shareBtn').onclick=async()=>{try{await shareText(`내 일간은 ${$('me').querySelector('h3').textContent}! 너는 어떤 글자야? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
 const mt=location.hash.match(/^#s(\d+)_(\d+)_(\d+)(?:_(\d+)_(\d+))?(_a)?(?:_([mf]))?$/);

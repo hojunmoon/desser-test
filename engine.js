@@ -50,7 +50,7 @@ const lazy=j=>{$('rArt').innerHTML='<svg viewBox="0 0 180 140" width="180" heigh
  $('rDesc').textContent='손가락 운동은 잘 봤어요. 그런데 이러면 결과가 당신이 아니라 버튼 위치를 닮게 돼요. 질문을 읽고 진짜 내 모습에 가까운 답을 골라 주세요.';
  $('rTraits').innerHTML='<li>#성의없음</li><li>#손가락운동</li><li>#다시해</li>';$('rGood').textContent='다시 하기';$('rBad').textContent='대충 하기';$('toast').textContent='';
  try{history.replaceState(null,'','#lazy-'+j)}catch(e){}show('result')};
-const finish=()=>{if(sel.length===Q.length&&sel.every(x=>x===sel[0]))return lazy(sel[0]);const s={},last={};ans.forEach((k,j)=>{s[k]=(s[k]||0)+1;last[k]=j});result(Object.keys(s).sort((a,b)=>s[b]-s[a]||last[b]-last[a])[0])};
+const finish=()=>{if(sel.length===Q.length&&sel.every(x=>x===sel[0]))return lazy(sel[0]);const _s={},_l={};ans.forEach((k,j)=>{_s[k]=(_s[k]||0)+1;_l[k]=j});const _b=Object.keys(_s).sort((a,b)=>_s[b]-_s[a]||_l[b]-_l[a])[0];if(typeof MP!=='undefined'&&T[_b])MP.rec(location.pathname.split('/').pop()||'test',(D.shareText||D.tag||'테스트'),T[_b].n);const s={},last={};ans.forEach((k,j)=>{s[k]=(s[k]||0)+1;last[k]=j});result(Object.keys(s).sort((a,b)=>s[b]-s[a]||last[b]-last[a])[0])};
 $('goBtn').onclick=()=>{i=0;ans=[];sel=[];draw();show('quiz')};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=Q[i][1][+b.dataset.j][1];sel[i]=+b.dataset.j;if(++i<Q.length)draw();else{ans.length=Q.length;sel.length=Q.length;finish()}};
 $('backBtn').onclick=()=>{if(i>0){i--;draw()}};

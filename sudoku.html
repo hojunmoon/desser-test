@@ -37,6 +37,7 @@ body{background:linear-gradient(var(--bg) 0,var(--bg) 300px,var(--paper) 300px)}
 .rk li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .rk li:last-child{border-bottom:0}
 .rk li b{font-variant-numeric:tabular-nums}
+.rk .who{display:flex;align-items:center;gap:8px}.rk .who svg{flex:none;border-radius:8px}
 .rk li .no{font-weight:700;color:var(--mute);text-align:center}
 .rk li:nth-child(1) .no{color:#d4a017}.rk li:nth-child(2) .no{color:#9aa0b2}.rk li:nth-child(3) .no{color:#b87333}
 .rk li.me{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px}
@@ -117,6 +118,8 @@ body{background:linear-gradient(var(--bg) 0,var(--bg) 300px,var(--paper) 300px)}
 <script src="config.js?v=2"></script>
 <script src="share.js?v=1"></script>
 <script src="nick.js?v=1"></script>
+<script src="avatar.js?v=1"></script>
+<script src="profile.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id),LV=['쉬움','중간','어려움'],CLUE=[40,32,26];
@@ -159,7 +162,7 @@ function put(k){if(S.done||sel<0||S.p[sel])return;const i=sel;
  if(noteOn){if(S.v[i])return;const n=S.n[i];S.n[i]=n.includes(k)?n.filter(x=>x!==k):[...n,k].sort()}
  else{if(S.v[i]===k)S.v[i]=0;else{S.v[i]=k;S.n[i]=[];if(k!==S.sol[i]){S.mis++}else{const r=i/9|0,c=i%9,x=box(i);S.n=S.n.map((n,j)=>((j/9|0)===r||j%9===c||box(j)===x)?n.filter(z=>z!==k):n)}}}
  save();draw();check()}
-function check(){if(S.mis>=3){S.done=true;save();win(false)}else if(S.v.every((v,i)=>v===S.sol[i])){S.done=true;save();win(true)}}
+function check(){if(S.mis>=3){S.done=true;save();win(false)}else if(S.v.every((v,i)=>v===S.sol[i])){S.done=true;save();if(S.m==='d'&&typeof MP!=='undefined')MP.streak('sudoku');win(true)}}
 const score=()=>S.t+30*(3-S.hint);
 function win(ok){const can=ok&&S.m==='d'&&RANK_API&&!played(S.d,S.l);$('reg').style.display=can?'block':'none';if(can)try{$('nm').value=localStorage.getItem('nick')||''}catch(e){}$('winT').textContent=ok?'완성!':'게임 오버';$('winP').textContent=ok?`${LV[S.l]} 난이도를 ${fmt(S.t)} 만에 풀었어요. 실수 ${S.mis}번, 힌트 ${3-S.hint}번 사용`+(S.m==='d'?` → 랭킹 기록 ${fmt(score())}`:'')+(ok&&S.m==='d'&&RANK_API&&played(S.d,S.l)?' (오늘 이 난이도는 이미 등록했어요)':''):'실수가 3번 쌓였어요. 같은 난이도로 다시 도전해 보세요.';$('winShare').style.display=ok?'':'none';$('toast').textContent='';$('win').style.display='grid'}
 $('g').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;sel=+d.dataset.i;draw()};
@@ -177,11 +180,11 @@ async function loadRank(){const d=today(),l=S.l;$('rkT').textContent=`오늘의 
  if(!RANK_API){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹판을 준비하고 있어요. 곧 열려요!</li>';return}
  $('rkL').innerHTML='<li class="empty" style="display:block">불러오는 중…</li>';
  try{const r=await fetch(`${RANK_API}?date=${d.replace(/-/g,'')}&level=${l}`);const a=await r.json();let me='';try{me=localStorage.getItem('nick')||''}catch(e){}
-  $('rkL').innerHTML=a.length?a.slice(0,20).map((x,i)=>`<li class="${x.n===me?'me':''}"><span class="no">${i+1}</span><span>${esc(x.n)}${x.h?` <span class="sub">힌트 ${+x.h}</span>`:''}</span><b>${fmt(+x.s)}</b></li>`).join(''):'<li class="empty" style="display:block">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'}
+  $('rkL').innerHTML=a.length?a.slice(0,20).map((x,i)=>`<li class="${x.n===me?'me':''}"><span class="no">${i+1}</span><span class="who">${AV.ok(x.a)?AV.svg(x.a,30):''}${esc(x.n)}${x.h?` <span class="sub">힌트 ${+x.h}</span>`:''}</span><b>${fmt(+x.s)}</b></li>`).join(''):'<li class="empty" style="display:block">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'}
  catch(e){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</li>'}}
 $('regBtn').onclick=async()=>{const n=$('nm').value.trim();const bad=nickCheck(n);if(bad){$('toast').textContent=bad;$('nm').focus();return}try{localStorage.setItem('nick',n)}catch(e){}
  $('regBtn').disabled=true;$('regBtn').textContent='등록 중…';
- try{await fetch(RANK_API,{method:'POST',body:JSON.stringify({d:S.d.replace(/-/g,''),l:S.l,n,s:score(),m:S.mis,h:3-S.hint})});mark(S.d,S.l);$('reg').style.display='none';$('toast').textContent='랭킹에 등록했어요!';loadRank()}
+ try{await fetch(RANK_API,{method:'POST',body:JSON.stringify({d:S.d.replace(/-/g,''),l:S.l,n,s:score(),m:S.mis,h:3-S.hint,a:(typeof MP!=='undefined'&&MP.get().a)||''})});mark(S.d,S.l);$('reg').style.display='none';$('toast').textContent='랭킹에 등록했어요!';loadRank()}
  catch(e){$('toast').textContent='등록하지 못했어요. 인터넷 연결을 확인해 주세요.'}
  $('regBtn').disabled=false;$('regBtn').textContent='랭킹 등록하기'};
 $('md').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===S.m)return;start(S.l,b.dataset.m)};
