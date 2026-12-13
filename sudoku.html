@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스도쿠 | 몽글테스트</title>
+<meta name="claude:search" content="쉬움, 중간, 어려움 세 난이도로 매번 새로 만들어지는 무료 스도쿠 게임 페이지입니다. 칸을 누르고 아래 숫자 패드로 입력하며, 메모, 지우기, 되돌리기, 힌트, 실수 표시, 타이머가 있고 진행 상황이 저장됩니다. 청록색 상단 띠 아래 흰 9×9 판이 있는 깔끔한 모바일 퍼즐 화면입니다.">
+<meta name="description" content="쉬움·중간·어려움 난이도의 무료 스도쿠. 메모, 힌트, 되돌리기, 실수 표시까지 휴대폰에서 바로 즐기세요.">
+<link rel="canonical" href="https://mongletest.com/sudoku.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="스도쿠 | 몽글테스트">
+<meta property="og:description" content="쉬움·중간·어려움 난이도의 무료 스도쿠. 메모, 힌트, 되돌리기, 실수 표시까지 휴대폰에서 바로 즐기세요.">
+<meta property="og:url" content="https://mongletest.com/sudoku.html">
+<meta property="og:image" content="https://mongletest.com/og/sudoku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pro.css?v=5">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<style>
+body{background:linear-gradient(var(--bg) 0,var(--bg) 300px,var(--paper) 300px)}
+.hd{color:#fff;padding:10px 0 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.hd h1{font-size:30px}
+.stat{display:flex;gap:14px;font-size:14px;opacity:.92}
+.stat b{font-variant-numeric:tabular-nums}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.18);padding:4px;border-radius:12px;margin-bottom:12px}
+.lv button{min-height:44px;background:transparent;color:#fff;font-weight:600;border-radius:9px}
+.lv button.on{background:#fff;color:var(--dk)}
+.md{grid-template-columns:1fr 1fr 0;background:rgba(0,0,0,.18)}
+.dl{color:#fff;font-size:13px;opacity:.9;margin:-4px 0 10px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.rk h2{font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.rk h2 small{font-size:13px;font-weight:600;color:var(--mute)}
+.rk ol{list-style:none;padding:0;margin:12px 0 0}
+.rk li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.rk li:last-child{border-bottom:0}
+.rk li b{font-variant-numeric:tabular-nums}
+.rk li .no{font-weight:700;color:var(--mute);text-align:center}
+.rk li:nth-child(1) .no{color:#d4a017}.rk li:nth-child(2) .no{color:#9aa0b2}.rk li:nth-child(3) .no{color:#b87333}
+.rk li.me{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px}
+.rk .sub{color:var(--mute);font-size:13px}
+.rk .empty{color:var(--mute);font-size:14px;padding:14px 0}
+#nm{width:100%;font:inherit;font-size:16px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--paper);color:var(--ink);margin-top:4px}
+.bd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+#g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;border:2px solid var(--ink);border-radius:6px;overflow:hidden;user-select:none}
+#g div{display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(18px,5.6vw,28px);font-weight:600;color:var(--acc);cursor:pointer;position:relative;font-variant-numeric:tabular-nums}
+#g div.gv{color:var(--ink);font-weight:700}
+#g div:nth-child(9n+3),#g div:nth-child(9n+6){border-right:2px solid var(--ink)}
+#g div:nth-child(9n){border-right:0}
+#g div:nth-child(n+19):nth-child(-n+27),#g div:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--ink)}
+#g div:nth-child(n+73){border-bottom:0}
+#g div.pe{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+#g div.same{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+#g div.sel{background:color-mix(in srgb,var(--acc) 34%,transparent)}
+#g div.bad{color:#d64545;background:color-mix(in srgb,#d64545 14%,transparent)}
+#g div.hint{color:#c79a00}
+.nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;padding:2px}
+.nt i{font-style:normal;font-size:clamp(8px,2.2vw,11px);font-weight:600;color:var(--mute);display:grid;place-items:center;line-height:1}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tools button{background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px}
+.tools button svg{width:22px;height:22px}
+.tools button.on{background:var(--acc);color:#fff}
+.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin-top:10px}
+.pad button{background:var(--card);border:1px solid var(--line);color:var(--acc);font-size:clamp(20px,6vw,28px);font-weight:700;min-height:58px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pad button small{font-size:10px;color:var(--mute);font-weight:600;margin-top:3px}
+.pad button:disabled{opacity:.25}
+#win{display:none;position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:9;place-items:center;padding:20px}
+#win .box{background:var(--card);border-radius:18px;padding:28px 22px;max-width:360px;width:100%;text-align:center}
+#win h2{font-size:28px;color:var(--acc)}
+#win p{margin:10px 0 18px;color:var(--mute)}
+#win button{width:100%;margin-top:8px}
+#ask{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+#ask button{min-height:40px;padding:0 14px;margin:8px 6px 0 0}
+</style>
+</head>
+<body style="--bg:#1f8a8a;--dk:#0e5555">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<section class="hd"><h1>스도쿠</h1><div class="stat"><span>실수 <b id="mis">0</b>/3</span><span>⏱ <b id="tm">00:00</b></span></div></section>
+<div class="lv md" id="md" aria-label="모드"><button data-m="d">오늘의 대결</button><button data-m="p">연습</button><span></span></div>
+<div class="lv" id="lv" role="tablist" aria-label="난이도"><button data-l="0">쉬움</button><button data-l="1">중간</button><button data-l="2">어려움</button></div>
+<div id="ask" role="dialog"><span id="askT"></span><br><button class="share" id="askY">새 게임</button><button class="again" id="askN">계속하기</button></div>
+<p class="dl" id="dl"></p>
+<div class="bd">
+ <div id="g" role="grid" aria-label="스도쿠 판"></div>
+ <div class="tools">
+  <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>되돌리기</button>
+  <button id="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 20H8l-5-5 10-10 8 8-6 6"/></svg>지우기</button>
+  <button id="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>메모 <span id="noteS">끔</span></button>
+  <button id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11z"/></svg>힌트 <span id="hn">3</span></button>
+ </div>
+ <div class="pad" id="pad"></div>
+</div>
+<div id="win" role="dialog" aria-modal="true"><div class="box"><h2 id="winT">완성!</h2><p id="winP"></p><div id="reg" style="display:none;text-align:left"><label for="nm" style="font-size:14px;font-weight:600">랭킹에 올릴 닉네임 (12자까지)</label><input id="nm" maxlength="12" autocomplete="nickname"><button class="share" id="regBtn">랭킹 등록하기</button></div><button class="share" id="winNew">새 게임</button><button class="again" id="winShare">기록 자랑하기</button><div id="toast" role="status"></div></div></div>
+
+<section class="rk" id="rk"><h2><span id="rkT">오늘의 랭킹</span><small id="rkD"></small></h2><ol id="rkL"></ol><p class="sub">오늘의 대결 문제는 날짜와 난이도마다 모두에게 똑같이 나와요. 기록 = 걸린 시간 + 힌트 1회당 30초. 랭킹 등록은 그날 첫 완주 기록만 가능해요.</p></section>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>스도쿠 하는 법</h2>
+ <p>가로 9줄, 세로 9줄, 그리고 굵은 선으로 나뉜 3×3 상자 9개에 1부터 9까지의 숫자가 한 번씩만 들어가도록 빈칸을 채우면 돼요. 처음부터 적혀 있는 숫자는 바꿀 수 없어요.</p>
+ <p>칸을 누른 뒤 아래 숫자를 누르면 입력돼요. 확실하지 않을 때는 <b>메모</b>를 켜고 후보 숫자를 작게 적어 두세요. 같은 줄이나 상자에 이미 있는 숫자를 넣으면 빨갛게 표시되고, 실수가 3번 쌓이면 게임이 끝나요.</p>
+ <h3>오늘의 대결과 랭킹</h3>
+ <p><b>오늘의 대결</b>은 매일 자정(한국 시간)에 바뀌는 공통 문제예요. 같은 문제를 푼 사람들끼리 기록을 겨뤄요. 실수 3번으로 게임이 끝나면 랭킹에 오르지 않아요. 연습 모드는 매번 새 문제가 나오고 랭킹에는 들어가지 않아요.</p>
+ <h3>난이도</h3>
+ <p><b>쉬움</b>은 빈칸이 적어 처음 해 보는 분께 좋아요. <b>중간</b>은 후보를 따져 봐야 풀리는 칸이 섞여 있고, <b>어려움</b>은 처음 주어지는 숫자가 적어 메모를 적극적으로 써야 해요. 모든 문제는 해답이 딱 하나만 나오도록 매번 새로 만들어져요.</p>
+ <h3>처음이라면 이 순서로 풀어 보세요</h3>
+ <p>먼저 숫자가 많이 채워진 줄이나 상자를 찾아요. 그다음 한 숫자를 정해 놓고, 그 숫자가 들어갈 수 없는 줄과 칸을 지워 나가면 들어갈 자리가 하나만 남는 경우가 많아요. 이렇게 하나씩 채우다 보면 다른 칸도 차례로 풀려요.</p>
+ <h3>다른 것도 해 보세요</h3>
+ <div class="more"><a href="mbti-quick.html" style="background:#5a4fcf">5분 성격유형 검사</a><a href="saju.html" style="background:#1c1714">내 사주 풀어보기</a><a href="dessert.html" style="background:#ff6f9c">나랑 닮은 디저트는?</a><a href="index.html" style="background:#2b2f3a">처음으로</a></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
+<script>
+{
+const $=id=>document.getElementById(id),LV=['쉬움','중간','어려움'],CLUE=[40,32,26];
+const RANK_API=''; // 구글 Apps Script 웹 앱 주소를 넣으면 랭킹이 켜져요
+let R=Math.random;const seed=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const today=()=>{const k=new Date(Date.now()+9*3600e3);return k.toISOString().slice(0,10)};
+const rnd=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const box=i=>((i/27|0)*3)+((i%9)/3|0);
+// 비트마스크 풀이: 해답 개수(최대 lim) 세기
+function count(b,lim){const R=new Array(9).fill(0),C=new Array(9).fill(0),B=new Array(9).fill(0),e=[];
+ for(let i=0;i<81;i++){const v=b[i];if(v){const m=1<<v;R[i/9|0]|=m;C[i%9]|=m;B[box(i)]|=m}else e.push(i)}
+ let n=0;const go=k=>{if(n>=lim)return;if(k===e.length){n++;return}
+  let bi=k,bc=10;for(let t=k;t<e.length;t++){const i=e[t],u=R[i/9|0]|C[i%9]|B[box(i)];let c=0;for(let v=1;v<=9;v++)if(!(u>>v&1))c++;if(c<bc){bc=c;bi=t;if(c<=1)break}}
+  [e[k],e[bi]]=[e[bi],e[k]];const i=e[k],r=i/9|0,c=i%9,x=box(i),u=R[r]|C[c]|B[x];
+  for(let v=1;v<=9;v++)if(!(u>>v&1)){const m=1<<v;R[r]|=m;C[c]|=m;B[x]|=m;b[i]=v;go(k+1);b[i]=0;R[r]&=~m;C[c]&=~m;B[x]&=~m;if(n>=lim)break}
+  [e[k],e[bi]]=[e[bi],e[k]]};
+ go(0);return n}
+function full(){const b=new Array(81).fill(0);const ok=(i,v)=>{const r=i/9|0,c=i%9,x=box(i);for(let j=0;j<81;j++)if(b[j]===v&&((j/9|0)===r||j%9===c||box(j)===x))return false;return true};
+ const f=i=>{if(i===81)return true;for(const v of rnd([1,2,3,4,5,6,7,8,9]))if(ok(i,v)){b[i]=v;if(f(i+1))return true;b[i]=0}return false};f(0);return b}
+function make(l){const sol=full(),p=sol.slice();let left=81;
+ for(const i of rnd([...Array(81).keys()])){if(left<=CLUE[l])break;const v=p[i];p[i]=0;if(count(p.slice(),2)!==1)p[i]=v;else left--}
+ return{sol,p}}
+let S=null,sel=-1,noteOn=false,tick=null;
+const save=()=>{try{localStorage.setItem('sudoku',JSON.stringify(S))}catch(e){}};
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function start(l,m){m=m||(S&&S.m)||'d';const d=today();R=m==='d'?seed('mongle-'+d+'-'+l):Math.random;S={l,m,d,...make(l),v:[],n:[],mis:0,hint:3,t:0,undo:[],done:false};S.v=S.p.slice();S.n=Array.from({length:81},()=>[]);sel=-1;save();R=Math.random;draw();run();loadRank()}
+function run(){clearInterval(tick);tick=setInterval(()=>{if(S&&!S.done&&!document.hidden){S.t++;$('tm').textContent=fmt(S.t);if(S.t%5===0)save()}},1000)}
+function draw(){
+ [...$('lv').children].forEach((b,i)=>b.classList.toggle('on',i===S.l));[...$('md').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.m===S.m));$('dl').textContent=S.m==='d'?`${S.d} 오늘의 대결 · ${LV[S.l]} · 모두 같은 문제예요`:`연습 모드 · ${LV[S.l]} · 랭킹에 들어가지 않아요`;
+ const sv=sel>=0?S.v[sel]:0,sr=sel/9|0,sc=sel%9,sb=box(sel);
+ $('g').innerHTML=S.v.map((v,i)=>{let c=[];if(S.p[i])c.push('gv');if(sel>=0&&((i/9|0)===sr||i%9===sc||box(i)===sb))c.push('pe');if(sv&&v===sv)c.push('same');if(i===sel)c.push('sel');if(v&&!S.p[i]&&v!==S.sol[i])c.push('bad');if(S.h&&S.h.includes(i))c.push('hint');
+  const inner=v?v:(S.n[i].length?`<span class="nt">${[1,2,3,4,5,6,7,8,9].map(k=>`<i>${S.n[i].includes(k)?k:''}</i>`).join('')}</span>`:'');
+  return `<div role="gridcell" data-i="${i}" class="${c.join(' ')}" aria-label="${(i/9|0)+1}행 ${i%9+1}열 ${v||'빈칸'}">${inner}</div>`}).join('');
+ const cnt=[0,0,0,0,0,0,0,0,0,0];S.v.forEach((v,i)=>{if(v&&v===S.sol[i])cnt[v]++});
+ $('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}" ${cnt[k]>=9?'disabled':''}>${k}<small>${9-cnt[k]}</small></button>`).join('');
+ $('mis').textContent=S.mis;$('tm').textContent=fmt(S.t);$('hn').textContent=S.hint;$('noteS').textContent=noteOn?'켬':'끔';$('note').classList.toggle('on',noteOn);
+}
+function put(k){if(S.done||sel<0||S.p[sel])return;const i=sel;
+ S.undo.push([i,S.v[i],S.n[i].slice()]);if(S.undo.length>200)S.undo.shift();
+ if(noteOn){if(S.v[i])return;const n=S.n[i];S.n[i]=n.includes(k)?n.filter(x=>x!==k):[...n,k].sort()}
+ else{if(S.v[i]===k)S.v[i]=0;else{S.v[i]=k;S.n[i]=[];if(k!==S.sol[i]){S.mis++}else{const r=i/9|0,c=i%9,x=box(i);S.n=S.n.map((n,j)=>((j/9|0)===r||j%9===c||box(j)===x)?n.filter(z=>z!==k):n)}}}
+ save();draw();check()}
+function check(){if(S.mis>=3){S.done=true;save();win(false)}else if(S.v.every((v,i)=>v===S.sol[i])){S.done=true;save();win(true)}}
+const score=()=>S.t+30*(3-S.hint);
+function win(ok){const can=ok&&S.m==='d'&&RANK_API&&!played(S.d,S.l);$('reg').style.display=can?'block':'none';if(can)try{$('nm').value=localStorage.getItem('nick')||''}catch(e){}$('winT').textContent=ok?'완성!':'게임 오버';$('winP').textContent=ok?`${LV[S.l]} 난이도를 ${fmt(S.t)} 만에 풀었어요. 실수 ${S.mis}번, 힌트 ${3-S.hint}번 사용`+(S.m==='d'?` → 랭킹 기록 ${fmt(score())}`:'')+(ok&&S.m==='d'&&RANK_API&&played(S.d,S.l)?' (오늘 이 난이도는 이미 등록했어요)':''):'실수가 3번 쌓였어요. 같은 난이도로 다시 도전해 보세요.';$('winShare').style.display=ok?'':'none';$('toast').textContent='';$('win').style.display='grid'}
+$('g').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;sel=+d.dataset.i;draw()};
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)put(+b.dataset.k)};
+$('erase').onclick=()=>{if(sel<0||S.p[sel]||S.done)return;S.undo.push([sel,S.v[sel],S.n[sel].slice()]);S.v[sel]=0;S.n[sel]=[];save();draw()};
+$('undo').onclick=()=>{const u=S.undo.pop();if(!u||S.done)return;[sel]=u;S.v[u[0]]=u[1];S.n[u[0]]=u[2];save();draw()};
+$('note').onclick=()=>{noteOn=!noteOn;draw()};
+$('hint').onclick=()=>{if(S.done||S.hint<=0)return;let i=sel;if(i<0||S.p[i]||S.v[i]===S.sol[i]){const e=[...Array(81).keys()].filter(j=>S.v[j]!==S.sol[j]);if(!e.length)return;i=e[Math.random()*e.length|0]}
+ S.undo.push([i,S.v[i],S.n[i].slice()]);S.v[i]=S.sol[i];S.n[i]=[];S.hint--;S.h=(S.h||[]).concat(i);sel=i;save();draw();check()};
+let want=-1;
+const played=(d,l)=>{try{return(JSON.parse(localStorage.getItem('sdk_done')||'{}'))[d+'-'+l]}catch(e){return false}};
+const mark=(d,l)=>{try{const o=JSON.parse(localStorage.getItem('sdk_done')||'{}');o[d+'-'+l]=1;localStorage.setItem('sdk_done',JSON.stringify(o))}catch(e){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadRank(){const d=today(),l=S.l;$('rkT').textContent=`오늘의 랭킹 · ${LV[l]}`;$('rkD').textContent=d;
+ if(!RANK_API){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹판을 준비하고 있어요. 곧 열려요!</li>';return}
+ $('rkL').innerHTML='<li class="empty" style="display:block">불러오는 중…</li>';
+ try{const r=await fetch(`${RANK_API}?date=${d.replace(/-/g,'')}&level=${l}`);const a=await r.json();let me='';try{me=localStorage.getItem('nick')||''}catch(e){}
+  $('rkL').innerHTML=a.length?a.slice(0,20).map((x,i)=>`<li class="${x.n===me?'me':''}"><span class="no">${i+1}</span><span>${esc(x.n)}${x.h?` <span class="sub">힌트 ${+x.h}</span>`:''}</span><b>${fmt(+x.s)}</b></li>`).join(''):'<li class="empty" style="display:block">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>'}
+ catch(e){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</li>'}}
+$('regBtn').onclick=async()=>{const n=$('nm').value.trim().slice(0,12);if(!n){$('nm').focus();return}try{localStorage.setItem('nick',n)}catch(e){}
+ $('regBtn').disabled=true;$('regBtn').textContent='등록 중…';
+ try{await fetch(RANK_API,{method:'POST',body:JSON.stringify({d:S.d.replace(/-/g,''),l:S.l,n,s:score(),m:S.mis,h:3-S.hint})});mark(S.d,S.l);$('reg').style.display='none';$('toast').textContent='랭킹에 등록했어요!';loadRank()}
+ catch(e){$('toast').textContent='등록하지 못했어요. 인터넷 연결을 확인해 주세요.'}
+ $('regBtn').disabled=false;$('regBtn').textContent='랭킹 등록하기'};
+$('md').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===S.m)return;start(S.l,b.dataset.m)};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;want=+b.dataset.l;const busy=S&&!S.done&&S.v.some((v,i)=>v&&!S.p[i]);if(busy){$('askT').textContent=`진행 중인 게임이 있어요. ${LV[want]} 난이도로 새로 시작할까요?`;$('ask').style.display='block'}else start(want)};
+$('askY').onclick=()=>{$('ask').style.display='none';start(want,S.m)};$('askN').onclick=()=>{$('ask').style.display='none'};
+$('winNew').onclick=()=>{$('win').style.display='none';start(S.l,S.m==='d'?'p':'p')};
+$('winShare').onclick=async()=>{try{await navigator.clipboard.writeText(`${S.m==='d'?'오늘의 스도쿠 대결':'스도쿠'} ${LV[S.l]} ${fmt(S.m==='d'?score():S.t)} 컷 🧩 너는 몇 분? ${location.href.split('#')[0]}`);$('toast').textContent='기록을 복사했어요.'}catch(e){$('toast').textContent='복사가 막혀 있어요.'}};
+addEventListener('keydown',e=>{if(!S||sel<0)return;const k=e.key;if(k>='1'&&k<='9'){put(+k);e.preventDefault()}else if(k==='Backspace'||k==='Delete')$('erase').click();else if(k.startsWith('Arrow')){const d={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[k];const n=sel+d;if(n>=0&&n<81&&!(d===1&&n%9===0)&&!(d===-1&&sel%9===0)){sel=n;draw()}e.preventDefault()}});
+try{const s=JSON.parse(localStorage.getItem('sudoku')||'null');if(s&&s.sol&&!s.done&&!(s.m==='d'&&s.d!==today())){S=s;draw();run();loadRank()}}catch(e){}
+if(!S)start(0,'d');
+}
+</script>
+</body>
+</html>

@@ -77,7 +77,8 @@
 const C=[
  {id:'cute',n:'귀여운 1분 테스트',d:'가볍게 하고 친구랑 비교해 보세요'},
  {id:'mind',n:'성격 검사',d:'조금 더 진지하게 나를 알아보는 검사'},
- {id:'fortune',n:'사주·운세',d:'태어난 날로 보는 전통 풀이'}
+ {id:'fortune',n:'사주·운세',d:'태어난 날로 보는 전통 풀이'},
+ {id:'game',n:'두뇌 게임',d:'매일 같은 문제로 겨루는 랭킹전'}
 ];
 const L=[
  {f:'dessert.html',i:'mac',n:'나랑 닮은 디저트는?',d:'마카롱? 붕어빵? 나와 닮은 디저트 찾기',c:'#ff6f9c',k:'#9be7c4'},
@@ -87,13 +88,14 @@ const L=[
  {f:'mbti-quick.html',i:'tiles',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
  {f:'mbti.html',i:'clip',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
  {f:'enneagram.html',i:'ennea',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
- {f:'saju.html',i:'seal',n:'내 사주 풀어보기',d:'생년월일시로 보는 여덟 글자와 오행',c:'#5b4bdb',k:'#f2c14e',cat:'fortune',nw:1}
+ {f:'saju.html',i:'seal',n:'내 사주 풀어보기',d:'십신·대운·신살까지 보는 상세 사주',c:'#1c1714',k:'#f2c14e',cat:'fortune',nw:1},
+ {f:'sudoku.html',i:'grid',n:'오늘의 스도쿠 대결',d:'쉬움 · 중간 · 어려움 · 매일 랭킹',c:'#1f8a8a',k:'#fff',cat:'game',nw:1}
 ];
 const BN=[
- {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'태어난 날의 여덟 글자로 보는 나의 기질',c:'#5b4bdb',k:'#f2c14e'},
+ {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'십신 · 대운 · 신살까지 상세 풀이',c:'#1c1714',k:'#f2c14e'},
  {f:'mbti.html',i:'clip',t:'정밀 검사',n:'16가지 성격유형',d:'80문항으로 일, 연애, 스트레스 상황까지',c:'#3f51b5',k:'#9b8ee0'},
  {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
- {f:'dessert.html',i:'mac',t:'1분 테스트',n:'나랑 닮은 디저트',d:'친구랑 같이 하면 더 재밌어요',c:'#ff8fab',k:'#9be7c4'}
+ {f:'sudoku.html',i:'grid',t:'매일 랭킹전',n:'오늘의 스도쿠 대결',d:'모두 같은 문제, 누가 제일 빠를까?',c:'#1f8a8a',k:'#fff'}
 ];
 const I={
  mac:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="26" rx="34" ry="15" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="34" width="64" height="11" rx="5.5" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="50" cy="54" rx="34" ry="14" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><path d="M22 40h56" stroke="#9be7c4" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
@@ -103,6 +105,7 @@ const I={
  tiles:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="14" y="4" width="34" height="34" rx="8" fill="#ffc857"/><rect x="52" y="4" width="34" height="34" rx="8" fill="#fff"/><rect x="14" y="42" width="34" height="34" rx="8" fill="#fff"/><rect x="52" y="42" width="34" height="34" rx="8" fill="#ff8fb1"/><text x="31" y="29" fill="#2b1a17">E</text><text x="69" y="29" fill="#2b1a17">N</text><text x="31" y="67" fill="#2b1a17">F</text><text x="69" y="67" fill="#2b1a17">P</text></svg>`,
  clip:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="24" y="8" width="52" height="68" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="3" width="24" height="12" rx="4" fill="#9b8ee0" stroke="#2b1a17" stroke-width="3"/><path d="M33 30l4 4 7-8M33 46l4 4 7-8M33 62l4 4 7-8" stroke="#3f51b5" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 31h18M50 47h18M50 63h12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/></svg>`,
  ennea:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="34" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M50 6 L79.4 57 L20.6 57Z" stroke="#2a9d8f" stroke-width="2.5" fill="none"/><path d="M71.9 14 L61.6 72 L82.4 52.4 L17.6 27.6 L38.4 72 L28.1 14Z" stroke="#e76f51" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>`,
+ grid:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><rect x="20" y="4" width="60" height="72" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M40 4v72M60 4v72M20 28h60M20 52h60" stroke="#2b1a17" stroke-width="2"/><text x="30" y="21" fill="#2b1a17">5</text><text x="70" y="45" fill="#2b1a17">3</text><text x="50" y="69" fill="#1f8a8a">9</text><text x="50" y="21" fill="#1f8a8a">7</text><text x="30" y="69" fill="#2b1a17">1</text></svg>`,
  seal:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="22" y="6" width="56" height="68" rx="6" fill="#b8322a"/><rect x="28" y="12" width="44" height="56" rx="3" fill="none" stroke="#f7efe2" stroke-width="2"/><text x="50" y="52" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="34" fill="#f7efe2">命</text></svg>`
 };
 const $=id=>document.getElementById(id);
