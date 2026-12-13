@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 단어 | 몽글테스트</title>
+<meta name="claude:search" content="매일 바뀌는 비밀 단어 하나를, 입력한 단어와의 의미 유사도 점수와 순위를 힌트 삼아 맞히는 한국어 단어 추리 게임 페이지입니다. 몇 번 만에 맞혔는지로 그날의 랭킹을 겨루고, 자정마다 새 문제가 나옵니다. 보라색 상단 띠 아래 입력창과 추측 목록이 있는 깔끔한 모바일 화면입니다.">
+<meta name="description" content="매일 자정 바뀌는 비밀 단어를 의미 유사도 힌트로 맞혀 보세요. 몇 번 만에 맞혔는지로 오늘의 랭킹을 겨뤄요.">
+<link rel="canonical" href="https://mongletest.com/word.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="오늘의 단어 | 몽글테스트">
+<meta property="og:description" content="매일 바뀌는 비밀 단어를 유사도 힌트로 맞혀 보세요. 몇 번 만에 맞혔는지로 랭킹을 겨뤄요.">
+<meta property="og:url" content="https://mongletest.com/word.html">
+<meta property="og:image" content="https://mongletest.com/og/word.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pro.css?v=7">
+<style>
+body{background:linear-gradient(var(--bg) 0,var(--bg) 250px,var(--paper) 250px)}
+.hd{color:#fff;padding:12px 0 16px}
+.hd h1{font-size:32px}
+.hd p{margin:6px 0 0;opacity:.9;font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.st div{background:var(--soft);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
+.st b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+#f{display:flex;gap:8px}
+#q{flex:1;font:inherit;font-size:18px;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--paper);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--acc)}
+#f button{background:var(--acc);color:#fff;font-weight:700;padding:0 20px}
+#msg{min-height:22px;font-size:14px;margin:8px 2px 0;color:var(--mute)}
+#msg.bad{color:#d64545}
+.cnt{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 6px;font-size:14px;color:var(--mute)}
+.cnt button{min-height:36px;padding:0 12px;background:var(--soft);color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.w{font-weight:600}
+td.n{color:var(--mute);font-size:13px;width:34px}
+td.s{width:72px;text-align:right}
+td.r{width:118px}
+tr.last td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+tr.hit td{background:color-mix(in srgb,#2fb36d 16%,transparent);font-weight:700}
+.rk{display:flex;align-items:center;gap:6px;font-size:13px}
+.rk i{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:30px}
+.rk i b{display:block;height:100%;background:var(--acc);border-radius:4px}
+.rk.cold{color:var(--mute)}
+#win{display:none;margin-top:14px;text-align:center;border:2px solid #2fb36d}
+#win h2{font-size:26px;color:#2fb36d}
+#win .ans{font-size:40px;font-weight:700;margin:6px 0}
+#win p{margin:6px 0;color:var(--mute)}
+#nm{width:100%;font:inherit;font-size:16px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--paper);color:var(--ink);margin:8px 0}
+.near{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.near span{background:var(--soft);border-radius:99px;padding:3px 10px;font-size:13px}
+.rkb{margin-top:16px}
+.rkb h2{font-size:19px;display:flex;justify-content:space-between}
+.rkb h2 small{font-size:13px;color:var(--mute);font-weight:600}
+.rkb ol{list-style:none;padding:0;margin:10px 0 0}
+.rkb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.rkb li .no{color:var(--mute);font-weight:700;text-align:center}
+.rkb li.me{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+</style>
+</head>
+<body style="--bg:#5b3fd6;--dk:#33208f">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<section class="hd"><h1>오늘의 단어</h1><p id="sub">비밀 단어를 유사도 힌트로 맞혀 보세요</p></section>
+<div class="box">
+ <div class="st" id="st"><div>1위 유사도<b>—</b></div><div>10위 유사도<b>—</b></div><div>1000위 유사도<b>—</b></div></div>
+ <form id="f" autocomplete="off"><input id="q" placeholder="단어를 입력하세요" maxlength="10" aria-label="추측할 단어" disabled><button id="sb" disabled>추측</button></form>
+ <p id="msg" role="status">오늘의 문제를 불러오는 중…</p>
+ <div class="cnt"><span id="cn">0번 추측</span><button type="button" id="gu">포기하고 정답 보기</button></div>
+ <table><thead><tr><th>#</th><th>추측한 단어</th><th style="text-align:right">유사도</th><th>순위</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+<div class="box" id="win" role="dialog"></div>
+<section class="box rkb"><h2><span>오늘의 랭킹</span><small id="rkD"></small></h2><ol id="rkL"></ol><p class="empty">적은 횟수로 맞힐수록 높은 순위예요. 횟수가 같으면 더 빨리 맞힌 사람이 앞서요. 포기하면 랭킹에 오르지 않아요.</p></section>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>오늘의 단어 하는 법</h2>
+ <p>매일 자정(한국 시간)마다 비밀 단어가 하나 정해져요. 생각나는 단어를 넣으면 비밀 단어와 뜻이나 쓰임이 얼마나 가까운지 <b>유사도</b> 점수로 알려 줘요. 점수가 높을수록 정답에 가까워요.</p>
+ <p>입력한 단어가 비밀 단어와 가장 가까운 단어 1000개 안에 들면 <b>순위</b>도 함께 보여 줘요. 1위는 정답과 가장 가까운 단어라는 뜻이고, 1000위에 가까울수록 조금 먼 단어예요. 맨 위의 '가장 가까운 단어' 점수를 기준 삼아 점점 범위를 좁혀 보세요.</p>
+ <h3>잘 맞히는 요령</h3>
+ <p>처음에는 '사람', '음식', '자연', '시간'처럼 넓은 뜻의 단어로 방향을 잡아요. 점수가 오르는 쪽의 단어를 이어서 넣다 보면 정답 근처의 단어들이 보이기 시작해요. 유사도는 단어가 문장에서 함께 쓰이는 방식으로 계산해서, 뜻이 반대인 단어도 점수가 높게 나올 수 있어요.</p>
+ <h3>단어 데이터 출처</h3>
+ <p>유사도 계산에는 Facebook AI Research가 공개한 fastText 한국어 단어 벡터(cc.ko.300)를 사용했어요. 이 데이터는 Creative Commons 저작자표시-동일조건변경허락 3.0(CC BY-SA 3.0) 라이선스를 따르며, 사이트에 쓰기 위해 일반명사 위주로 골라 유사도 값만 계산해 두었어요.</p>
+ <h3>다른 것도 해 보세요</h3>
+ <div class="more"><a href="sudoku.html" style="background:#1f8a8a">오늘의 스도쿠 대결</a><a href="mbti-quick.html" style="background:#5a4fcf">5분 성격유형 검사</a><a href="namefit.html" style="background:#ff7aa2">이름 궁합</a><a href="index.html" style="background:#2b2f3a">처음으로</a></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<script src="config.js?v=2"></script>
+<script src="share.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),API=window.MONGLE_API||'';
+const k=new Date(Date.now()+9*3600e3),D=k.toISOString().slice(0,10).replace(/-/g,''),DL=`${D.slice(0,4)}.${D.slice(4,6)}.${D.slice(6)}`;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let V=[],M=new Map(),S=null,R=null,ans=-1,G={d:D,g:[],t0:0,done:0,gave:0,sent:0,t:0};
+const save=()=>{try{localStorage.setItem('kword',JSON.stringify(G))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('kword')||'null');if(s&&s.d===D)G=s}catch(e){}
+const sim=i=>S[i]/100,fmtS=x=>x.toFixed(2);
+const row=(g,n,cls)=>{const r=R[g.i],q=r-1;const pct=q<=1000?Math.max(4,(1001-q)/10):0;return `<tr class="${cls||''}"><td class="n">${n}</td><td class="w">${esc(g.w)}</td><td class="s">${fmtS(sim(g.i))}</td><td class="r">${r===1?'<b>정답!</b>':q<=1000?`<span class="rk"><i><b style="width:${pct}%"></b></i>${q}위</span>`:'<span class="rk cold">1000위 밖</span>'}</td></tr>`};
+function draw(){
+ const L=G.g.map((g,n)=>({...g,n:n+1}));const last=L[L.length-1];
+ const sorted=L.slice().sort((a,b)=>S[b.i]-S[a.i]);
+ $('tb').innerHTML=(last?row(last,last.n,R[last.i]===1?'hit':'last'):'')+sorted.filter(x=>x!==last).map(x=>row(x,x.n,R[x.i]===1?'hit':'')).join('');
+ $('cn').textContent=`${G.g.length}번 추측`;
+ $('gu').style.display=G.done||G.gave?'none':'';
+ if(G.done||G.gave)showEnd();
+}
+function showEnd(){
+ const sec=Math.max(1,Math.round(((G.t||Date.now())-(G.t0||Date.now()))/1000)),mm=`${sec/60|0}분 ${sec%60}초`;
+ const near=Array.from(R,(r,i)=>[r,i]).filter(x=>x[0]>1&&x[0]<=11).sort((a,b)=>a[0]-b[0]).map(x=>`<span>${esc(V[x[1]])}</span>`).join('');
+ const can=G.done&&!G.sent&&API;
+ $('win').innerHTML=`<h2>${G.done?'정답!':'오늘의 정답은'}</h2><div class="ans">${esc(V[ans])}</div><p>${G.done?`<b>${G.g.length}번</b> 만에 맞혔어요 · ${mm}`:`${G.g.length}번 시도하고 포기했어요`}</p><p style="margin-top:12px">정답과 가장 가까운 단어</p><div class="near">${near}</div>`+
+  (can?`<div style="text-align:left;margin-top:16px"><label for="nm" style="font-size:14px;font-weight:600">랭킹에 올릴 닉네임 (12자까지)</label><input id="nm" maxlength="12"><button class="share" id="reg" style="width:100%">랭킹 등록하기</button></div>`:'')+
+  `<div class="acts"><button class="again" id="sh">${G.done?'기록 자랑하기':'친구에게 보내기'}</button></div><div id="toast" role="status"></div><p style="font-size:13px">다음 문제는 내일 0시(한국 시간)에 열려요.</p>`;
+ $('win').style.display='block';$('q').disabled=true;$('sb').disabled=true;
+ if(can){try{$('nm').value=localStorage.getItem('nick')||''}catch(e){}$('reg').onclick=async()=>{const n=$('nm').value.trim().slice(0,12);if(!n)return $('nm').focus();try{localStorage.setItem('nick',n)}catch(e){}$('reg').disabled=true;$('reg').textContent='등록 중…';
+  try{await fetch(API,{method:'POST',body:JSON.stringify({t:'word',d:D,n,g:G.g.length,s:sec})});G.sent=1;save();showEnd();$('toast').textContent='랭킹에 등록했어요!';loadRank()}catch(e){$('toast').textContent='등록하지 못했어요.';$('reg').disabled=false;$('reg').textContent='랭킹 등록하기'}}}
+ $('sh').onclick=async()=>{try{await shareText(G.done?`오늘의 단어 ${G.g.length}번 만에 맞힘 🔤 너는 몇 번? ${location.origin+location.pathname}`:`오늘의 단어 너무 어렵다… 너는 맞힐 수 있어? ${location.origin+location.pathname}`);$('toast').textContent='복사했어요.'}catch(e){$('toast').textContent='복사가 막혀 있어요.'}};
+}
+async function loadRank(){$('rkD').textContent=DL;if(!API){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹판을 준비하고 있어요.</li>';return}
+ try{const a=await(await fetch(`${API}?game=word&date=${D}`)).json();let me='';try{me=localStorage.getItem('nick')||''}catch(e){}
+  $('rkL').innerHTML=a.length?a.slice(0,20).map((x,i)=>`<li class="${x.n===me?'me':''}"><span class="no">${i+1}</span><span>${esc(x.n)}</span><b>${+x.g}번 · ${(+x.s/60|0)}:${String(+x.s%60).padStart(2,'0')}</b></li>`).join(''):'<li class="empty" style="display:block">아직 맞힌 사람이 없어요. 첫 번째가 되어 보세요!</li>'}
+ catch(e){$('rkL').innerHTML='<li class="empty" style="display:block">랭킹을 불러오지 못했어요.</li>'}}
+$('f').onsubmit=e=>{e.preventDefault();const w=$('q').value.trim().replace(/\s+/g,'');$('q').value='';$('msg').className='';
+ if(!w)return;const i=M.get(w);
+ if(i===undefined){$('msg').className='bad';$('msg').textContent=`'${w}'은(는) 사전에 없는 단어예요. 다른 명사로 시도해 보세요.`;return}
+ if(G.g.some(g=>g.i===i)){$('msg').textContent=`'${w}'은(는) 이미 넣은 단어예요.`;return}
+ if(!G.t0)G.t0=Date.now();G.g.push({w,i});$('msg').textContent='';
+ if(R[i]===1){G.done=1;G.t=Date.now()}save();draw();$('q').focus()};
+let arm=0;$('gu').onclick=()=>{if(!S)return;if(!arm){arm=1;$('gu').textContent='정말 포기할까요? 한 번 더 누르면 정답 공개';setTimeout(()=>{arm=0;$('gu').textContent='포기하고 정답 보기'},4000);return}G.gave=1;G.t=Date.now();save();draw()};
+(async()=>{loadRank();
+ try{const [v,d]=await Promise.all([fetch('kword/vocab.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`kword/${D}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})]);
+  V=v;V.forEach((w,i)=>M.set(w,i));const b=atob(d.s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);S=new Int16Array(u.buffer);
+  const idx=[...S.keys()].sort((a,b)=>S[b]-S[a]);R=new Int32Array(S.length);idx.forEach((i,r)=>R[i]=r+1);ans=idx[0];
+  const st=$('st').children;[1,10,1000].forEach((r,j)=>st[j].querySelector('b').textContent=fmtS(sim(idx[r]||idx[idx.length-1])));
+  $('sub').textContent=`${DL} 문제 · 비밀 단어를 유사도 힌트로 맞혀 보세요`;$('msg').textContent='생각나는 명사를 하나 넣어 보세요.';$('q').disabled=false;$('sb').disabled=false;draw()}
+ catch(e){$('msg').textContent='오늘의 문제를 준비하고 있어요. 곧 열려요!'}})();
+}
+</script>
+</body>
+</html>

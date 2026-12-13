@@ -7,6 +7,14 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 function clean(v, n) { return String(v || '').replace(/[<>]/g, '').trim().slice(0, n); }
 
 function doGet(e) {
+  if (e.parameter.game === 'word') {
+    const wd = Number(e.parameter.date);
+    const rows = tab('word').getDataRange().getValues()
+      .filter(r => Number(r[1]) === wd)
+      .map(r => ({ n: String(r[2]), g: Number(r[3]), s: Number(r[4]) }))
+      .sort((a, b) => a.g - b.g || a.s - b.s).slice(0, 50);
+    return out(rows);
+  }
   const d = Number(e.parameter.date), l = Number(e.parameter.level);
   const rows = tab('scores').getDataRange().getValues()
     .filter(r => Number(r[1]) === d && Number(r[2]) === l)
@@ -18,7 +26,7 @@ function doGet(e) {
 function doPost(e) {
   let b; try { b = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false }); }
   const lock = LockService.getScriptLock(); lock.waitLock(5000);
-  try { return b.t === 'msg' ? message(b) : score(b); } finally { lock.releaseLock(); }
+  try { return b.t === 'msg' ? message(b) : b.t === 'word' ? word(b) : score(b); } finally { lock.releaseLock(); }
 }
 
 function score(b) {
@@ -26,6 +34,14 @@ function score(b) {
   const d = Number(b.d), l = Number(b.l), s = Number(b.s);
   if (!name || !(l >= 0 && l <= 2) || !(s >= MIN_SEC[l] && s < 36000) || !/^\d{8}$/.test(String(b.d))) return out({ ok: false });
   tab('scores').appendRow([new Date(), d, l, name, s, Number(b.m) || 0, Number(b.h) || 0]);
+  return out({ ok: true });
+}
+
+function word(b) {
+  const name = clean(b.n, 12).replace(/["'&]/g, '');
+  const d = Number(b.d), g = Number(b.g), s = Number(b.s);
+  if (!name || !/^\d{8}$/.test(String(b.d)) || !(g >= 1 && g <= 2000) || !(s >= 5 && s < 86400)) return out({ ok: false });
+  tab('word').appendRow([new Date(), d, name, g, s]);
   return out({ ok: true });
 }
 
