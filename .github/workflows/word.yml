@@ -4,7 +4,7 @@ on:
     - cron: '7 14 * * *'   # 매일 23:07 (한국 시간)
   workflow_dispatch:
   push:
-    paths: ['_tools/build_word.py', '.github/workflows/word.yml']
+    paths: ['_tools/build_word.py', '_tools/answers.txt', '.github/workflows/word.yml']
 permissions:
   contents: write
 jobs:

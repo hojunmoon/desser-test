@@ -9,7 +9,7 @@ URL = 'https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.ko.300.vec.gz'
 READ, VOCAB, ANS_POOL, DAYS_AHEAD = 300_000, 40_000, 6_000, 30
 OUT, START = 'kword', datetime.date(2026, 12, 14)
 BAN = set('''자살 살인 성폭행 강간 마약 시체 폭탄 테러 섹스 성관계 포르노 학살 사망 죽음 장례 유족 범죄 피해자 가해자 폭행 납치 고문 전쟁 총기 자해 노출 성기 음란 혐오 장애인 장애 질병 코로나 환자 정당 대통령 종교'''.split())
-HANGUL = re.compile(r'^[가-힣]{2,5}$')
+HANGUL = re.compile(r'^[가-힣]{1,5}$')
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -27,7 +27,10 @@ def main():
     V = np.vstack(vecs); V /= np.linalg.norm(V, axis=1, keepdims=True)
     with open(f'{OUT}/vocab.json', 'w', encoding='utf-8') as fp:
         json.dump([w for w, _ in words], fp, ensure_ascii=False, separators=(',', ':'))
-    pool = [i for i, (w, tag) in enumerate(words[:ANS_POOL]) if tag == 'NNG' and 2 <= len(w) <= 3 and w not in BAN]
+    idx = {w: i for i, (w, _) in enumerate(words)}
+    want = open('_tools/answers.txt', encoding='utf-8').read().split()
+    pool = [idx[w] for w in dict.fromkeys(want) if w in idx and w not in BAN]
+    print('answer list', len(want), '-> in vocab', len(pool), 'missing:', [w for w in want if w not in idx][:80])
     random.Random(20261214).shuffle(pool)
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
     keep = set()
