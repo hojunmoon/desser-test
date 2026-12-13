@@ -40,17 +40,23 @@ $('app').innerHTML=`
 </section>`;
 const dl=$('dList');if(dl)dl.innerHTML=Object.entries(T).map(([k,t])=>`<a href="#${k}" data-k="${k}"><b>${t.n}</b><span>${t.l}</span></a>`).join('');
 const mo=$('more');if(mo)mo.innerHTML=TESTS.filter(x=>!location.pathname.endsWith(x.f)).map(x=>`<a href="${x.f}" style="background:${x.c}">${x.n}</a>`).join('');
-let i=0,ans=[];
+let i=0,ans=[],sel=[];
 const show=id=>{['start','quiz','result'].forEach(s=>$(s).style.display=s===id?'block':'none');window.scrollTo(0,0)};
 const draw=()=>{const [q,o]=Q[i];$('qNum').textContent=`${i+1} / ${Q.length}`;$('qText').textContent=q;$('barFill').style.width=(i/Q.length*100)+'%';$('opts').innerHTML=o.map((x,j)=>`<button class="opt" data-j="${j}">${x[0]}</button>`).join('');$('backBtn').style.visibility=i?'visible':'hidden'};
 const result=k=>{const t=T[k];if(!t)return;$('rArt').innerHTML=face(k,'width="180" height="140"');$('rName').textContent=t.n;$('rLine').textContent=t.l;$('rDesc').textContent=t.d;$('rTraits').innerHTML=t.t.map(x=>`<li>#${x}</li>`).join('');$('rGood').textContent=t.g;$('rBad').textContent=t.b;$('toast').textContent='';try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}show('result')};
-const finish=()=>{const s={},last={};ans.forEach((k,j)=>{s[k]=(s[k]||0)+1;last[k]=j});result(Object.keys(s).sort((a,b)=>s[b]-s[a]||last[b]-last[a])[0])};
-$('goBtn').onclick=()=>{i=0;ans=[];draw();show('quiz')};
-$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=Q[i][1][+b.dataset.j][1];if(++i<Q.length)draw();else{ans.length=Q.length;finish()}};
+const LZ=['첫 번째','두 번째','세 번째','네 번째'];
+const lazy=j=>{$('rArt').innerHTML='<svg viewBox="0 0 180 140" width="180" height="140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="#ffd9d9" stroke="#2b1a17" stroke-width="5"/><path d="M55 58 L80 66 M125 58 L100 66" stroke="#2b1a17" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="74" r="6" fill="#2b1a17"/><circle cx="110" cy="74" r="6" fill="#2b1a17"/><path d="M76 100 Q90 90 104 100" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+ $('rName').innerHTML='똑바로 해<br>이놈아~';$('rLine').textContent=`${LZ[j]} 답만 ${Q.length}번 연속으로 누르셨어요`;
+ $('rDesc').textContent='손가락 운동은 잘 봤어요. 그런데 이러면 결과가 당신이 아니라 버튼 위치를 닮게 돼요. 질문을 읽고 진짜 내 모습에 가까운 답을 골라 주세요.';
+ $('rTraits').innerHTML='<li>#성의없음</li><li>#손가락운동</li><li>#다시해</li>';$('rGood').textContent='다시 하기';$('rBad').textContent='대충 하기';$('toast').textContent='';
+ try{history.replaceState(null,'','#lazy-'+j)}catch(e){}show('result')};
+const finish=()=>{if(sel.length===Q.length&&sel.every(x=>x===sel[0]))return lazy(sel[0]);const s={},last={};ans.forEach((k,j)=>{s[k]=(s[k]||0)+1;last[k]=j});result(Object.keys(s).sort((a,b)=>s[b]-s[a]||last[b]-last[a])[0])};
+$('goBtn').onclick=()=>{i=0;ans=[];sel=[];draw();show('quiz')};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=Q[i][1][+b.dataset.j][1];sel[i]=+b.dataset.j;if(++i<Q.length)draw();else{ans.length=Q.length;sel.length=Q.length;finish()}};
 $('backBtn').onclick=()=>{if(i>0){i--;draw()}};
 $('againBtn').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('start')};
 $('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`${D.shareText} ${$('rName').textContent}! 너는 뭐 나와? ${location.href}`);$('toast').textContent='링크를 복사했어요. 카톡에 붙여 넣어 보내 보세요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
 if(dl)dl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();result(a.dataset.k)};
-const h=location.hash.slice(1);if(T[h])result(h);
+const h=location.hash.slice(1);if(T[h])result(h);else{const lm=h.match(/^lazy-([0-3])$/);if(lm)lazy(+lm[1])}
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k])result(k)});
 }
