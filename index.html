@@ -75,9 +75,36 @@ if(!skip){
 .bnav button{min-height:40px;min-width:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:20px}
 .dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink);width:20px;border-radius:4px}
 </style>
+<style>
+.cb{display:grid;gap:12px;margin-top:16px}
+.cb a{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:8px;min-height:150px;padding:22px 20px;border-radius:24px;color:#fff;text-decoration:none;box-shadow:var(--sh);transition:transform .15s}
+.cb a:hover{transform:translateY(-3px)}
+.cb small{display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.cb h2{font:400 clamp(28px,8vw,34px)/1.15 Jua,"Noto Sans KR",sans-serif;margin:0 0 6px}
+.cb p{margin:0;font-size:14px;opacity:.92}
+.cb .go2{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-weight:700;font-size:14px}
+.cb .ic{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cb .ic span{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.cb .ic svg{width:84%;height:84%}
+.cb .ic.one{grid-template-columns:1fr}.cb .ic.one span{border-radius:20px}
+.sh2{font:400 22px/1.2 Jua,"Noto Sans KR",sans-serif;margin:30px 0 0}
+.ch2{display:flex;align-items:center;gap:10px;margin-top:12px}
+.back{text-decoration:none;min-height:44px;padding:0 14px 0 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.chero{margin-top:14px;border-radius:24px;padding:24px 22px;color:#fff;box-shadow:var(--sh)}
+.chero h2{font:400 clamp(30px,8vw,38px)/1.15 Jua,"Noto Sans KR",sans-serif;margin:0 0 6px}
+.chero p{margin:0;opacity:.92}
+.others{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.others a{border-radius:99px;padding:10px 16px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+@media (min-width:760px){.cb{grid-template-columns:1fr 1fr;gap:16px}.cb a{min-height:190px;padding:28px 30px;grid-template-columns:minmax(0,1fr) 150px}.chero{padding:34px}}
+</style>
 <section class="head"><div><h1>몽글<em>테스트</em></h1><p>성격 검사 · 사주 · 1분 테스트</p></div></section>
+<div id="home">
+<div class="cb" id="cb"></div>
+<h2 class="sh2">지금 많이 하는 것</h2>
 <div class="bn" id="bn"></div>
 <div class="bnav"><button id="bp" aria-label="이전 배너">‹</button><div class="dots" id="dots"></div><button id="bx" aria-label="다음 배너">›</button></div>
+</div>
+<div id="catv" hidden></div>
 
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 4px;padding:0 16px 4px;scrollbar-width:none}
@@ -113,8 +140,7 @@ if(!skip){
 }
 @media (min-width:1100px){.bn a{flex-basis:calc(33.333% - 8px)}}
 </style>
-<nav class="tabs" id="tabs" aria-label="카테고리"></nav>
-<div id="cats"></div>
+
 
 <div class="ad">광고 자리</div>
 <section class="info">
@@ -177,11 +203,16 @@ $('bp').onclick=()=>go(cur-1);$('bx').onclick=()=>go(cur+1);
 let auto=setInterval(()=>go(cur+1),5000);bn.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(auto);
 const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${I[x.i]||face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
-const render=sel=>{$('cats').innerHTML=C.filter(c=>sel==='all'||c.id===sel).map(c=>{const it=L.filter(x=>(x.cat||'cute')===c.id);return it.length?`<section class="cat"><h2>${c.n}</h2><p>${c.d}</p><div class="grid">${it.map(card).join('')}</div></section>`:''}).join('');
- [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.c===sel))};
-$('tabs').innerHTML=[{id:'all',n:'전체'},...C].map(c=>`<button data-c="${c.id}">${c.id==='all'?'전체':c.n}</button>`).join('');
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)render(b.dataset.c)};
-render('all');
+const CI={cute:{c:'#ff6f9c',ic:['mac','cat','heart','hearts'],t:'1분 컷'},mind:{c:'#3f51b5',ic:['tiles','clip','ennea'],t:'진지하게'},fortune:{c:'#1c1714',ic:['seal'],t:'전통 풀이'},game:{c:'#1f8a8a',ic:['grid'],t:'매일 랭킹'}};
+const items=id=>L.filter(x=>(x.cat||'cute')===id);
+$('cb').innerHTML=C.map(c=>{const ci=CI[c.id]||{c:'#555',ic:[],t:''},it=items(c.id),ic=ci.ic.slice(0,4);return `<a href="#${c.id}" style="background:${ci.c}"><div><small>${ci.t} · ${it.length}개</small><h2>${c.n}</h2><p>${c.d}</p><span class="go2">들어가기 ›</span></div><div class="ic ${ic.length<2?'one':''}">${ic.map(k=>`<span>${I[k]||''}</span>`).join('')}</div></a>`}).join('');
+const route=()=>{const h=location.hash.slice(1),c=C.find(x=>x.id===h);
+ if(!c){$('home').hidden=false;$('catv').hidden=true;return}
+ const ci=CI[c.id]||{c:'#555'};
+ $('catv').innerHTML=`<div class="ch2"><a class="back" href="#" id="bk">‹ 처음으로</a></div><section class="chero" style="background:${ci.c}"><h2>${c.n}</h2><p>${c.d} · ${items(c.id).length}개</p></section><div class="grid" style="margin-top:16px">${items(c.id).map(card).join('')}</div><div class="others">${C.filter(o=>o.id!==c.id).map(o=>`<a href="#${o.id}" style="background:${(CI[o.id]||{}).c||'#555'}">${o.n} ›</a>`).join('')}</div>`;
+ $('home').hidden=true;$('catv').hidden=false;window.scrollTo(0,0);
+ $('bk').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname);route()}};
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
