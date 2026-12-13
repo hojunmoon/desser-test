@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=9">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<script src="ga.js?v=1" async></script>
 </head>
 <body>
 <style>
@@ -208,11 +209,13 @@ const L=[
  {f:'mbti-quick.html',i:'tiles',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
  {f:'mbti.html',i:'clip',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
  {f:'enneagram.html',i:'ennea',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
+ {f:'newyear.html',i:'sheep',n:'2027 정미년 신년운세',d:'띠별 운세와 생년월일로 보는 나의 2027년',c:'#a4161a',k:'#d4a24c',cat:'fortune',nw:1},
  {f:'saju.html',i:'seal',n:'내 사주 풀어보기',d:'십신·대운·신살까지 보는 상세 사주',c:'#1c1714',k:'#f2c14e',cat:'fortune',nw:1},
  {f:'word.html',i:'abc',n:'오늘의 단어',d:'유사도 힌트로 비밀 단어 맞히기 · 매일 랭킹',c:'#5b3fd6',k:'#fff',cat:'game',nw:1},
  {f:'sudoku.html',i:'grid',n:'오늘의 스도쿠 대결',d:'쉬움 · 중간 · 어려움 · 매일 랭킹',c:'#1f8a8a',k:'#fff',cat:'game',nw:1}
 ];
 const BN=[
+ {f:'newyear.html',i:'sheep',t:'2027 신년운세',n:'붉은 양의 해, 나의 2027년',d:'띠별 운세 · 생년월일 풀이',c:'#a4161a',k:'#d4a24c'},
  {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'십신 · 대운 · 신살까지 상세 풀이',c:'#1c1714',k:'#f2c14e'},
  {f:'mbti.html',i:'clip',t:'정밀 검사',n:'16가지 성격유형',d:'80문항으로 일, 연애, 스트레스 상황까지',c:'#3f51b5',k:'#9b8ee0'},
  {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
@@ -229,6 +232,7 @@ const I={
  grid:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><rect x="20" y="4" width="60" height="72" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M40 4v72M60 4v72M20 28h60M20 52h60" stroke="#2b1a17" stroke-width="2"/><text x="30" y="21" fill="#2b1a17">5</text><text x="70" y="45" fill="#2b1a17">3</text><text x="50" y="69" fill="#1f8a8a">9</text><text x="50" y="21" fill="#1f8a8a">7</text><text x="30" y="69" fill="#2b1a17">1</text></svg>`,
  hearts:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M36 66C10 48 8 26 22 20c8-3 14 2 14 8 0-6 6-11 14-8 14 6 12 28-14 46Z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M66 62C44 47 42 29 54 24c7-3 12 2 12 7 0-5 5-10 12-7 12 5 10 23-12 38Z" fill="#ff4d7e" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><text x="50" y="14" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="13" fill="#2b1a17">87%</text></svg>`,
  abc:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" text-anchor="middle"><rect x="10" y="20" width="24" height="30" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="20" width="24" height="30" rx="6" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><rect x="66" y="20" width="24" height="30" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><text x="22" y="42" font-size="17" fill="#2b1a17">몽</text><text x="50" y="42" font-size="17" fill="#2b1a17">?</text><text x="78" y="42" font-size="17" fill="#2b1a17">글</text><path d="M18 64h64" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M18 64h40" stroke="#5b3fd6" stroke-width="5" stroke-linecap="round"/></svg>`,
+ sheep:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="52" cy="46" rx="30" ry="22" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="34" cy="34" r="9" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="28" r="10" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="68" cy="32" r="9" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="26" cy="50" rx="11" ry="12" fill="#3b2a22" stroke="#2b1a17" stroke-width="3"/><circle cx="23" cy="48" r="2" fill="#fff"/><path d="M40 66v8M64 66v8" stroke="#2b1a17" stroke-width="4" stroke-linecap="round"/><text x="78" y="20" font-family="Noto Serif KR,serif" font-weight="900" font-size="16" fill="#d4a24c">未</text></svg>`,
  seal:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="22" y="6" width="56" height="68" rx="6" fill="#b8322a"/><rect x="28" y="12" width="44" height="56" rx="3" fill="none" stroke="#f7efe2" stroke-width="2"/><text x="50" y="52" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="34" fill="#f7efe2">命</text></svg>`
 };
 const $=id=>document.getElementById(id);
@@ -243,7 +247,7 @@ $('bp').onclick=()=>go(cur-1);$('bx').onclick=()=>go(cur+1);
 let auto=setInterval(()=>go(cur+1),5000);bn.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(auto);
 const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${I[x.i]||face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
-const CI={cute:{c:'#ff5c8a',ic:['mac','cat','heart','hearts'],t:'1분 컷'},mind:{c:'#3f51b5',ic:['tiles','clip','ennea'],t:'진지하게'},fortune:{c:'#1c1714',ic:['seal'],t:'전통 풀이'},game:{c:'#1f8a8a',ic:['abc','grid'],t:'매일 랭킹'}};
+const CI={cute:{c:'#ff5c8a',ic:['mac','cat','heart','hearts'],t:'1분 컷'},mind:{c:'#3f51b5',ic:['tiles','clip','ennea'],t:'진지하게'},fortune:{c:'#1c1714',ic:['sheep','seal'],t:'전통 풀이'},game:{c:'#1f8a8a',ic:['abc','grid'],t:'매일 랭킹'}};
 const items=id=>L.filter(x=>(x.cat||'cute')===id);
 $('cb').innerHTML=C.map(c=>{const ci=CI[c.id]||{c:'#555',ic:[],t:''},it=items(c.id),ic=ci.ic.slice(0,4);return `<a href="#${c.id}" style="background:${ci.c}"><div class="tp"><div class="ic">${ic.map(k=>`<span>${I[k]||''}</span>`).join('')}</div><small>${it.length}개</small></div><div><h2>${c.n}</h2><p>${c.d}</p></div><span class="ar" aria-hidden="true">›</span></a>`}).join('');
 $('nT').textContent=L.length+'개';
