@@ -21,6 +21,43 @@
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 </head>
 <body>
+<style>
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 1px 1px,var(--dot) 1.2px,transparent 0) 0 0/22px 22px,var(--page);transition:opacity .45s,transform .45s}
+#intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#intro .in{text-align:center;padding:20px}
+#intro .bl{display:flex;justify-content:center;gap:10px;margin-bottom:18px;height:56px}
+#intro .bl svg{width:64px;height:50px;opacity:0;animation:drop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro h1{font:400 clamp(52px,15vw,92px)/1.1 Jua,"Noto Sans KR",sans-serif;margin:0;display:flex;justify-content:center;letter-spacing:.01em}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(30px) scale(.6);animation:pop .55s cubic-bezier(.3,1.7,.5,1) forwards}
+#intro h1 span.c{color:#ff6f9c}
+#intro p{color:var(--mute);margin:12px 0 0;opacity:0;animation:fade .6s forwards}
+#intro button{margin-top:34px;min-height:58px;padding:0 46px;border-radius:99px;background:var(--ink);color:var(--page);font:700 19px "IBM Plex Sans KR","Noto Sans KR",sans-serif;letter-spacing:.12em;opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+#intro button.on{opacity:1;transform:none;pointer-events:auto;animation:beat 1.6s .5s infinite}
+#intro button:hover{box-shadow:0 14px 34px rgba(255,111,156,.45)}
+#intro .sk{position:absolute;bottom:24px;left:0;right:0;text-align:center}
+#intro .sk a{color:var(--mute);font-size:13px}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-40px)}100%{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#intro h1 span,#intro .bl svg,#intro p{animation:none;opacity:1;transform:none}#intro button{transition:none}}
+</style>
+<script>
+{
+let skip=false;try{skip=sessionStorage.getItem('intro')==='1'}catch(e){}
+if(!skip){
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,W='몽글테스트',d=rm?0:.22;
+ const f=c=>`<svg viewBox="0 0 180 140"><rect x="25" y="25" width="130" height="95" rx="40" fill="${c}" stroke="#2b1a17" stroke-width="6"/><circle cx="68" cy="68" r="7" fill="#2b1a17"/><circle cx="112" cy="68" r="7" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
+ const el=document.createElement('div');el.id='intro';el.setAttribute('role','dialog');el.setAttribute('aria-label','몽글테스트 시작 화면');
+ const end=W.length*d+.3;
+ el.innerHTML=`<div class="in"><div class="bl">${['#9be7c4','#ffe3ec','#ffd23f'].map((c,i)=>f(c).replace('<svg',`<svg style="animation-delay:${end+.15*i}s"`)).join('')}</div><h1 aria-label="${W}">${[...W].map((ch,i)=>`<span class="${i>=2?'c':''}" style="animation-delay:${i*d}s">${ch}</span>`).join('')}</h1><p style="animation-delay:${end}s">성격 검사 · 사주 · 1분 테스트</p><button id="go" type="button">START</button></div><div class="sk"><a href="#" id="sk">바로 들어가기</a></div>`;
+ document.body.prepend(el);document.documentElement.style.overflow='hidden';
+ const btn=el.querySelector('#go');setTimeout(()=>{btn.classList.add('on')},(end+.6)*1000*(rm?0:1));
+ const enter=e=>{if(e)e.preventDefault();try{sessionStorage.setItem('intro','1')}catch(x){}el.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>el.remove(),rm?0:460)};
+ btn.onclick=enter;el.querySelector('#sk').onclick=enter;
+}
+}
+</script>
 <main class="wrap">
 
 <style>
