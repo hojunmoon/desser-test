@@ -5,7 +5,8 @@ const TESTS=[
  {f:'love.html',n:'연애할 때 나는 어떤 유형?',c:'#ff5a5f'},
  {f:'travel.html',n:'나에게 어울리는 여행지는?',c:'#14a6b8'},
  {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
- {f:'saju.html',n:'내 사주 풀어보기',c:'#5b4bdb'}
+ {f:'saju.html',n:'내 사주 풀어보기',c:'#1c1714'},
+ {f:'namefit.html',n:'이름 궁합',c:'#ff7aa2'}
 ];
 const D=window.TEST,T=D.types,Q=D.q;
 const $=id=>document.getElementById(id);

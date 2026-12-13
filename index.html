@@ -85,6 +85,7 @@ const L=[
  {f:'animal.html',i:'cat',n:'나랑 닮은 동물은?',d:'여우, 강아지, 고양이 중 나는?',c:'#3d9bff',k:'#f5c26b'},
  {f:'love.html',i:'heart',n:'연애할 때 나는 어떤 유형?',d:'직진형부터 츤데레형까지 연애 스타일 테스트',c:'#ff5a5f',k:'#ffb3c7'},
  {f:'travel.html',i:'bag',n:'나에게 어울리는 여행지는?',d:'제주, 도쿄, 파리… 나와 맞는 여행지',c:'#14a6b8',k:'#ffc145'},
+ {f:'namefit.html',i:'hearts',n:'이름 궁합',d:'공책에 적던 그 계산법, 획수로 보는 궁합',c:'#ff7aa2',k:'#ffb3c7',nw:1},
  {f:'mbti-quick.html',i:'tiles',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
  {f:'mbti.html',i:'clip',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
  {f:'enneagram.html',i:'ennea',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
@@ -106,6 +107,7 @@ const I={
  clip:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="24" y="8" width="52" height="68" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="3" width="24" height="12" rx="4" fill="#9b8ee0" stroke="#2b1a17" stroke-width="3"/><path d="M33 30l4 4 7-8M33 46l4 4 7-8M33 62l4 4 7-8" stroke="#3f51b5" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 31h18M50 47h18M50 63h12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/></svg>`,
  ennea:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="34" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M50 6 L79.4 57 L20.6 57Z" stroke="#2a9d8f" stroke-width="2.5" fill="none"/><path d="M71.9 14 L61.6 72 L82.4 52.4 L17.6 27.6 L38.4 72 L28.1 14Z" stroke="#e76f51" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>`,
  grid:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><rect x="20" y="4" width="60" height="72" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M40 4v72M60 4v72M20 28h60M20 52h60" stroke="#2b1a17" stroke-width="2"/><text x="30" y="21" fill="#2b1a17">5</text><text x="70" y="45" fill="#2b1a17">3</text><text x="50" y="69" fill="#1f8a8a">9</text><text x="50" y="21" fill="#1f8a8a">7</text><text x="30" y="69" fill="#2b1a17">1</text></svg>`,
+ hearts:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M36 66C10 48 8 26 22 20c8-3 14 2 14 8 0-6 6-11 14-8 14 6 12 28-14 46Z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M66 62C44 47 42 29 54 24c7-3 12 2 12 7 0-5 5-10 12-7 12 5 10 23-12 38Z" fill="#ff4d7e" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><text x="50" y="14" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="13" fill="#2b1a17">87%</text></svg>`,
  seal:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="22" y="6" width="56" height="68" rx="6" fill="#b8322a"/><rect x="28" y="12" width="44" height="56" rx="3" fill="none" stroke="#f7efe2" stroke-width="2"/><text x="50" y="52" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="34" fill="#f7efe2">命</text></svg>`
 };
 const $=id=>document.getElementById(id);
