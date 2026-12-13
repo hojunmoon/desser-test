@@ -1,4 +1,4 @@
-// 몽글테스트 서버: 스도쿠 랭킹 + 제작자에게 쪽지
+// 몽글테스트 서버: 스도쿠·단어 랭킹 + 제작자에게 쪽지 + 크리스마스 메모 트리
 // 구글 시트 > 확장 프로그램 > Apps Script 에 통째로 붙여 넣고, 웹 앱으로 배포하세요.
 const OWNER = 'hoduragi3659@gmail.com';
 const MIN_SEC = [60, 120, 180]; // 난이도별 최소 인정 시간(초)
@@ -14,6 +14,7 @@ function av(a) { a = String(a || ''); return /^[0-9a-z]{4}$/.test(a) ? a : ''; }
 function clean(v, n) { return String(v || '').replace(/[<>]/g, '').trim().slice(0, n); }
 
 function doGet(e) {
+  if (e.parameter.tree) return treeGet(e.parameter.tree, e.parameter.k);
   if (e.parameter.game === 'word') {
     const wd = Number(e.parameter.date);
     const rows = tab('word').getDataRange().getValues()
@@ -33,7 +34,11 @@ function doGet(e) {
 function doPost(e) {
   let b; try { b = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false }); }
   const lock = LockService.getScriptLock(); lock.waitLock(5000);
-  try { return b.t === 'msg' ? message(b) : b.t === 'word' ? word(b) : score(b); } finally { lock.releaseLock(); }
+  try {
+    if (b.t === 'tree') return treeNew(b);
+    if (b.t === 'note') return noteNew(b);
+    if (b.t === 'ndel') return noteDel(b);
+    return b.t === 'msg' ? message(b) : b.t === 'word' ? word(b) : score(b); } finally { lock.releaseLock(); }
 }
 
 function score(b) {
@@ -65,5 +70,64 @@ function message(b) {
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) opt.replyTo = em;
     MailApp.sendEmail(opt);
   }
+  return out({ ok: true });
+}
+
+// ───── 크리스마스 메모 트리 ─────
+// trees: [만든 시각, 트리ID, 주인키, 닉네임, 꾸미기코드]
+// notes: [단 시각, 트리ID, 메모ID, 보낸 이름, 장식 번호, 메모, 삭제여부]
+const OPEN_AT = new Date('2026-12-25T00:00:00+09:00'); // 이때부터 주인이 메모를 읽을 수 있어요
+const PURGE_AT = new Date('2027-02-01T00:00:00+09:00'); // 이때 트리와 메모를 모두 지워요
+const NOTE_MAX = 300; // 트리 하나에 달 수 있는 최대 메모 수
+const MSG_BAD = ['시발','씨발','씨빨','시빨','ㅅㅂ','ㅆㅂ','병신','븅신','ㅂㅅ','좆','개새','새끼','니애미','니애비','느금','엠창','창녀','걸레','섹스','보지','자지','fuck','shit','bitch','cunt','whore','nigg'];
+function bad(t) { const s = String(t).toLowerCase().replace(/[\s0-9_.,!?~\-]/g, ''); return MSG_BAD.some(w => s.includes(w)); }
+function rid(n) { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let r = ''; for (let i = 0; i < n; i++) r += c[Math.floor(Math.random() * c.length)]; return r; }
+function rowsOf(name, id, col) { // 해당 트리ID가 들어 있는 행만 빠르게 찾기
+  const sh = tab(name); const hits = sh.createTextFinder(id).matchEntireCell(true).findAll();
+  const rows = hits.filter(h => h.getColumn() === col).map(h => h.getRow());
+  if (rows.length <= 3) return rows.map(r => ({ row: r, v: sh.getRange(r, 1, 1, 7).getValues()[0] }));
+  const all = sh.getRange(1, 1, sh.getLastRow(), 7).getValues(); // 여러 개면 한 번에 읽기
+  return rows.map(r => ({ row: r, v: all[r - 1] }));
+}
+function purge() {
+  if (new Date() < PURGE_AT) return;
+  const p = PropertiesService.getScriptProperties(); if (p.getProperty('purged')) return;
+  ['trees', 'notes'].forEach(n => { const sh = tab(n); if (sh.getLastRow() > 0) sh.deleteRows(1, sh.getLastRow()); });
+  p.setProperty('purged', '1');
+}
+function treeOf(id) { id = String(id || ''); if (!/^[a-z2-9]{7}$/.test(id)) return null; const r = rowsOf('trees', id, 2); return r.length ? r[0].v : null; }
+function treeGet(id, k) {
+  purge();
+  const t = treeOf(id); if (!t) return out({ ok: false, err: 'none' });
+  const open = new Date() >= OPEN_AT, own = !!k && String(k) === String(t[2]);
+  const notes = rowsOf('notes', id, 2).map(r => r.v).filter(v => !v[6])
+    .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+    .map(v => { const o = { i: String(v[2]), f: String(v[3]), o: Number(v[4]) }; if (own && open) { o.m = String(v[5]); o.d = Utilities.formatDate(new Date(v[0]), 'Asia/Seoul', 'M월 d일'); } return o; });
+  return out({ ok: true, n: String(t[3]), c: String(t[4]), own: own, open: open, notes: notes });
+}
+function treeNew(b) {
+  purge();
+  const name = clean(b.n, 12).replace(/["'&]/g, ''), c = String(b.c || '');
+  if (!nickOk(name) || !/^[0-9a-z]{4}$/.test(c)) return out({ ok: false });
+  let id; do { id = rid(7); } while (treeOf(id));
+  const key = rid(16);
+  tab('trees').appendRow([new Date(), id, key, name, c]);
+  return out({ ok: true, id: id, key: key });
+}
+function noteNew(b) {
+  const id = String(b.id || ''), t = treeOf(id); if (!t) return out({ ok: false, err: 'none' });
+  if (new Date() >= PURGE_AT) return out({ ok: false });
+  const f = clean(b.f, 10), m = clean(b.m, 300), o = Number(b.o);
+  if (f.length < 1 || m.length < 2 || !(o >= 0 && o < 12)) return out({ ok: false });
+  if (bad(f) || bad(m)) return out({ ok: false, err: 'bad' });
+  if (rowsOf('notes', id, 2).filter(r => !r.v[6]).length >= NOTE_MAX) return out({ ok: false, err: 'full' });
+  tab('notes').appendRow([new Date(), id, rid(8), f, o, m, '']);
+  return out({ ok: true });
+}
+function noteDel(b) {
+  const id = String(b.id || ''), t = treeOf(id); if (!t || String(b.k) !== String(t[2])) return out({ ok: false });
+  const sh = tab('notes'); const hit = rowsOf('notes', id, 2).find(r => String(r.v[2]) === String(b.i));
+  if (!hit) return out({ ok: false });
+  sh.getRange(hit.row, 7).setValue('x');
   return out({ ok: true });
 }

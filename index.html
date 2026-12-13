@@ -250,6 +250,7 @@ const C=[
  {id:'game',n:'두뇌 게임',d:'매일 같은 문제로 겨루는 랭킹전'}
 ];
 const L=[
+ {f:'tree.html',i:'tree',n:'크리스마스 메모 트리',d:'트리를 꾸미고 친구들에게 메모 받기 · 25일에 열려요',c:'#1d2a4d',k:'#3fa46a',nw:1},
  {f:'dessert.html',i:'mac',n:'나랑 닮은 디저트는?',d:'마카롱? 붕어빵? 나와 닮은 디저트 찾기',c:'#ff6f9c',k:'#9be7c4'},
  {f:'animal.html',i:'cat',n:'나랑 닮은 동물은?',d:'여우, 강아지, 고양이 중 나는?',c:'#3d9bff',k:'#f5c26b'},
  {f:'love.html',i:'heart',n:'연애할 때 나는 어떤 유형?',d:'직진형부터 츤데레형까지 연애 스타일 테스트',c:'#ff5a5f',k:'#ffb3c7'},
@@ -264,6 +265,7 @@ const L=[
  {f:'sudoku.html',i:'grid',n:'오늘의 스도쿠 대결',d:'쉬움 · 중간 · 어려움 · 매일 랭킹',c:'#1f8a8a',k:'#fff',cat:'game',nw:1}
 ];
 const BN=[
+ {f:'tree.html',i:'tree',t:'크리스마스 한정',n:'내 트리에 메모를 달아 줘!',d:'친구들이 단 메모는 12월 25일에 열려요',c:'#1d2a4d',k:'#3fa46a'},
  {f:'newyear.html',i:'sheep',t:'2027 신년운세',n:'붉은 양의 해, 나의 2027년',d:'띠별 운세 · 생년월일 풀이',c:'#a4161a',k:'#d4a24c'},
  {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'십신 · 대운 · 신살까지 상세 풀이',c:'#1c1714',k:'#f2c14e'},
  {f:'mbti.html',i:'clip',t:'정밀 검사',n:'16가지 성격유형',d:'80문항으로 일, 연애, 스트레스 상황까지',c:'#3f51b5',k:'#9b8ee0'},
@@ -271,6 +273,7 @@ const BN=[
  {f:'sudoku.html',i:'grid',t:'매일 랭킹전',n:'오늘의 스도쿠 대결',d:'모두 같은 문제, 누가 제일 빠를까?',c:'#1f8a8a',k:'#fff'}
 ];
 const I={
+ tree:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="45" y="64" width="10" height="12" rx="2" fill="#9a6236" stroke="#2b1a17" stroke-width="3"/><path d="M50 22L76 66H24z" fill="#2b7a4b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 14L70 48H30z" fill="#3fa46a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 2l3.5 7 7.5 1-5.5 5 1.5 7.5L50 19l-7 3.5 1.5-7.5-5.5-5 7.5-1z" fill="#ffd23f" stroke="#2b1a17" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="38" r="4.5" fill="#e94b5a" stroke="#2b1a17" stroke-width="2"/><circle cx="58" cy="52" r="4.5" fill="#ffd23f" stroke="#2b1a17" stroke-width="2"/><circle cx="38" cy="58" r="4.5" fill="#7fd3ff" stroke="#2b1a17" stroke-width="2"/><rect x="62" y="58" width="14" height="14" rx="3" fill="#ff5c8a" stroke="#2b1a17" stroke-width="2.5"/></svg>`,
  mac:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="26" rx="34" ry="15" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="34" width="64" height="11" rx="5.5" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="50" cy="54" rx="34" ry="14" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><path d="M22 40h56" stroke="#9be7c4" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
  cat:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M22 30 L26 6 L42 20 Q50 18 58 20 L74 6 L78 30 Q84 66 50 72 Q16 66 22 30Z" fill="#f5c26b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="42" r="4" fill="#2b1a17"/><circle cx="62" cy="42" r="4" fill="#2b1a17"/><path d="M46 52 L50 55 L54 52 M50 55 Q46 61 42 58 M50 55 Q54 61 58 58" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 48h18M12 56h16M72 48h18M72 56h16" stroke="#2b1a17" stroke-width="2" stroke-linecap="round"/></svg>`,
  heart:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 72 C14 50 14 14 34 12 C44 11 49 19 50 23 C51 19 56 11 66 12 C86 14 86 50 50 72Z" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M32 26 Q30 34 36 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd23f"/></svg>`,
@@ -296,7 +299,7 @@ $('bp').onclick=()=>go(cur-1);$('bx').onclick=()=>go(cur+1);
 let auto=setInterval(()=>go(cur+1),5000);bn.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(auto);
 const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${I[x.i]||face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
-const CI={cute:{c:'#ff5c8a',ic:['mac','cat','heart','hearts'],t:'1분 컷'},mind:{c:'#3f51b5',ic:['tiles','clip','ennea'],t:'진지하게'},fortune:{c:'#1c1714',ic:['sheep','seal'],t:'전통 풀이'},game:{c:'#1f8a8a',ic:['abc','grid'],t:'매일 랭킹'}};
+const CI={cute:{c:'#ff5c8a',ic:['tree','mac','cat','heart'],t:'1분 컷'},mind:{c:'#3f51b5',ic:['tiles','clip','ennea'],t:'진지하게'},fortune:{c:'#1c1714',ic:['sheep','seal'],t:'전통 풀이'},game:{c:'#1f8a8a',ic:['abc','grid'],t:'매일 랭킹'}};
 const items=id=>L.filter(x=>(x.cat||'cute')===id);
 $('cb').innerHTML=C.map(c=>{const ci=CI[c.id]||{c:'#555',ic:[],t:''},it=items(c.id),ic=ci.ic.slice(0,4);return `<a href="#${c.id}" style="background:${ci.c}"><div class="tp"><div class="ic">${ic.map(k=>`<span>${I[k]||''}</span>`).join('')}</div><small>${it.length}개</small></div><div><h2>${c.n}</h2><p>${c.d}</p></div><span class="ar" aria-hidden="true">›</span></a>`}).join('');
 $('nT').textContent=L.length+'개';
