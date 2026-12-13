@@ -1,0 +1,84 @@
+/* 성격 검사·사주용 차분한 디자인 */
+:root{color-scheme:light dark;--bg:#3f51b5;--dk:#1a237e;--paper:light-dark(#f4f5f9,#101218);--card:light-dark(#fff,#1a1d26);--soft:light-dark(#eef0f6,#262a36);--line:light-dark(#e3e6ef,#2c3140);--ink:light-dark(#1b1e2b,#eceef5);--mute:light-dark(#646a7e,#a3a9bb);--neg:light-dark(#9aa0b2,#6b7184);--acc:var(--bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{--acc:var(--bg);word-break:keep-all;margin:0;color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(var(--bg) 0,var(--bg) 300px,var(--paper) 300px)}
+h1,h2,h3,.jua{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;min-height:44px}
+.top a{color:#fff;text-decoration:none;font-weight:700;font-size:18px;opacity:.9}
+.ad{margin:20px 0;min-height:90px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;font-size:13px;color:var(--mute);background:var(--card)}
+.rcard>svg,.me>svg{display:none}
+.tag{font-size:14px;color:var(--mute)}
+
+/* 시작 화면 */
+#start{color:#fff;padding:28px 0 36px}
+#start h1{font-size:clamp(32px,8vw,44px)}
+#start h1 br{display:none}
+#start p{margin:10px 0 0;font-size:17px;opacity:.9}
+.meta{font-size:14px;margin-top:14px;opacity:.85}
+.go{background:#fff;color:var(--dk);font-weight:700;font-size:18px;padding:0 32px;margin-top:22px}
+.go:hover{filter:brightness(.96)}
+
+/* 진행 막대 */
+#lk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:8px}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.qn{margin:10px 0 0;font-size:14px;color:var(--mute)}
+
+/* 5점 척도 */
+.lq{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+.lq:last-child{border-bottom:0}
+.lq legend{float:left;width:100%;font-size:17px;font-weight:600;padding:0;margin:0 0 16px;line-height:1.5}
+.lq.ok legend{color:var(--mute)}
+.lk{clear:both;display:flex;justify-content:space-between;align-items:center;max-width:320px;margin:0 auto}
+.lk button{flex:none;min-height:0;padding:0;border-radius:50%;background:transparent;border:2px solid var(--neg);transition:transform .1s,background .1s}
+.lk button:hover{transform:scale(1.08)}
+.lk .s1,.lk .s5{width:44px;height:44px}.lk .s2,.lk .s4{width:36px;height:36px}.lk .s3{width:28px;height:28px;border-color:var(--line)}
+.lk .s4,.lk .s5{border-color:var(--acc)}
+.lk .s1.on,.lk .s2.on{background:var(--neg)}.lk .s3.on{background:var(--mute);border-color:var(--mute)}.lk .s4.on,.lk .s5.on{background:var(--acc)}
+.lkl{display:flex;justify-content:space-between;max-width:320px;margin:8px auto 0;font-size:13px;color:var(--mute)}
+.lknav{display:flex;gap:10px;margin-top:18px}
+.lknav button{flex:1;background:var(--soft);color:var(--ink)}
+.lknav #lkNext{flex:2;background:var(--acc);color:#fff;font-weight:700}
+.lknav #lkNext:disabled{opacity:.35;cursor:default}
+
+/* 결과 */
+#result{display:none;margin-top:8px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 20px}
+#rName{font-size:clamp(44px,13vw,64px);letter-spacing:.02em;color:var(--acc);margin:4px 0 0}
+#rLine{font-size:20px;font-weight:700;margin:2px 0 12px}
+#rDesc{margin:0 0 8px}
+.axes{display:grid;gap:16px;margin:20px 0 6px}
+.ax{font-size:14px}
+.ax .lbl{display:flex;justify-content:space-between;font-weight:600}
+.ax .tr{height:10px;border-radius:5px;background:var(--soft);position:relative;overflow:hidden;margin-top:6px}
+.ax .tr i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--acc)}
+.sec{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.sec h3{font-size:18px;margin-bottom:8px}
+.sec ul{margin:0;padding-left:20px}.sec li{margin:4px 0}
+.sec p{margin:0 0 6px}
+.disc{font-size:13px;color:var(--mute);margin-top:18px}
+.acts{display:grid;gap:10px;margin-top:20px}
+.share{background:var(--acc);color:#fff;font-weight:700}
+.again{background:var(--soft);color:var(--ink)}
+#toast{min-height:22px;font-size:14px;margin-top:8px;color:var(--mute)}
+.traits{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:10px 0}
+.traits li{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:14px}
+
+/* 안내 */
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px}
+.info h2{font-size:22px;margin-bottom:10px}
+.info h3{font-size:18px;margin:22px 0 8px}
+.info p{margin:0 0 10px;color:var(--ink)}
+.dlist{display:grid;gap:6px;margin:8px 0}
+.dlist a{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 2px;color:var(--ink);text-decoration:none}
+.dlist b{flex:none;font-weight:700}
+.dlist span{color:var(--mute);font-size:14px}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.more a{border-radius:14px;padding:14px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.35;min-height:72px;display:flex;align-items:flex-end}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px}
+footer a{color:var(--mute)}

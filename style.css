@@ -1,7 +1,7 @@
 :root{color-scheme:light dark;--bg:#ff6f9c;--dk:#c2185b;--ink:light-dark(#2b1a17,#ffeef3);--card:light-dark(#fff,#1f1418);--soft:light-dark(#fff0f4,#3a2630);--acc:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{word-break:keep-all;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:16px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}

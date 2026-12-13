@@ -16,8 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@900&family=IBM+Plex+Sans+KR:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 </head>
 <body>
@@ -80,24 +80,34 @@ const C=[
  {id:'fortune',n:'사주·운세',d:'태어난 날로 보는 전통 풀이'}
 ];
 const L=[
- {f:'dessert.html',n:'나랑 닮은 디저트는?',d:'마카롱? 붕어빵? 나와 닮은 디저트 찾기',c:'#ff6f9c',k:'#9be7c4'},
- {f:'animal.html',n:'나랑 닮은 동물은?',d:'여우, 강아지, 고양이 중 나는?',c:'#3d9bff',k:'#f5c26b'},
- {f:'love.html',n:'연애할 때 나는 어떤 유형?',d:'직진형부터 츤데레형까지 연애 스타일 테스트',c:'#ff5a5f',k:'#ffb3c7'},
- {f:'travel.html',n:'나에게 어울리는 여행지는?',d:'제주, 도쿄, 파리… 나와 맞는 여행지',c:'#14a6b8',k:'#ffc145'},
- {f:'mbti-quick.html',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
- {f:'mbti.html',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
- {f:'enneagram.html',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
- {f:'saju.html',n:'내 사주 풀어보기',d:'생년월일시로 보는 여덟 글자와 오행',c:'#5b4bdb',k:'#f2c14e',cat:'fortune',nw:1}
+ {f:'dessert.html',i:'mac',n:'나랑 닮은 디저트는?',d:'마카롱? 붕어빵? 나와 닮은 디저트 찾기',c:'#ff6f9c',k:'#9be7c4'},
+ {f:'animal.html',i:'cat',n:'나랑 닮은 동물은?',d:'여우, 강아지, 고양이 중 나는?',c:'#3d9bff',k:'#f5c26b'},
+ {f:'love.html',i:'heart',n:'연애할 때 나는 어떤 유형?',d:'직진형부터 츤데레형까지 연애 스타일 테스트',c:'#ff5a5f',k:'#ffb3c7'},
+ {f:'travel.html',i:'bag',n:'나에게 어울리는 여행지는?',d:'제주, 도쿄, 파리… 나와 맞는 여행지',c:'#14a6b8',k:'#ffc145'},
+ {f:'mbti-quick.html',i:'tiles',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
+ {f:'mbti.html',i:'clip',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
+ {f:'enneagram.html',i:'ennea',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
+ {f:'saju.html',i:'seal',n:'내 사주 풀어보기',d:'생년월일시로 보는 여덟 글자와 오행',c:'#5b4bdb',k:'#f2c14e',cat:'fortune',nw:1}
 ];
 const BN=[
- {f:'saju.html',t:'NEW',n:'내 사주 풀어보기',d:'태어난 날의 여덟 글자로 보는 나의 기질',c:'#5b4bdb',k:'#f2c14e'},
- {f:'mbti.html',t:'정밀 검사',n:'16가지 성격유형',d:'80문항으로 일, 연애, 스트레스 상황까지',c:'#3f51b5',k:'#9b8ee0'},
- {f:'enneagram.html',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
- {f:'dessert.html',t:'1분 테스트',n:'나랑 닮은 디저트',d:'친구랑 같이 하면 더 재밌어요',c:'#ff8fab',k:'#9be7c4'}
+ {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'태어난 날의 여덟 글자로 보는 나의 기질',c:'#5b4bdb',k:'#f2c14e'},
+ {f:'mbti.html',i:'clip',t:'정밀 검사',n:'16가지 성격유형',d:'80문항으로 일, 연애, 스트레스 상황까지',c:'#3f51b5',k:'#9b8ee0'},
+ {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
+ {f:'dessert.html',i:'mac',t:'1분 테스트',n:'나랑 닮은 디저트',d:'친구랑 같이 하면 더 재밌어요',c:'#ff8fab',k:'#9be7c4'}
 ];
+const I={
+ mac:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="26" rx="34" ry="15" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="34" width="64" height="11" rx="5.5" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="50" cy="54" rx="34" ry="14" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><path d="M22 40h56" stroke="#9be7c4" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
+ cat:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M22 30 L26 6 L42 20 Q50 18 58 20 L74 6 L78 30 Q84 66 50 72 Q16 66 22 30Z" fill="#f5c26b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="42" r="4" fill="#2b1a17"/><circle cx="62" cy="42" r="4" fill="#2b1a17"/><path d="M46 52 L50 55 L54 52 M50 55 Q46 61 42 58 M50 55 Q54 61 58 58" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 48h18M12 56h16M72 48h18M72 56h16" stroke="#2b1a17" stroke-width="2" stroke-linecap="round"/></svg>`,
+ heart:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 72 C14 50 14 14 34 12 C44 11 49 19 50 23 C51 19 56 11 66 12 C86 14 86 50 50 72Z" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M32 26 Q30 34 36 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd23f"/></svg>`,
+ bag:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="40" y="6" width="20" height="12" rx="4" fill="none" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="16" width="64" height="56" rx="10" fill="#ffc145" stroke="#2b1a17" stroke-width="3"/><path d="M36 16v56M64 16v56" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="38" r="8" fill="#ff6f9c"/><rect x="40" y="52" width="20" height="10" rx="3" fill="#7ad3c0"/></svg>`,
+ tiles:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="IBM Plex Sans KR,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="14" y="4" width="34" height="34" rx="8" fill="#ffc857"/><rect x="52" y="4" width="34" height="34" rx="8" fill="#fff"/><rect x="14" y="42" width="34" height="34" rx="8" fill="#fff"/><rect x="52" y="42" width="34" height="34" rx="8" fill="#ff8fb1"/><text x="31" y="29" fill="#2b1a17">E</text><text x="69" y="29" fill="#2b1a17">N</text><text x="31" y="67" fill="#2b1a17">F</text><text x="69" y="67" fill="#2b1a17">P</text></svg>`,
+ clip:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="24" y="8" width="52" height="68" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="3" width="24" height="12" rx="4" fill="#9b8ee0" stroke="#2b1a17" stroke-width="3"/><path d="M33 30l4 4 7-8M33 46l4 4 7-8M33 62l4 4 7-8" stroke="#3f51b5" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 31h18M50 47h18M50 63h12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/></svg>`,
+ ennea:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="34" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M50 6 L79.4 57 L20.6 57Z" stroke="#2a9d8f" stroke-width="2.5" fill="none"/><path d="M71.9 14 L61.6 72 L82.4 52.4 L17.6 27.6 L38.4 72 L28.1 14Z" stroke="#e76f51" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>`,
+ seal:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="22" y="6" width="56" height="68" rx="6" fill="#b8322a"/><rect x="28" y="12" width="44" height="56" rx="3" fill="none" stroke="#f7efe2" stroke-width="2"/><text x="50" y="52" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="34" fill="#f7efe2">命</text></svg>`
+};
 const $=id=>document.getElementById(id);
 const face=k=>`<svg viewBox="0 0 180 140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="${k}" stroke="rgba(0,0,0,.35)" stroke-width="5"/><circle cx="68" cy="68" r="7" fill="#2b1a17"/><circle cx="112" cy="68" r="7" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
-$('bn').innerHTML=BN.map(b=>`<a href="${b.f}" style="background:${b.c}"><div><small>${b.t}</small><h2>${b.n}</h2><p>${b.d}</p></div>${face(b.k)}</a>`).join('');
+$('bn').innerHTML=BN.map(b=>`<a href="${b.f}" style="background:${b.c}"><div><small>${b.t}</small><h2>${b.n}</h2><p>${b.d}</p></div>${I[b.i]||face(b.k)}</a>`).join('');
 $('dots').innerHTML=BN.map(()=>'<i></i>').join('');
 const bn=$('bn'),sl=[...bn.children];let cur=0;
 const go=i=>{cur=(i+sl.length)%sl.length;bn.scrollTo({left:sl[cur].offsetLeft-16,behavior:'smooth'})};
@@ -106,7 +116,7 @@ bn.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
 $('bp').onclick=()=>go(cur-1);$('bx').onclick=()=>go(cur+1);
 let auto=setInterval(()=>go(cur+1),5000);bn.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(auto);
-const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
+const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${I[x.i]||face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
 const render=sel=>{$('cats').innerHTML=C.filter(c=>sel==='all'||c.id===sel).map(c=>{const it=L.filter(x=>(x.cat||'cute')===c.id);return it.length?`<section class="cat"><h2>${c.n}</h2><p>${c.d}</p><div class="grid">${it.map(card).join('')}</div></section>`:''}).join('');
  [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.c===sel))};
 $('tabs').innerHTML=[{id:'all',n:'전체'},...C].map(c=>`<button data-c="${c.id}">${c.id==='all'?'전체':c.n}</button>`).join('');

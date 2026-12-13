@@ -21,3 +21,17 @@ function saju(y,m,d,hh,mi,adj){
  return{year:[ys,yb],month:[ms,mb],day:[ds,db],hour,sajuYear:sy,lon}
 }
 if(typeof module!=='undefined')module.exports={saju,sunLon,jdUTC,jdn,ST,STH,BR,BRH};
+// 대운: 성별(m/f)과 연간 음양으로 방향을 정하고, 출생 시점부터 다음(순행)/이전(역행) 절입까지의 날수 ÷ 3 = 대운수
+function daewoon(y,m,d,hh,mi,adj,sex){
+ const r=saju(y,m,d,hh,mi,adj),known=hh!=null,t=known?hh*60+mi+(adj||0):12*60;
+ const dt=new Date(Date.UTC(y,m-1,d,0,0)+t*60000);
+ const jd0=jdUTC(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),dt.getUTCHours()+dt.getUTCMinutes()/60-9)+69/86400;
+ const fwd=(r.year[0]%2===0)===(sex==='m');
+ const seg=j=>Math.floor((((sunLon(j)-15)%360)+360)%360/30),s0=seg(jd0);
+ let j=jd0,step=fwd?1/24:-1/24;for(let i=0;i<24*40;i++){j+=step;if(seg(j)!==s0)break}
+ let lo=j-step,hi=j;for(let i=0;i<30;i++){const md=(lo+hi)/2;if(seg(md)===s0)lo=md;else hi=md}
+ const days=Math.abs(hi-jd0),num=Math.max(1,Math.round(days/3));
+ const list=[];for(let k=1;k<=8;k++){const o=fwd?k:-k;list.push({age:num+(k-1)*10,s:((r.month[0]+o)%10+10)%10,b:((r.month[1]+o)%12+12)%12})}
+ return{fwd,days,num,list}
+}
+if(typeof module!=='undefined')module.exports.daewoon=daewoon;
