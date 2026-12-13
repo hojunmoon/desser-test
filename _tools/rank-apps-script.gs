@@ -4,6 +4,12 @@ const OWNER = 'hoduragi3659@gmail.com';
 const MIN_SEC = [60, 120, 180]; // 난이도별 최소 인정 시간(초)
 function tab(name) { const ss = SpreadsheetApp.getActiveSpreadsheet(); return ss.getSheetByName(name) || ss.insertSheet(name); }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+const NICK_BAD = ['시발','씨발','씨빨','시빨','쉬발','씹','ㅅㅂ','ㅆㅂ','ㅄ','병신','븅신','빙신','ㅂㅅ','좆','존나','졸라','개새','새끼','쌔끼','색기','미친','미쳤','ㅁㅊ','지랄','ㅈㄹ','닥쳐','꺼져','엠창','느금','니애미','니애비','애미','애비','에미','니미','염병','엿먹','섹스','섹스','야동','보지','자지','꼬추','고추털','젖','창녀','걸레','화냥','장애','애자','정신병','한남','김치녀','된장녀','메갈','일베','틀딱','급식충','맘충','흑형','짱깨','쪽바리','조선족','홍어','운영자','관리자','몽글테스트','admin','fuck','fuk','shit','bitch','sex','porn','dick','pussy','nigg','asshole','bastard','slut','whore','cunt'];
+function nickOk(n) {
+  if (!/^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9_]{2,12}$/.test(n)) return false;
+  const s = n.toLowerCase().replace(/[0-9_]/g, '');
+  return !NICK_BAD.some(w => s.includes(w));
+}
 function clean(v, n) { return String(v || '').replace(/[<>]/g, '').trim().slice(0, n); }
 
 function doGet(e) {
@@ -32,7 +38,7 @@ function doPost(e) {
 function score(b) {
   const name = clean(b.n, 12).replace(/["'&]/g, '');
   const d = Number(b.d), l = Number(b.l), s = Number(b.s);
-  if (!name || !(l >= 0 && l <= 2) || !(s >= MIN_SEC[l] && s < 36000) || !/^\d{8}$/.test(String(b.d))) return out({ ok: false });
+  if (!nickOk(name) || !(l >= 0 && l <= 2) || !(s >= MIN_SEC[l] && s < 36000) || !/^\d{8}$/.test(String(b.d))) return out({ ok: false });
   tab('scores').appendRow([new Date(), d, l, name, s, Number(b.m) || 0, Number(b.h) || 0]);
   return out({ ok: true });
 }
@@ -40,7 +46,7 @@ function score(b) {
 function word(b) {
   const name = clean(b.n, 12).replace(/["'&]/g, '');
   const d = Number(b.d), g = Number(b.g), s = Number(b.s);
-  if (!name || !/^\d{8}$/.test(String(b.d)) || !(g >= 1 && g <= 2000) || !(s >= 5 && s < 86400)) return out({ ok: false });
+  if (!nickOk(name) || !/^\d{8}$/.test(String(b.d)) || !(g >= 1 && g <= 2000) || !(s >= 5 && s < 86400)) return out({ ok: false });
   tab('word').appendRow([new Date(), d, name, g, s]);
   return out({ ok: true });
 }
