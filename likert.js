@@ -38,7 +38,7 @@ function showLazy(v){
  ['intro','lk'].forEach(id=>{if($(id))$(id).style.display='none'});$('result').style.display='block';window.scrollTo(0,0);
  try{history.replaceState(null,'','#lazy-'+v)}catch(e){}
  $('redo').onclick=()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()};
- $('lzShare').onclick=async()=>{try{await navigator.clipboard.writeText(`검사 대충 했다가 "똑바로 해 이놈아~" 소리 들음 ㅋㅋ 너도 해 봐 ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
+ $('lzShare').onclick=async()=>{try{await shareText(`검사 대충 했다가 "똑바로 해 이놈아~" 소리 들음 ㅋㅋ 너도 해 봐 ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
 }
 {const _run=runLikert;runLikert=function(o){const done=o.onDone;o.onDone=a=>{const v=lazyOf(a);if(v)showLazy(v);else done(a)};_run(o)}}
 document.addEventListener('DOMContentLoaded',()=>{const m=location.hash.match(/^#lazy-([1-5])$/);if(m)showLazy(+m[1])});

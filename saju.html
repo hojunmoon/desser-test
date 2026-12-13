@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pro.css?v=5">
+<link rel="stylesheet" href="pro.css?v=6">
 <style>
 /* 사주 전용: 먹색·주홍 인장·한지 톤 */
 :root{--paper:light-dark(#f5f0e6,#14110f);--card:light-dark(#fffdf8,#1d1915);--soft:light-dark(#f1e9da,#2a241e);--line:light-dark(#e4d8c2,#3a3128);--ink:light-dark(#231c16,#efe7da);--mute:light-dark(#7a6b5a,#b3a591);--gold:light-dark(#a8874a,#c9a865);--acc:#b8322a}
@@ -179,7 +179,8 @@ h1,h2,h3,.jua{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:0
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
 
-<script src="saju-calc.js?v=5"></script>
+<script src="share.js?v=1"></script>
+<script src="saju-calc.js?v=6"></script>
 <script>
 {
 const $=id=>document.getElementById(id),esc=x=>String(x);
@@ -254,7 +255,7 @@ const show=(y,m,d,h,mi,adj,sex)=>{
 };
 $('f').onsubmit=e=>{e.preventDefault();const h=$('h').value===''?null:+$('h').value;show(+$('y').value,+$('m').value,+$('d').value,h,h==null?0:+$('mi').value,$('adj').checked,sx())};
 $('again').onclick=()=>{$('res').style.display='none';window.scrollTo(0,0)};
-$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`내 일간은 ${$('me').querySelector('h3').textContent}! 너는 어떤 글자야? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
+$('shareBtn').onclick=async()=>{try{await shareText(`내 일간은 ${$('me').querySelector('h3').textContent}! 너는 어떤 글자야? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
 const mt=location.hash.match(/^#s(\d+)_(\d+)_(\d+)(?:_(\d+)_(\d+))?(_a)?(?:_([mf]))?$/);
 if(mt){$('y').value=mt[1];$('m').value=mt[2];fillD();$('d').value=mt[3];if(mt[4]!=null){$('h').value=mt[4];$('mi').value=mt[5]}$('adj').checked=!!mt[6];const sv=mt[7]||'m';document.querySelector(`input[name=sx][value=${sv}]`).checked=true;show(+mt[1],+mt[2],+mt[3],mt[4]!=null?+mt[4]:null,mt[5]!=null?+mt[5]:0,!!mt[6],sv)}
 const L=[['mbti-quick.html','성격유형 약식 검사','#3f51b5'],['enneagram.html','에니어그램 검사','#2a7d72'],['index.html','몽글테스트 처음으로','#1c1714'],['dessert.html','나랑 닮은 디저트는?','#c8372d']];

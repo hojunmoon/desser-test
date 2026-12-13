@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <style>
 .nh{text-align:center;color:#fff;padding:10px 0 4px}
@@ -97,6 +97,7 @@
 <div class="ad">광고 자리</div>
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
+<script src="share.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -117,7 +118,7 @@ const show=(a,b)=>{
  $('py').innerHTML=`<div class="nm" style="animation-delay:0s">${pyr(r1)}</div>`+r1.rows.map((row,i)=>`<div class="${i===r1.rows.length-1?'last':''}" style="animation-delay:${rm?0:(i+1)*.18}s">${row.map(v=>`<span>${v}</span>`).join('')}</div>`).join('');
  $('rev').innerHTML=`순서를 바꿔 <b>${b}</b>부터 적으면 <b>${r2.p}%</b>`+(r2.p>r1.p?' · 이쪽이 더 높네요!':r2.p===r1.p?' · 어느 쪽이든 똑같아요':'');
  $('nr').style.display='block';$('toast').textContent='';$('nr').scrollIntoView({behavior:rm?'auto':'smooth'});
- $('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`${a} ♥ ${b} 이름 궁합 ${r1.p}% (${c[1]}) 너도 해 봐 ${location.origin+location.pathname}`);$('toast').textContent='결과를 복사했어요.'}catch(e){$('toast').textContent='복사가 막혀 있어요.'}};
+ $('shareBtn').onclick=async()=>{try{await shareText(`${a} ♥ ${b} 이름 궁합 ${r1.p}% (${c[1]}) 너도 해 봐 ${location.origin+location.pathname}`);$('toast').textContent='결과를 복사했어요.'}catch(e){$('toast').textContent='복사가 막혀 있어요.'}};
 };
 $('f').onsubmit=e=>{e.preventDefault();const a=$('a').value.trim(),b=$('b').value.trim();
  if(!ok(a)||!ok(b)){$('err').textContent='한글 이름을 1~5글자로 넣어 주세요.';return}$('err').textContent='';show(a,b)};

@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pro.css?v=5">
+<link rel="stylesheet" href="pro.css?v=6">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 </head>
 <body style="--bg:#1f7a6f;--dk:#0f4a43">
@@ -50,7 +50,8 @@
 <div class="ad">광고 자리</div>
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
-<script src="likert.js?v=5"></script>
+<script src="share.js?v=1"></script>
+<script src="likert.js?v=6"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -80,7 +81,7 @@ const show=(sc)=>{ // sc: 9개 점수(0~100)
  <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="againBtn">다시 검사하기</button></div><div id="toast" role="status"></div>`;
  $('intro').style.display='none';$('lk').style.display='none';$('result').style.display='block';window.scrollTo(0,0);
  try{history.replaceState(null,'','#r-'+sc.join('-'))}catch(x){}
- $('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`내 에니어그램은 ${top+1}번 ${e.n}(${top+1}w${wing+1})! 너는? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(x){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
+ $('shareBtn').onclick=async()=>{try{await shareText(`내 에니어그램은 ${top+1}번 ${e.n}(${top+1}w${wing+1})! 너는? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(x){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
  $('againBtn').onclick=()=>{try{history.replaceState(null,'',location.pathname)}catch(x){}location.reload()};
 };
 const m=location.hash.match(/^#r-(\d+(?:-\d+){8})$/);

@@ -56,7 +56,7 @@ $('goBtn').onclick=()=>{i=0;ans=[];sel=[];draw();show('quiz')};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=Q[i][1][+b.dataset.j][1];sel[i]=+b.dataset.j;if(++i<Q.length)draw();else{ans.length=Q.length;sel.length=Q.length;finish()}};
 $('backBtn').onclick=()=>{if(i>0){i--;draw()}};
 $('againBtn').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('start')};
-$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`${D.shareText} ${$('rName').textContent}! 너는 뭐 나와? ${location.href}`);$('toast').textContent='링크를 복사했어요. 카톡에 붙여 넣어 보내 보세요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
+$('shareBtn').onclick=async()=>{try{await shareText(`${D.shareText} ${$('rName').textContent}! 너는 뭐 나와? ${location.href}`);$('toast').textContent='링크를 복사했어요. 카톡에 붙여 넣어 보내 보세요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
 if(dl)dl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();result(a.dataset.k)};
 const h=location.hash.slice(1);if(T[h])result(h);else{const lm=h.match(/^lazy-([0-3])$/);if(lm)lazy(+lm[1])}
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k])result(k)});

@@ -14,7 +14,7 @@ function mbPage(full){
   <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="againBtn">다시 검사하기</button></div><div id="toast" role="status"></div>`;
   $('rc').innerHTML=h;$('intro').style.display='none';$('lk').style.display='none';$('result').style.display='block';window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+ty+'-'+p.join('-'))}catch(e){}
-  $('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`내 성격 유형은 ${ty} ${t.n}! 너도 해 봐 ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
+  $('shareBtn').onclick=async()=>{try{await shareText(`내 성격 유형은 ${ty} ${t.n}! 너도 해 봐 ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
   $('againBtn').onclick=()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()};
  };
  const m=location.hash.match(/^#([EI][SN][TF][JP])-(\d+)-(\d+)-(\d+)-(\d+)$/);
