@@ -1,7 +1,7 @@
-:root{color-scheme:light dark;--bg:#ff6f9c;--dk:#c2185b;--ink:light-dark(#2b1a17,#ffeef3);--card:light-dark(#fff,#1f1418);--soft:light-dark(#fff0f4,#3a2630);--acc:#ffd23f}
+:root{color-scheme:light dark;--bg:#ff6f9c;--dk:#c2185b;--ink:light-dark(#1f1a1c,#f3eef0);--mute:light-dark(#7b7377,#a8a0a4);--page:light-dark(#ffffff,#121113);--dot:light-dark(#efeaec,#1f1c1e);--line:light-dark(#efe9ec,#2a2629);--card:light-dark(#fff,#1b191b);--soft:light-dark(#f6f3f4,#262326);--acc:#ffd23f;--sh:0 12px 32px light-dark(rgba(40,20,30,.08),rgba(0,0,0,.4))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{word-break:keep-all;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{word-break:keep-all;margin:0;background:radial-gradient(circle at 1px 1px,var(--dot) 1.2px,transparent 0) 0 0/22px 22px,var(--page);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:16px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -88,3 +88,19 @@ footer a{color:#fff}
 .sec h3{font-size:21px;margin-bottom:6px}
 .sec ul{margin:0;padding-left:20px}
 .disc{font-size:13px;opacity:.75;margin-top:14px;text-align:left}
+
+/* 흰 바탕 디자인 */
+.top a{color:var(--ink)}
+.top a::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--bg);margin-right:8px;vertical-align:1px;transform:rotate(12deg)}
+#start,.nh,.ch{color:var(--ink)!important}
+#start h1,.nh h1,.ch h1{text-shadow:none!important;display:inline;line-height:1.25;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--bg) 38%,transparent) 62%);padding:0 4px}
+#start p,.nh p,.ch p,.meta{color:var(--mute)}
+.go{color:#fff;background:var(--bg);box-shadow:0 6px 0 var(--dk)}
+.go:active{box-shadow:0 2px 0 var(--dk)}
+#quiz,.rcard,.info,.nf,.lt,.sc,.form{box-shadow:var(--sh)!important;border:1px solid var(--line)}
+.opt{border:1px solid transparent}
+.opt:hover{border-color:color-mix(in srgb,var(--bg) 50%,transparent);background:color-mix(in srgb,var(--bg) 10%,var(--card))}
+.ad{border-color:var(--line);color:var(--mute);background:var(--card)}
+footer{color:var(--mute)}footer a{color:var(--mute)}
+.more a{box-shadow:none}
+.traits li,.pair div{background:color-mix(in srgb,var(--bg) 12%,var(--card))}
