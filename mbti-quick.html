@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16가지 성격유형 약식 검사 | 몽글테스트</title>
+<meta name="claude:search" content="28개 문항에 5점 척도로 답하면 16가지 성격유형과 네 가지 축의 비율을 빠르게 알려 주는 MBTI 스타일 약식 성격 검사 페이지입니다. 결과에서 80문항 정밀 검사로 이어집니다. 보라색 배경의 모바일 화면입니다.">
+<meta name="description" content="28문항, 5분이면 끝나는 16가지 성격유형 약식 검사. 내 유형이 대략 어디쯤인지 빠르게 알아보세요.">
+<link rel="canonical" href="https://mongletest.com/mbti-quick.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="16가지 성격유형 약식 검사 | 몽글테스트">
+<meta property="og:description" content="28문항, 5분이면 끝나는 16가지 성격유형 약식 검사. 내 유형이 대략 어디쯤인지 빠르게 알아보세요.">
+<meta property="og:url" content="https://mongletest.com/mbti-quick.html">
+<meta property="og:image" content="https://mongletest.com/og/mbti-quick.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+</head>
+<body style="--bg:#7b6cf0;--dk:#3b2fa8">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<section id="intro">
+ <div id="start" style="display:block"><h1>5분 성격유형<br>약식 검사</h1><p>28문항 · 약 5분 · 빠르게 알아보기</p>
+ <button class="go" id="goBtn">검사 시작하기</button>
+ <div class="meta">중간에 나가도 답한 내용은 이 기기에 저장돼요</div></div>
+</section>
+<section id="lk" style="display:none">
+ <div class="bar"><i id="lkBar"></i></div><div class="qn" id="lkNum"></div>
+ <div id="lkList"></div>
+ <div class="lknav"><button id="lkPrev">이전</button><button id="lkNext">다음</button></div>
+</section>
+<section id="result"><div class="rcard" id="rc"></div></section>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>16가지 성격유형이란?</h2>
+ <p>사람의 성향을 네 가지 축으로 나눠 보는 방법이에요. 에너지를 어디서 얻는지(외향 E, 내향 I), 정보를 어떻게 받아들이는지(감각 S, 직관 N), 결정을 어떻게 내리는지(사고 T, 감정 F), 생활을 어떻게 꾸려 가는지(판단 J, 인식 P)를 보고, 네 글자를 조합해 16가지 유형으로 나눠요.</p>
+ <p>이 이론은 심리학자 칼 융의 심리 유형론을 바탕으로 이사벨 마이어스와 캐서린 브릭스가 발전시켰어요. 몽글테스트의 검사는 같은 네 가지 축을 바탕으로 직접 만든 문항을 사용해요.</p>
+ <h3>약식 검사와 정밀 검사의 차이</h3>
+ <p><b>약식 검사</b>는 28문항, 약 5분이에요. 내 유형이 대략 어디쯤인지 빠르게 알아볼 때 좋아요.</p>
+ <p><b>정밀 검사</b>는 80문항, 약 15~20분이에요. 축마다 문항이 많아서 결과가 더 안정적이고, 일하는 방식, 연애 스타일, 스트레스 반응까지 자세히 알려 드려요.</p>
+ <h3>더 정확하게 답하는 요령</h3>
+ <p>되고 싶은 모습이 아니라 평소의 내 모습을 떠올리며 답해 주세요. 너무 오래 고민하지 말고 먼저 떠오르는 쪽을 고르는 게 좋아요. 중간(보통)은 정말 반반일 때만 쓰면 결과가 더 뚜렷해져요.</p>
+ <p class="disc">이 검사는 재미와 자기 이해를 위한 비공식 검사예요. MBTI®는 The Myers-Briggs Company의 등록 상표이며, 몽글테스트는 해당 회사와 관련이 없어요.</p>
+ <h3>다른 검사도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
+<script src="likert.js"></script>
+<script src="mbti-data.js"></script>
+<script src="mbti-page.js"></script>
+<script>
+{mbPage(false);
+const L=[['mbti.html','80문항 정밀 검사','#3f51b5'],['enneagram.html','에니어그램 검사','#2a9d8f'],['saju.html','내 사주 풀어보기','#5b4bdb'],['index.html','처음으로','#ff6f9c']];document.getElementById('more').innerHTML=L.map(x=>`<a href="${x[0]}" style="background:${x[2]}">${x[1]}</a>`).join('');}
+</script>
+</body>
+</html>

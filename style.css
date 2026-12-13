@@ -63,3 +63,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .more a{border-radius:18px;padding:14px;color:#fff;text-decoration:none;font-family:Jua,sans-serif;font-size:19px;line-height:1.2;min-height:84px;display:flex;align-items:flex-end;box-shadow:0 5px 0 rgba(0,0,0,.15)}
 footer{text-align:center;color:#fff;font-size:13px;padding:24px 16px 40px}
 footer a{color:#fff}
+
+/* likert 검사 */
+#lk{background:var(--card);border-radius:24px;padding:20px 16px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.lq{border:0;margin:0;padding:16px 0;border-bottom:1px solid var(--soft)}
+.lq legend{font-size:17px;font-weight:700;padding:0;margin-bottom:12px;line-height:1.45}
+.lq.ok legend{opacity:.55}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:6px;max-width:340px;margin:0 auto}
+.lk button{min-height:0;border-radius:50%;border:3px solid var(--bg);background:transparent;padding:0;aspect-ratio:1}
+.lk .s1,.lk .s5{width:46px}.lk .s2,.lk .s4{width:38px}.lk .s3{width:30px;border-color:#aaa}
+.lk .s1,.lk .s2{border-color:#9a8f8f}
+.lk button.on{background:var(--bg)}.lk .s1.on,.lk .s2.on{background:#9a8f8f}.lk .s3.on{background:#aaa}
+.lkl{display:flex;justify-content:space-between;max-width:340px;margin:6px auto 0;font-size:13px;opacity:.7}
+.lknav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.lknav button{flex:1;background:var(--soft);color:var(--ink)}
+.lknav #lkNext{background:var(--acc);color:#2b1a17;font-family:Jua,sans-serif;font-size:20px}
+.lknav #lkNext:disabled{opacity:.4;cursor:default}
+.axes{display:grid;gap:14px;margin:14px 0}
+.ax{font-size:14px}
+.ax .lbl{display:flex;justify-content:space-between;font-weight:700}
+.ax .tr{height:14px;border-radius:7px;background:var(--soft);position:relative;overflow:hidden;margin-top:4px}
+.ax .tr i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--bg)}
+.sec{text-align:left;margin-top:16px}
+.sec h3{font-size:21px;margin-bottom:6px}
+.sec ul{margin:0;padding-left:20px}
+.disc{font-size:13px;opacity:.75;margin-top:14px;text-align:left}

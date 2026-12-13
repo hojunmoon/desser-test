@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 사주 풀어보기 | 몽글테스트</title>
+<meta name="claude:search" content="생년월일과 태어난 시각을 넣으면 사주팔자 네 기둥, 오행 분포, 일간 성격 풀이, 띠, 보충하면 좋은 기운과 색을 보여 주는 무료 사주 풀이 페이지입니다. 절기를 계산해 연주와 월주를 정합니다. 남보라 배경에 귀여운 캐릭터 카드가 있는 모바일 화면으로, 만세력이나 운세 앱과 비슷합니다.">
+<meta name="description" content="생년월일시만 넣으면 사주팔자 여덟 글자와 오행 분포, 타고난 성격을 귀엽게 풀어 드려요. 회원가입 없이 무료.">
+<link rel="canonical" href="https://mongletest.com/saju.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="내 사주 풀어보기 | 몽글테스트">
+<meta property="og:description" content="생년월일시만 넣으면 사주팔자 여덟 글자와 오행 분포, 타고난 성격을 귀엽게 풀어 드려요.">
+<meta property="og:url" content="https://mongletest.com/saju.html">
+<meta property="og:image" content="https://mongletest.com/og/saju.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+</head>
+<body style="--bg:#5b4bdb;--dk:#2e2291">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+
+<style>
+.sh{text-align:center;color:#fff;padding:8px 0 4px}
+.sh h1{font-size:clamp(38px,10vw,52px);text-shadow:0 3px 0 var(--dk)}
+.sh p{margin:8px 0 0}
+.form{background:var(--card);border-radius:24px;padding:20px 18px;margin-top:18px;box-shadow:0 10px 0 rgba(0,0,0,.14)}
+.form label{display:block;font-weight:700;margin:12px 0 6px}
+.form label:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.form select,.form input[type=number]{width:100%;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--soft);background:var(--soft);color:var(--ink);padding:0 10px}
+.chk{display:flex!important;gap:8px;align-items:center;font-weight:400!important;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px}
+.form .go{width:100%;margin-top:16px}
+.note{font-size:13px;opacity:.75;margin:10px 0 0}
+</style>
+<section class="sh">
+ <h1>내 사주<br>풀어보기</h1>
+ <p>태어난 날의 여덟 글자로 보는 타고난 기질</p>
+</section>
+<form class="form" id="f">
+ <label>태어난 날 (양력)</label>
+ <div class="row">
+  <select id="y" aria-label="년"></select><select id="m" aria-label="월"></select><select id="d" aria-label="일"></select>
+ </div>
+ <label>태어난 시각</label>
+ <div class="row">
+  <select id="h" aria-label="시"></select><select id="mi" aria-label="분"></select><span></span>
+ </div>
+ <label class="chk"><input type="checkbox" id="adj"> 한국 경도 보정 (출생 시각에서 30분 빼기)</label>
+ <button class="go" type="submit">사주 보기</button>
+ <p class="note">음력 생일은 양력으로 바꿔서 넣어 주세요. 입력한 정보는 이 화면에서만 계산되고 어디에도 저장되지 않아요.</p>
+</form>
+
+<style>
+#res{display:none;margin-top:18px}
+.card{background:var(--card);border-radius:24px;padding:22px 16px;box-shadow:0 10px 0 rgba(0,0,0,.14);margin-bottom:16px}
+.card h2{font-size:26px;text-align:center;margin-bottom:12px}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.pil div{border-radius:16px;padding:8px 2px;background:var(--soft)}
+.pil small{display:block;font-size:13px;opacity:.7}
+.pil b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(26px,8vw,36px);line-height:1.15;margin:4px 0}
+.pil i{display:block;font-style:normal;font-size:13px;border-radius:99px;margin:2px 6px;padding:1px 0;color:#2b1a17}
+.el{display:grid;gap:8px}
+.el div{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:15px}
+.el span{height:20px;border-radius:10px;background:var(--soft);overflow:hidden}
+.el span i{display:block;height:100%;border-radius:10px}
+.me{text-align:center}
+.me svg{width:150px;height:116px}
+.me h3{font-size:30px;color:var(--dk);margin:4px 0}
+:root[data-theme=dark] .me h3{color:#c9c2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .me h3{color:#c9c2ff}}
+.me .traits{margin:10px 0}
+.me p{text-align:left}
+.tip{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px;margin-top:10px}
+.dot{width:44px;height:44px;border-radius:50%;flex:none;border:3px solid rgba(0,0,0,.15)}
+</style>
+<section id="res" aria-live="polite">
+ <div class="card"><h2>나의 사주팔자</h2><div class="pil" id="pil"></div><p class="note" id="pnote"></p></div>
+ <div class="card me" id="me"></div>
+ <div class="card"><h2>오행 분포</h2><div class="el" id="el"></div><div id="tip"></div></div>
+ <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="again">다시 보기</button></div>
+ <div id="toast" role="status" style="color:#fff;text-align:center"></div>
+</section>
+
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>사주팔자란?</h2>
+ <p>사주(四柱)는 태어난 해, 달, 날, 시를 네 개의 기둥으로 보고, 각 기둥을 하늘의 기운인 천간과 땅의 기운인 지지 두 글자로 나타낸 거예요. 네 기둥에 두 글자씩, 모두 여덟 글자라서 '팔자'라고 불러요.</p>
+ <p>여덟 글자 가운데 태어난 날의 천간을 '일간'이라고 하는데, 전통적으로 나 자신을 나타내는 글자로 봐요. 이 페이지의 성격 풀이는 일간을 바탕으로 해요.</p>
+ <h3>어떻게 계산하나요?</h3>
+ <p>해와 달의 기둥은 음력 1월 1일이 아니라 태양의 위치로 정하는 24절기를 기준으로 바뀌어요. 그래서 한 해는 설날이 아니라 입춘(보통 2월 4일 무렵)부터 시작해요. 이 페이지는 태양의 위치를 직접 계산해서 절기를 정해요.</p>
+ <p>절기가 바뀌는 시각은 실제 발표 시각과 몇 분 정도 차이가 날 수 있어요. 절기가 바뀌는 날 그 시각 근처에 태어났다면 만세력으로 한 번 더 확인해 보세요.</p>
+ <p>시주는 2시간 단위로 바뀌며, 밤 11시(자시)부터는 다음 날로 계산하는 방식을 따랐어요. 한국 표준시는 실제 한반도의 해 위치보다 약 30분 빠르기 때문에, 이를 보정해서 보는 사람도 많아요. 원하면 위의 '경도 보정'을 켜 보세요. 서머타임이 있던 해(1987~1988년 등)에 태어났다면 그때의 시각에서 1시간을 빼서 넣어 주세요.</p>
+ <h3>오행은 무엇인가요?</h3>
+ <p>오행은 나무(木), 불(火), 흙(土), 쇠(金), 물(水) 다섯 가지 기운이에요. 여덟 글자마다 하나의 오행이 있어서, 어떤 기운이 많고 적은지 볼 수 있어요.</p>
+ <p>사주 풀이는 오래된 전통 문화로 재미 삼아 보는 것이며, 미래를 예언하거나 중요한 결정을 대신해 주지는 않아요.</p>
+ <h3>다른 테스트도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
+
+<script src="saju-calc.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const EL=[{n:'나무',h:'木',c:'#7fd17a',t:'초록색'},{n:'불',h:'火',c:'#ff7a6b',t:'빨간색'},{n:'흙',h:'土',c:'#f2c14e',t:'노란색'},{n:'쇠',h:'金',c:'#e6e6ee',t:'흰색'},{n:'물',h:'水',c:'#6aa8ff',t:'남색'}];
+const ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const ME=[
+ {n:'갑목',s:'큰 나무',l:'쭉쭉 뻗는 큰 나무',t:['곧은 마음','리더십','추진력'],d:'하늘을 향해 곧게 자라는 큰 나무처럼, 한번 정한 목표를 향해 꾸준히 나아가는 사람이에요. 정의감이 강하고 남을 이끄는 힘이 있어서 자연스럽게 앞에 서게 돼요. 가끔은 휘어질 줄 아는 유연함이 더해지면 더 단단해져요.'},
+ {n:'을목',s:'꽃과 덩굴',l:'어디서든 피어나는 꽃',t:['유연함','적응력','다정함'],d:'바위틈에서도 길을 찾아 피어나는 꽃과 덩굴처럼, 어떤 환경에서도 잘 적응하는 사람이에요. 부드럽고 상냥해서 사람들과 쉽게 어울리고, 보기보다 끈기가 강해요. 다른 사람에게 맞추느라 내 마음을 놓치지 않도록 챙겨 주세요.'},
+ {n:'병화',s:'태양',l:'모두를 비추는 해님',t:['밝음','솔직함','열정'],d:'온 세상을 환하게 비추는 태양처럼 밝고 따뜻한 사람이에요. 숨김없이 솔직하고, 있는 그대로의 모습으로 주변에 에너지를 나눠 줘요. 너무 뜨겁게 달려가다 지치지 않도록 쉬는 시간도 꼭 가져 주세요.'},
+ {n:'정화',s:'촛불',l:'어둠을 밝히는 촛불',t:['섬세함','따뜻함','집중력'],d:'어두운 방을 조용히 밝히는 촛불처럼, 가까운 사람에게 깊은 온기를 주는 사람이에요. 섬세하고 감수성이 풍부하며, 좋아하는 일에는 놀라운 집중력을 보여요. 작은 바람에도 흔들릴 수 있으니 마음을 지켜 줄 사람들을 곁에 두세요.'},
+ {n:'무토',s:'큰 산',l:'든든하게 자리 잡은 산',t:['듬직함','포용력','신뢰'],d:'어떤 바람에도 흔들리지 않는 큰 산처럼 믿음직한 사람이에요. 넓은 마음으로 주변을 품어 주고, 한번 맺은 인연과 약속을 소중히 지켜요. 가끔은 마음속 이야기를 먼저 꺼내 보면 사람들이 더 가까이 다가올 거예요.'},
+ {n:'기토',s:'기름진 밭',l:'무엇이든 길러 내는 밭',t:['세심함','배려','현실감각'],d:'씨앗을 품어 싹을 틔우는 밭처럼, 사람과 일을 정성껏 키워 내는 사람이에요. 세심하고 실속 있게 일을 처리하고, 주변 사람들을 조용히 챙겨요. 남을 돌보는 만큼 나 자신에게도 물과 햇볕을 주세요.'},
+ {n:'경금',s:'단단한 바위',l:'흔들림 없는 단단한 바위',t:['결단력','의리','강인함'],d:'단단한 바위나 큰 쇠처럼 의지가 굳고 결단력 있는 사람이에요. 옳다고 믿는 일은 끝까지 밀고 나가고, 내 사람은 확실하게 지켜요. 부드러운 말 한마디를 더하면 당신의 진심이 더 잘 전해져요.'},
+ {n:'신금',s:'반짝이는 보석',l:'빛나는 작은 보석',t:['섬세함','깔끔함','자존감'],d:'잘 다듬어진 보석처럼 섬세하고 반짝이는 사람이에요. 감각이 예민하고 깔끔한 것을 좋아해서, 작은 디테일까지 놓치지 않아요. 스스로에게 너무 엄격하지 않아도 이미 충분히 빛나고 있어요.'},
+ {n:'임수',s:'넓은 바다',l:'모든 것을 품는 바다',t:['포용력','지혜','자유로움'],d:'넓은 바다처럼 마음이 크고 생각이 깊은 사람이에요. 새로운 것을 받아들이는 데 거리낌이 없고, 어디로든 흘러갈 수 있는 자유로움이 있어요. 가끔은 한곳에 머물러 쉬는 것도 좋은 흐름이에요.'},
+ {n:'계수',s:'맑은 이슬',l:'촉촉한 봄비와 이슬',t:['감수성','지혜','상냥함'],d:'봄비와 이슬처럼 조용히 스며들어 주변을 촉촉하게 만드는 사람이에요. 감수성이 풍부하고 눈치가 빨라서 다른 사람의 마음을 잘 알아차려요. 혼자 생각이 깊어질 때는 믿는 사람에게 마음을 나눠 보세요.'}
+];
+const SC=[['#7fd17a','#2f7a2a'],['#7fd17a','#2f7a2a'],['#ff9a8b','#a3311a'],['#ff9a8b','#a3311a'],['#f2c14e','#8a6a00'],['#f2c14e','#8a6a00'],['#e6e6ee','#6a6a80'],['#e6e6ee','#6a6a80'],['#8fbaff','#1f4f99'],['#8fbaff','#1f4f99']];
+const opt=(a,b,f)=>{let s='';for(let i=a;i<=b;i++)s+=`<option value="${i}">${f(i)}</option>`;return s};
+$('y').innerHTML=opt(1930,2026,i=>i+'년');$('y').value='1997';
+$('m').innerHTML=opt(1,12,i=>i+'월');
+const fillD=()=>{const n=new Date(+$('y').value,+$('m').value,0).getDate(),v=+$('d').value||1;$('d').innerHTML=opt(1,n,i=>i+'일');$('d').value=Math.min(v,n)};fillD();
+$('y').onchange=fillD;$('m').onchange=fillD;
+$('h').innerHTML='<option value="">모름</option>'+opt(0,23,i=>i+'시');
+$('mi').innerHTML=opt(0,59,i=>i+'분');
+const face=(c,s)=>`<svg viewBox="0 0 180 140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="${c}" stroke="${s}" stroke-width="5"/><circle cx="68" cy="68" r="6" fill="#2b1a17"/><circle cx="112" cy="68" r="6" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
+const SE=[0,0,1,1,2,2,3,3,4,4],BE=[4,2,0,0,2,1,1,2,3,3,2,4];
+const show=(y,m,d,h,mi,adj)=>{
+ const r=saju(y,m,d,h,mi,adj?-30:0);
+ const P=[['시주',r.hour],['일주',r.day],['월주',r.month],['연주',r.year]];
+ $('pil').innerHTML=P.map(([n,p])=>p?`<div><small>${n}</small><b>${STH[p[0]]}<br>${BRH[p[1]]}</b><i style="background:${EL[SE[p[0]]].c}">${ST[p[0]]} · ${EL[SE[p[0]]].h}</i><i style="background:${EL[BE[p[1]]].c}">${BR[p[1]]} · ${EL[BE[p[1]]].h}</i></div>`:`<div><small>${n}</small><b>?<br>?</b><i>시각 모름</i></div>`).join('');
+ $('pnote').textContent=`${r.sajuYear}년생 기준 ${ANI[r.year[1]]}띠예요.`+(h==null?' 태어난 시각을 모르면 시주는 빼고 여섯 글자로 봐요.':'');
+ const me=ME[r.day[0]],sc=SC[r.day[0]];
+ $('me').innerHTML=`<div class="tag">나를 나타내는 글자, 일간은</div>${face(sc[0],sc[1])}<h3>${me.n} · ${me.s}</h3><p class="jua" style="text-align:center;font-size:19px">${me.l}</p><ul class="traits">${me.t.map(x=>`<li>#${x}</li>`).join('')}</ul><p>${me.d}</p>`;
+ const cnt=[0,0,0,0,0];P.forEach(([,p])=>{if(p){cnt[SE[p[0]]]++;cnt[BE[p[1]]]++}});
+ const tot=cnt.reduce((a,b)=>a+b,0);
+ $('el').innerHTML=EL.map((e,i)=>`<div><b>${e.n} ${e.h}</b><span><i style="width:${cnt[i]/tot*100}%;background:${e.c}"></i></span><b>${cnt[i]}</b></div>`).join('');
+ const mn=Math.min(...cnt),mx=Math.max(...cnt),weak=EL.filter((e,i)=>cnt[i]===mn),strong=EL.filter((e,i)=>cnt[i]===mx);
+ $('tip').innerHTML=`<div class="tip"><span class="dot" style="background:${weak[0].c}"></span><div><b>가장 적은 기운: ${weak.map(e=>e.n).join(', ')}</b><br>전통적으로 부족한 기운의 색을 가까이 두면 균형을 맞춘다고 해요. 행운의 색은 <b>${weak.map(e=>e.t).join(', ')}</b>이에요.</div></div><div class="tip"><span class="dot" style="background:${strong[0].c}"></span><div><b>가장 많은 기운: ${strong.map(e=>e.n).join(', ')}</b><br>이 기운의 성질이 당신의 분위기에 가장 많이 묻어나요.</div></div>`;
+ $('res').style.display='block';$('toast').textContent='';$('res').scrollIntoView({behavior:'smooth'});
+ const q=`${y}-${m}-${d}`+(h==null?'':`-${h}-${mi}`)+(adj?'-a':'');try{history.replaceState(null,'','#s'+q.replace(/-/g,'_'))}catch(e){}
+};
+$('f').onsubmit=e=>{e.preventDefault();const h=$('h').value===''?null:+$('h').value;show(+$('y').value,+$('m').value,+$('d').value,h,h==null?0:+$('mi').value,$('adj').checked)};
+$('again').onclick=()=>{$('res').style.display='none';window.scrollTo(0,0)};
+$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`내 일간은 ${$('me').querySelector('h3').textContent}! 너는 어떤 글자야? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
+const m=location.hash.match(/^#s(\d+)_(\d+)_(\d+)(?:_(\d+)_(\d+))?(_a)?$/);
+if(m){$('y').value=m[1];$('m').value=m[2];fillD();$('d').value=m[3];if(m[4]!=null){$('h').value=m[4];$('mi').value=m[5]}$('adj').checked=!!m[6];show(+m[1],+m[2],+m[3],m[4]!=null?+m[4]:null,m[5]!=null?+m[5]:0,!!m[6])}
+const mo=$('more');const L=[['index.html','몽글테스트 처음으로','#ff6f9c'],['dessert.html','나랑 닮은 디저트는?','#ff6f9c'],['animal.html','나랑 닮은 동물은?','#3d9bff'],['love.html','연애할 때 나는 어떤 유형?','#ff5a5f']];
+mo.innerHTML=L.map(x=>`<a href="${x[0]}" style="background:${x[2]}">${x[1]}</a>`).join('');
+}
+</script>
+</body>
+</html>

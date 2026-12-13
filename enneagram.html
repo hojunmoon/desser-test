@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에니어그램 성격 검사 | 몽글테스트</title>
+<meta name="claude:search" content="45개 문항에 5점 척도로 답하면 아홉 가지 에니어그램 유형 가운데 나의 주 유형과 날개, 아홉 유형 점수를 막대로 보여 주는 성격 검사 페이지입니다. 유형별 핵심 동기와 강점, 성장 포인트를 알려 줍니다. 청록색 배경의 모바일 화면입니다.">
+<meta name="description" content="45문항으로 알아보는 나의 에니어그램 유형. 나를 움직이는 핵심 동기와 강점, 성장 포인트를 알려 드려요.">
+<link rel="canonical" href="https://mongletest.com/enneagram.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="에니어그램 성격 검사 | 몽글테스트">
+<meta property="og:description" content="45문항으로 알아보는 나의 에니어그램 유형. 나를 움직이는 핵심 동기와 강점, 성장 포인트를 알려 드려요.">
+<meta property="og:url" content="https://mongletest.com/enneagram.html">
+<meta property="og:image" content="https://mongletest.com/og/enneagram.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+</head>
+<body style="--bg:#2a9d8f;--dk:#155e56">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<section id="intro">
+ <div id="start" style="display:block"><h1>에니어그램<br>성격 검사</h1><p>45문항 · 약 7분 · 나를 움직이는 마음 찾기</p>
+ <button class="go" id="goBtn">검사 시작하기</button>
+ <div class="meta">중간에 나가도 답한 내용은 이 기기에 저장돼요</div></div>
+</section>
+<section id="lk" style="display:none">
+ <div class="bar"><i id="lkBar"></i></div><div class="qn" id="lkNum"></div>
+ <div id="lkList"></div>
+ <div class="lknav"><button id="lkPrev">이전</button><button id="lkNext">다음</button></div>
+</section>
+<section id="result"><div class="rcard" id="rc"></div></section>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>에니어그램이란?</h2>
+ <p>에니어그램은 사람을 아홉 가지 유형으로 나누어, 각 유형이 무엇을 가장 원하고 무엇을 가장 두려워하는지를 보는 성격 이론이에요. 겉으로 보이는 행동보다 그 행동을 움직이는 속마음, 즉 '동기'에 집중한다는 점이 특징이에요.</p>
+ <p>아홉 유형은 원 위에 1번부터 9번까지 놓이고, 내 유형 양옆의 두 유형 가운데 더 강한 쪽을 '날개'라고 불러요. 예를 들어 4번 유형에 5번 성향이 섞여 있으면 '4w5'처럼 표시해요.</p>
+ <h3>아홉 가지 유형</h3>
+ <div class="dlist" id="dList"></div>
+ <h3>결과를 볼 때 알아 두세요</h3>
+ <p>누구나 아홉 유형의 성향을 조금씩 가지고 있어요. 점수가 비슷한 유형이 여러 개라면 각 유형의 '핵심 동기'를 읽어 보고, 가장 내 마음과 닮은 쪽을 골라 보세요.</p>
+ <p class="disc">이 검사는 에니어그램 이론을 바탕으로 몽글테스트가 직접 만든 비공식 검사로, 재미와 자기 이해를 위한 것이며 심리 진단을 대신하지 않아요.</p>
+ <h3>다른 검사도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
+<script src="likert.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const E=[
+ {n:'개혁가',c:'#9fc5e8',k:'옳고 바르게 살고 싶은 마음',g:['원칙이 분명하고 책임감이 강해요','꼼꼼하고 공정해요','더 나은 방향으로 바꾸려는 힘이 있어요'],w:'스스로에게 너무 엄격해지지 않도록, 완벽하지 않은 순간도 괜찮다고 말해 주세요.',q:['일이 제대로 되지 않으면 내가 다시 손봐야 마음이 놓인다','옳고 그름에 대한 나만의 기준이 분명하다','작은 실수도 눈에 잘 띄고 신경 쓰인다','스스로에게 엄격한 편이다','규칙을 가볍게 여기는 사람을 보면 불편하다']},
+ {n:'조력가',c:'#f4a7b9',k:'사랑받고 필요한 사람이 되고 싶은 마음',g:['다정하고 배려심이 깊어요','다른 사람의 필요를 금방 알아차려요','사람들을 따뜻하게 이어 줘요'],w:'남을 돕는 만큼 내 마음과 필요도 솔직하게 말해 보세요.',q:['다른 사람이 무엇을 필요로 하는지 금방 알아챈다','누군가에게 도움이 되었을 때 가장 보람을 느낀다','내 일보다 남의 부탁을 먼저 들어주게 된다','사람들이 나를 필요로 한다고 느끼면 힘이 난다','주변 사람을 챙기느라 내 일을 뒤로 미룬 적이 많다']},
+ {n:'성취가',c:'#ffd166',k:'가치 있고 성공한 사람이 되고 싶은 마음',g:['목표를 향한 추진력이 강해요','효율적이고 적응이 빨라요','주변에 동기를 불어넣어요'],w:'성과가 없어도 나는 충분히 가치 있는 사람이라는 걸 기억해 주세요.',q:['목표를 세우고 이루어 가는 과정에서 큰 에너지를 얻는다','다른 사람에게 능력 있는 사람으로 보이는 것이 중요하다','더 효율적으로 일하는 방법을 늘 고민한다','눈에 보이는 성과가 없으면 불안해진다','상황에 맞게 나를 보여 주는 모습을 잘 바꾼다']},
+ {n:'개성파',c:'#c3a6e8',k:'나만의 특별한 의미를 찾고 싶은 마음',g:['감수성과 표현력이 풍부해요','진정성 있는 관계를 만들어요','아름다움을 알아보는 눈이 있어요'],w:'지금 가진 것들 속에서도 특별함을 발견하는 연습을 해 보세요.',q:['나는 다른 사람들과 어딘가 다르다고 느낄 때가 많다','내 감정을 깊이 들여다보는 시간이 소중하다','흔한 것보다 나만의 개성이 담긴 것이 좋다','다른 사람이 가진 것을 보며 내게 무언가 빠져 있다고 느낄 때가 있다','쓸쓸한 감정에도 나름의 아름다움이 있다고 생각한다']},
+ {n:'탐구가',c:'#8ecae6',k:'세상을 깊이 이해하고 유능해지고 싶은 마음',g:['관찰력과 분석력이 뛰어나요','한 분야를 깊이 파고들어요','침착하고 객관적이에요'],w:'머릿속 생각을 사람들과 나누면 생각보다 큰 힘이 된다는 걸 느껴 보세요.',q:['행동하기 전에 충분히 알아보고 이해해야 마음이 놓인다','혼자 생각하고 공부하는 시간이 꼭 필요하다','내 시간과 에너지를 함부로 빼앗기는 것이 싫다','감정을 드러내기보다 한발 물러서서 관찰하는 편이다','한 분야를 깊게 파고드는 것을 좋아한다']},
+ {n:'충성가',c:'#90be6d',k:'안전하고 믿을 수 있는 곳에 있고 싶은 마음',g:['책임감 있고 의리가 강해요','위험을 미리 내다보고 대비해요','함께하는 사람을 끝까지 지켜요'],w:'모든 걸 대비하지 않아도 괜찮아요. 내 판단을 조금 더 믿어 보세요.',q:['일이 잘못될 경우를 미리 생각해 두는 편이다','믿을 수 있는 사람이나 모임에 속해 있으면 안심이 된다','결정을 내리기 전에 다른 사람의 의견을 확인하고 싶다','한번 믿은 사람에게는 끝까지 의리를 지킨다','확실하지 않은 상황에서 불안을 쉽게 느낀다']},
+ {n:'열정가',c:'#ffb562',k:'즐겁고 자유롭게 살고 싶은 마음',g:['밝고 낙천적이에요','아이디어와 호기심이 넘쳐요','어디서든 즐거움을 찾아내요'],w:'가끔은 한 가지에 오래 머물러 보면 더 깊은 즐거움을 만날 수 있어요.',q:['재미있고 새로운 경험을 찾아다니는 것을 좋아한다','힘든 일이 생겨도 금방 밝은 쪽으로 생각을 돌린다','하고 싶은 일이 너무 많아서 계획이 늘 꽉 찬다','지루하거나 답답한 상황을 견디기 어렵다','선택지가 많은 것이 좋고 하나로 묶이는 것이 싫다']},
+ {n:'도전가',c:'#ef6f6c',k:'스스로 삶을 이끌고 지키고 싶은 마음',g:['결단력과 추진력이 강해요','약한 사람을 지켜 주는 의협심이 있어요','솔직하고 당당해요'],w:'약한 모습을 보여도 괜찮아요. 믿는 사람에게 마음을 열면 더 단단해져요.',q:['내 생각을 분명하고 강하게 말하는 편이다','누군가에게 휘둘리거나 통제당하는 것이 싫다','약한 사람이 부당하게 당하면 나서서 막고 싶다','갈등이 생겨도 피하지 않고 정면으로 부딪친다','상황을 내가 주도할 때 편안하다']},
+ {n:'평화주의자',c:'#a8dadc',k:'마음의 평화와 조화를 지키고 싶은 마음',g:['포용력이 크고 편안해요','다양한 입장을 이해해요','갈등을 부드럽게 중재해요'],w:'내 의견도 다른 사람만큼 소중해요. 원하는 걸 조금씩 표현해 보세요.',q:['다툼이 생기면 양쪽 입장을 모두 이해하려고 한다','갈등을 피하려고 내 의견을 접을 때가 있다','마음이 편안하고 조용한 상태를 가장 좋아한다','해야 할 일을 미루고 편한 일부터 할 때가 있다','주변 사람들은 나와 함께 있으면 편하다고 한다']}
+];
+const items=[];for(let j=0;j<5;j++)E.forEach((e,i)=>items.push({t:e.q[j],ty:i}));
+$('dList').innerHTML=E.map((e,i)=>`<a href="#e${i+1}"><b>${i+1}번 ${e.n}</b><span>${e.k}</span></a>`).join('');
+const face=c=>`<svg viewBox="0 0 180 140" width="160" height="124" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="5"/><circle cx="68" cy="68" r="6" fill="#2b1a17"/><circle cx="112" cy="68" r="6" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
+const show=(sc)=>{ // sc: 9개 점수(0~100)
+ const top=sc.indexOf(Math.max(...sc)),l=(top+8)%9,r=(top+1)%9,wing=sc[l]>=sc[r]?l:r,e=E[top];
+ const bars=E.map((x,i)=>`<div class="ax"><div class="lbl"><span>${i+1}번 ${x.n}</span><span>${sc[i]}점</span></div><div class="tr"><i style="left:0;width:${sc[i]}%;${i===top?'':'opacity:.45'}"></i></div></div>`).join('');
+ $('rc').innerHTML=`<div class="tag">나의 에니어그램 유형은</div>${face(e.c)}<h2 id="rName">${top+1}번 ${e.n}</h2><p id="rLine">날개 ${wing+1}번 · ${top+1}w${wing+1}</p>
+ <div class="sec"><h3>나를 움직이는 마음</h3><p>${e.k}이 가장 큰 원동력이에요. 날개인 ${wing+1}번 ${E[wing].n}의 성향(${E[wing].k})도 함께 섞여 있어요.</p></div>
+ <div class="sec"><h3>이런 점이 강점이에요</h3><ul>${e.g.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="sec"><h3>성장을 위한 한마디</h3><p>${e.w}</p></div>
+ <div class="sec"><h3>아홉 유형 점수</h3><div class="axes">${bars}</div></div>
+ <p class="disc">점수가 비슷한 유형이 여러 개라면, 각 유형의 '나를 움직이는 마음'을 읽어 보고 가장 닮은 쪽을 골라 보세요. 이 검사는 재미와 자기 이해를 위한 비공식 검사예요.</p>
+ <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="againBtn">다시 검사하기</button></div><div id="toast" role="status"></div>`;
+ $('intro').style.display='none';$('lk').style.display='none';$('result').style.display='block';window.scrollTo(0,0);
+ try{history.replaceState(null,'','#r-'+sc.join('-'))}catch(x){}
+ $('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(`내 에니어그램은 ${top+1}번 ${e.n}(${top+1}w${wing+1})! 너는? ${location.href}`);$('toast').textContent='링크를 복사했어요.'}catch(x){$('toast').textContent='주소창의 링크를 직접 복사해 주세요.'}};
+ $('againBtn').onclick=()=>{try{history.replaceState(null,'',location.pathname)}catch(x){}location.reload()};
+};
+const m=location.hash.match(/^#r-(\d+(?:-\d+){8})$/);
+if(m)show(m[1].split('-').map(Number));
+$('goBtn').onclick=()=>{$('intro').style.display='none';$('lk').style.display='block';runLikert({key:'enn',items,per:9,onDone:a=>{const s=new Array(9).fill(0);items.forEach((it,i)=>s[it.ty]+=a[i]-1);show(s.map(v=>Math.round(v/20*100)))}})};
+const L=[['mbti-quick.html','5분 성격유형 약식 검사','#7b6cf0'],['mbti.html','성격유형 정밀 검사','#3f51b5'],['saju.html','내 사주 풀어보기','#5b4bdb'],['index.html','처음으로','#ff6f9c']];
+$('more').innerHTML=L.map(x=>`<a href="${x[0]}" style="background:${x[2]}">${x[1]}</a>`).join('');
+}
+</script>
+</body>
+</html>

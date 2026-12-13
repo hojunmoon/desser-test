@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>몽글테스트 - 1분 심리·성향 테스트 모음</title>
-<meta name="claude:search" content="1분이면 끝나는 심리·성향 테스트를 모아 둔 사이트의 첫 화면입니다. 디저트, 동물, 연애 유형, 여행지 테스트를 색깔 카드로 고를 수 있고, 사이트 소개와 개인정보 처리방침 링크가 있습니다. 분홍 배경의 모바일용 테스트 모음 페이지로, 케이테스트 같은 심리테스트 사이트와 비슷합니다.">
-<meta name="description" content="나랑 닮은 디저트, 동물, 연애 유형, 어울리는 여행지까지. 1분이면 끝나는 무료 심리·성향 테스트 모음, 몽글테스트.">
+<title>몽글테스트 - 성격 검사, 사주, 1분 심리테스트 모음</title>
+<meta name="claude:search" content="귀여운 1분 심리테스트, 사주 풀이, MBTI 스타일 성격유형 검사, 에니어그램 검사를 모아 둔 사이트의 첫 화면입니다. 위쪽에 넘겨 볼 수 있는 큰 배너가 있고, 카테고리 탭으로 귀여운 테스트, 사주·운세, 성격 검사를 골라 볼 수 있습니다. 분홍 배경의 모바일용 포털 화면으로, 케이테스트 같은 테스트 모음 사이트와 비슷합니다.">
+<meta name="description" content="귀여운 1분 심리테스트부터 사주 풀이, 16가지 성격유형 검사, 에니어그램까지. 무료 성향 테스트 모음, 몽글테스트.">
 <link rel="canonical" href="https://mongletest.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글테스트">
-<meta property="og:title" content="몽글테스트 - 1분 심리·성향 테스트 모음">
-<meta property="og:description" content="나랑 닮은 디저트, 동물, 연애 유형, 어울리는 여행지까지. 1분이면 끝나는 무료 심리·성향 테스트 모음, 몽글테스트.">
+<meta property="og:title" content="몽글테스트 - 성격 검사, 사주, 1분 심리테스트 모음">
+<meta property="og:description" content="귀여운 1분 심리테스트부터 사주 풀이, 16가지 성격유형 검사, 에니어그램까지. 무료 성향 테스트 모음, 몽글테스트.">
 <meta property="og:url" content="https://mongletest.com/">
 <meta property="og:image" content="https://mongletest.com/og/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,47 +19,99 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
-<style>
-.head{text-align:center;color:#fff;padding:24px 0 8px}
-.head h1{font-size:clamp(44px,12vw,60px);text-shadow:0 4px 0 var(--dk)}
-.head p{margin:10px 0 0;font-size:17px}
-.grid{display:grid;gap:14px;margin-top:22px}
-.grid a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:22px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.14);transition:transform .12s}
-.grid a:hover{transform:translateY(-3px)}
-.thumb{height:84px;border-radius:16px;display:grid;place-items:center}
-.thumb svg{width:70px;height:56px}
-.grid h2{font-size:23px;margin-bottom:4px}
-.grid p{margin:0;font-size:14px;opacity:.8}
-</style>
 </head>
 <body>
 <main class="wrap">
-<section class="head">
- <h1>몽글테스트</h1>
- <p>1분이면 끝나는 무료 성향 테스트</p>
-</section>
-<div class="grid" id="grid"></div>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:8px 0 4px}
+.head h1{font-size:34px;text-shadow:0 3px 0 var(--dk)}
+.head p{margin:0;font-size:14px}
+.bn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:14px -16px 0;padding:4px 16px 14px;scrollbar-width:none}
+.bn::-webkit-scrollbar{display:none}
+.bn a{flex:0 0 88%;scroll-snap-align:center;border-radius:26px;min-height:200px;padding:22px 20px;color:#fff;text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:8px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.bn small{display:inline-block;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 10px;font-size:13px;margin-bottom:8px}
+.bn h2{font-size:clamp(26px,7vw,34px);margin-bottom:6px}
+.bn p{margin:0;font-size:15px;opacity:.95}
+.bn svg{width:110px;height:86px}
+.bnav{display:flex;justify-content:center;align-items:center;gap:10px;color:#fff}
+.bnav button{min-height:44px;min-width:44px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:20px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i.on{background:#fff;width:20px;border-radius:4px}
+</style>
+<section class="head"><div><h1>몽글테스트</h1><p>성격 검사 · 사주 · 1분 테스트</p></div></section>
+<div class="bn" id="bn"></div>
+<div class="bnav"><button id="bp" aria-label="이전 배너">‹</button><div class="dots" id="dots"></div><button id="bx" aria-label="다음 배너">›</button></div>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 4px;padding:0 16px 4px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.25);color:#fff;font-weight:700}
+.tabs button.on{background:#fff;color:var(--dk)}
+.cat{margin-top:18px}
+.cat h2{color:#fff;font-size:26px;margin-bottom:2px}
+.cat>p{color:#fff;margin:0 0 10px;font-size:14px;opacity:.95}
+.grid{display:grid;gap:12px}
+.grid a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:22px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.14);transition:transform .12s}
+.grid a:hover{transform:translateY(-3px)}
+.thumb{height:78px;border-radius:16px;display:grid;place-items:center}
+.thumb svg{width:66px;height:52px}
+.grid h3{font-size:21px;margin-bottom:4px}
+.grid p{margin:0;font-size:14px;opacity:.8}
+.badge{display:inline-block;font-size:12px;background:var(--acc);color:#2b1a17;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle;font-family:"Noto Sans KR",sans-serif}
+</style>
+<nav class="tabs" id="tabs" aria-label="카테고리"></nav>
+<div id="cats"></div>
+
 <div class="ad">광고 자리</div>
 <section class="info">
  <h2>몽글테스트는요</h2>
- <p>짧은 질문 몇 개로 나의 성향을 재미있게 알아보는 테스트 모음이에요. 회원가입 없이 바로 할 수 있고, 결과 링크를 친구에게 보내 서로 비교해 볼 수 있어요.</p>
- <p>모든 테스트는 재미와 대화를 위한 것이며, 전문적인 심리 검사나 진단이 아니에요. 새로운 테스트는 계속 추가될 예정이에요.</p>
+ <p>짧은 질문 몇 개로 나를 재미있게 알아보는 테스트 모음이에요. 1분이면 끝나는 귀여운 테스트부터 16가지 성격유형 검사, 에니어그램, 사주 풀이까지 회원가입 없이 무료로 할 수 있어요.</p>
+ <p>모든 결과는 재미와 자기 이해를 위한 것이며, 전문적인 심리 검사나 진단을 대신하지 않아요. 새로운 테스트는 계속 추가되고 있어요.</p>
  <h3>이렇게 즐겨 보세요</h3>
- <p>친구, 연인, 가족과 같은 테스트를 하고 결과를 나란히 비교해 보세요. 결과 화면의 '찰떡 궁합'을 보면 누구와 잘 맞는지도 알 수 있어요.</p>
+ <p>친구, 연인, 가족과 같은 테스트를 하고 결과 링크를 나눠 보세요. 서로의 결과를 나란히 놓고 보면 대화거리가 생겨요.</p>
 </section>
 <div class="ad">광고 자리</div>
 </main>
 <footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a></footer>
 <script>
 {
+const C=[
+ {id:'cute',n:'귀여운 1분 테스트',d:'가볍게 하고 친구랑 비교해 보세요'},
+ {id:'mind',n:'성격 검사',d:'조금 더 진지하게 나를 알아보는 검사'},
+ {id:'fortune',n:'사주·운세',d:'태어난 날로 보는 전통 풀이'}
+];
 const L=[
  {f:'dessert.html',n:'나랑 닮은 디저트는?',d:'마카롱? 붕어빵? 나와 닮은 디저트 찾기',c:'#ff6f9c',k:'#9be7c4'},
  {f:'animal.html',n:'나랑 닮은 동물은?',d:'여우, 강아지, 고양이 중 나는?',c:'#3d9bff',k:'#f5c26b'},
  {f:'love.html',n:'연애할 때 나는 어떤 유형?',d:'직진형부터 츤데레형까지 연애 스타일 테스트',c:'#ff5a5f',k:'#ffb3c7'},
- {f:'travel.html',n:'나에게 어울리는 여행지는?',d:'제주, 도쿄, 파리… 나와 맞는 여행지',c:'#14a6b8',k:'#ffc145'}
+ {f:'travel.html',n:'나에게 어울리는 여행지는?',d:'제주, 도쿄, 파리… 나와 맞는 여행지',c:'#14a6b8',k:'#ffc145'},
+ {f:'mbti-quick.html',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
+ {f:'mbti.html',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
+ {f:'enneagram.html',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
+ {f:'saju.html',n:'내 사주 풀어보기',d:'생년월일시로 보는 여덟 글자와 오행',c:'#5b4bdb',k:'#f2c14e',cat:'fortune',nw:1}
 ];
-const face=k=>`<svg viewBox="0 0 180 140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="${k}" stroke="rgba(0,0,0,.35)" stroke-width="5"/><circle cx="68" cy="68" r="7" fill="#2b1a17"/><circle cx="112" cy="68" r="7" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
-document.getElementById('grid').innerHTML=L.map(x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${face(x.k)}</div><div><h2>${x.n}</h2><p>${x.d}</p></div></a>`).join('');
+const BN=[
+ {f:'saju.html',t:'NEW',n:'내 사주 풀어보기',d:'태어난 날의 여덟 글자로 보는 나의 기질',c:'#5b4bdb',k:'#f2c14e'},
+ {f:'mbti.html',t:'정밀 검사',n:'16가지 성격유형',d:'80문항으로 일, 연애, 스트레스 상황까지',c:'#3f51b5',k:'#9b8ee0'},
+ {f:'enneagram.html',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
+ {f:'dessert.html',t:'1분 테스트',n:'나랑 닮은 디저트',d:'친구랑 같이 하면 더 재밌어요',c:'#ff8fab',k:'#9be7c4'}
+];
+const $=id=>document.getElementById(id);
+const face=k=>`<svg viewBox="0 0 180 140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="${k}" stroke="rgba(0,0,0,.35)" stroke-width="5"/><circle cx="68" cy="68" r="7" fill="#2b1a17"/><circle cx="112" cy="68" r="7" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
+$('bn').innerHTML=BN.map(b=>`<a href="${b.f}" style="background:${b.c}"><div><small>${b.t}</small><h2>${b.n}</h2><p>${b.d}</p></div>${face(b.k)}</a>`).join('');
+$('dots').innerHTML=BN.map(()=>'<i></i>').join('');
+const bn=$('bn'),sl=[...bn.children];let cur=0;
+const go=i=>{cur=(i+sl.length)%sl.length;bn.scrollTo({left:sl[cur].offsetLeft-16,behavior:'smooth'})};
+const mark=()=>{const i=Math.round(bn.scrollLeft/(sl[0].offsetWidth+12));cur=Math.max(0,Math.min(sl.length-1,i));[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===cur))};
+bn.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
+$('bp').onclick=()=>go(cur-1);$('bx').onclick=()=>go(cur+1);
+let auto=setInterval(()=>go(cur+1),5000);bn.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(auto);
+const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
+const render=sel=>{$('cats').innerHTML=C.filter(c=>sel==='all'||c.id===sel).map(c=>{const it=L.filter(x=>(x.cat||'cute')===c.id);return it.length?`<section class="cat"><h2>${c.n}</h2><p>${c.d}</p><div class="grid">${it.map(card).join('')}</div></section>`:''}).join('');
+ [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.c===sel))};
+$('tabs').innerHTML=[{id:'all',n:'전체'},...C].map(c=>`<button data-c="${c.id}">${c.id==='all'?'전체':c.n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)render(b.dataset.c)};
+render('all');
 }
 </script>
 </body>

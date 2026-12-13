@@ -3,7 +3,9 @@ const TESTS=[
  {f:'dessert.html',n:'나랑 닮은 디저트는?',c:'#ff6f9c'},
  {f:'animal.html',n:'나랑 닮은 동물은?',c:'#3d9bff'},
  {f:'love.html',n:'연애할 때 나는 어떤 유형?',c:'#ff5a5f'},
- {f:'travel.html',n:'나에게 어울리는 여행지는?',c:'#14a6b8'}
+ {f:'travel.html',n:'나에게 어울리는 여행지는?',c:'#14a6b8'},
+ {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
+ {f:'saju.html',n:'내 사주 풀어보기',c:'#5b4bdb'}
 ];
 const D=window.TEST,T=D.types,Q=D.q;
 const $=id=>document.getElementById(id);
