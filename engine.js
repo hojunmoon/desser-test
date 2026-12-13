@@ -13,10 +13,9 @@ const $=id=>document.getElementById(id);
 const face=(k,w)=>{const t=T[k];return `<svg viewBox="0 0 180 140" ${w||''} aria-hidden="true"><ellipse cx="90" cy="128" rx="70" ry="8" fill="${t.s}" opacity=".2"/><rect x="25" y="25" width="130" height="95" rx="40" fill="${t.c}" stroke="${t.s}" stroke-width="5"/><circle cx="68" cy="68" r="6" fill="#2b1a17"/><circle cx="112" cy="68" r="6" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><ellipse cx="55" cy="42" rx="12" ry="6" fill="#fff" opacity=".5"/></svg>`};
 $('app').innerHTML=`
 <section id="start">
- <h1>${D.title.replace('\n','<br>')}</h1>
- <p>질문 ${Q.length}개, 1분이면 끝나요</p>
- <div class="hero">${Object.keys(T).map(k=>face(k)).join('')}</div>
- <button class="go" id="goBtn">시작하기</button>
+ <div class="stage"><span class="kick">1분 테스트 · 질문 ${Q.length}개</span><h1>${D.title.replace('\n','<br>')}</h1><div class="hero">${Object.keys(T).map(k=>face(k)).join('')}</div></div>
+ <p>정답은 없어요. 가장 먼저 떠오르는 답을 골라 주세요.</p>
+ <button class="go" id="goBtn">테스트 시작하기</button>
  <div class="meta">결과 ${Object.keys(T).length}가지 · 로그인 없이 무료</div>
 </section>
 <section id="quiz" aria-live="polite">

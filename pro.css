@@ -2,14 +2,15 @@
 :root{color-scheme:light dark;--bg:#3f51b5;--dk:#1a237e;--paper:light-dark(#f4f5f9,#101218);--card:light-dark(#fff,#1a1d26);--soft:light-dark(#eef0f6,#262a36);--line:light-dark(#e3e6ef,#2c3140);--ink:light-dark(#1b1e2b,#eceef5);--mute:light-dark(#646a7e,#a3a9bb);--neg:light-dark(#9aa0b2,#6b7184);--acc:var(--bg)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{--acc:var(--bg);word-break:keep-all;margin:0;color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(var(--bg) 0,var(--bg) 300px,var(--paper) 300px)}
-h1,h2,h3,.jua{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.01em}
+body{--acc:var(--bg);word-break:keep-all;margin:0;color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(var(--bg) 0,var(--bg) 300px,var(--paper) 300px)}
+h1,h2,h3,.jua{font-family:inherit;font-weight:800;line-height:1.25;margin:0;letter-spacing:-.025em}
 button{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:12px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:640px;margin:0 auto;padding:16px}
 .top{display:flex;align-items:center;min-height:44px}
-.top a{color:#fff;text-decoration:none;font-weight:700;font-size:18px;opacity:.9}
+.top a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.03em}
+.top a::before{content:"";width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.92);transform:rotate(-8deg)}
 .ad{margin:20px 0;min-height:90px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;font-size:13px;color:var(--mute);background:var(--card)}
 .rcard>svg,.me>svg{display:none}
 .tag{font-size:14px;color:var(--mute)}
