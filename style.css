@@ -104,3 +104,11 @@ footer a{color:#fff}
 footer{color:var(--mute)}footer a{color:var(--mute)}
 .more a{box-shadow:none}
 .traits li,.pair div{background:color-mix(in srgb,var(--bg) 12%,var(--card))}
+
+/* PC 화면 */
+@media (min-width:760px){
+ .wrap{max-width:680px;padding:24px}
+ #quiz,.rcard,.info{padding:30px 32px}
+ #start{padding:30px 0 10px}
+ .more{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

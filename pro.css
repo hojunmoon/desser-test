@@ -82,3 +82,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .more a{border-radius:14px;padding:14px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.35;min-height:72px;display:flex;align-items:flex-end}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px}
 footer a{color:var(--mute)}
+
+@media (min-width:760px){.wrap{max-width:760px;padding:24px}.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
