@@ -15,6 +15,7 @@ function clean(v, n) { return String(v || '').replace(/[<>]/g, '').trim().slice(
 
 function doGet(e) {
   if (e.parameter.tree) return treeGet(e.parameter.tree, e.parameter.k);
+  if (e.parameter.visit) return visit(Number(e.parameter.visit));
   if (e.parameter.game === 'word') {
     const wd = Number(e.parameter.date);
     const rows = tab('word').getDataRange().getValues()
@@ -130,4 +131,23 @@ function noteDel(b) {
   if (!hit) return out({ ok: false });
   sh.getRange(hit.row, 7).setValue('x');
   return out({ ok: true });
+}
+
+// ───── 방문자 수 ─────
+// visit=1: 오늘 처음 온 브라우저(방문자 +1, 조회 +1) / visit=2: 다시 본 페이지(조회 +1) / visit=0: 숫자만 읽기
+function visit(mode) {
+  const p = PropertiesService.getScriptProperties();
+  const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
+  const get = k => Number(p.getProperty(k) || 0);
+  if (mode === 1 || mode === 2) {
+    const lock = LockService.getScriptLock(); lock.waitLock(5000);
+    try {
+      p.setProperty('pv_total', String(get('pv_total') + 1));
+      if (mode === 1) {
+        p.setProperty('v_total', String(get('v_total') + 1));
+        p.setProperty('v_' + today, String(get('v_' + today) + 1));
+      }
+    } finally { lock.releaseLock(); }
+  }
+  return out({ total: get('v_total'), today: get('v_' + today), views: get('pv_total') });
 }

@@ -7,3 +7,19 @@
 })();
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(function(){});
+
+// 방문자 수: 페이지를 열 때마다 조회수를, 브라우저마다 하루 한 번 방문자 수를 세요.
+// 홈 화면(#vc)에는 누적 이용이 1,000회를 넘으면 보여 줘요(그 전에는 숨김).
+(function(){
+ var API=window.MONGLE_API||'https://script.google.com/macros/s/AKfycbzLpUiHLj26WAJVdJjNp8o2lYGkT8WpzGhixB-5q-UlHgqYLfQ5bNrNV97L2DxeUjz_Ng/exec',SHOW=1000;
+ function go(){
+  var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k=null;try{k=localStorage.getItem('vd')}catch(e){}
+  var add=k!==d,box=document.getElementById('vc');
+  fetch(API+'?visit='+(add?1:2)).then(function(r){return r.json()}).then(function(j){
+   if(!j||typeof j.total!=='number')return;
+   if(add)try{localStorage.setItem('vd',d)}catch(e){}
+   if(box&&j.views>=SHOW){var f=function(n){return n.toLocaleString('ko-KR')};box.querySelector('[data-t]').textContent=f(j.today);box.querySelector('[data-a]').textContent=f(j.views);box.hidden=false}
+  }).catch(function(){});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();

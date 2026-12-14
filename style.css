@@ -96,3 +96,9 @@ footer a{color:var(--mute)}
  .rcard{padding:0 34px 30px}.rcard .tag,#rArt{margin-left:-34px;margin-right:-34px}
  .more{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+.vc{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.vc b{color:var(--ink);font-variant-numeric:tabular-nums}
+.vc i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:vcp 1.6s ease-in-out infinite}
+@keyframes vcp{50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+@media (prefers-reduced-motion:reduce){.vc i{animation:none}}
