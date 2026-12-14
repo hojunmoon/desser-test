@@ -76,7 +76,7 @@ function message(b) {
 
 // ───── 크리스마스 메모 트리 ─────
 // trees: [만든 시각, 트리ID, 주인키, 닉네임, 꾸미기코드]
-// notes: [단 시각, 트리ID, 메모ID, 보낸 이름, 장식 번호, 메모, 삭제여부]
+// notes: [단 시각, 트리ID, 메모ID, 보낸 이름, 장식 번호, 메모, 삭제여부, 기기ID]
 const OPEN_AT = new Date('2026-12-25T00:00:00+09:00'); // 이때부터 주인이 메모를 읽을 수 있어요
 const PURGE_AT = new Date('2027-02-01T00:00:00+09:00'); // 이때 트리와 메모를 모두 지워요
 const NOTE_MAX = 300; // 트리 하나에 달 수 있는 최대 메모 수
@@ -86,8 +86,8 @@ function rid(n) { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let r = ''; for (
 function rowsOf(name, id, col) { // 해당 트리ID가 들어 있는 행만 빠르게 찾기
   const sh = tab(name); const hits = sh.createTextFinder(id).matchEntireCell(true).findAll();
   const rows = hits.filter(h => h.getColumn() === col).map(h => h.getRow());
-  if (rows.length <= 3) return rows.map(r => ({ row: r, v: sh.getRange(r, 1, 1, 7).getValues()[0] }));
-  const all = sh.getRange(1, 1, sh.getLastRow(), 7).getValues(); // 여러 개면 한 번에 읽기
+  if (rows.length <= 3) return rows.map(r => ({ row: r, v: sh.getRange(r, 1, 1, 8).getValues()[0] }));
+  const all = sh.getRange(1, 1, sh.getLastRow(), 8).getValues(); // 여러 개면 한 번에 읽기
   return rows.map(r => ({ row: r, v: all[r - 1] }));
 }
 function purge() {
@@ -121,8 +121,12 @@ function noteNew(b) {
   const f = clean(b.f, 10), m = clean(b.m, 300), o = Number(b.o);
   if (f.length < 1 || m.length < 2 || !(o >= 0 && o < 12)) return out({ ok: false });
   if (bad(f) || bad(m)) return out({ ok: false, err: 'bad' });
-  if (rowsOf('notes', id, 2).filter(r => !r.v[6]).length >= NOTE_MAX) return out({ ok: false, err: 'full' });
-  tab('notes').appendRow([new Date(), id, rid(8), f, o, m, '']);
+  const u = String(b.u || '').slice(0, 24); // 브라우저마다 정해진 기기ID: 한 사람당 트리 하나에 메모 하나
+  if (!/^[a-z0-9]{12,24}$/.test(u)) return out({ ok: false });
+  const has = rowsOf('notes', id, 2).filter(r => !r.v[6]);
+  if (has.some(r => String(r.v[7]) === u)) return out({ ok: false, err: 'dup' });
+  if (has.length >= NOTE_MAX) return out({ ok: false, err: 'full' });
+  tab('notes').appendRow([new Date(), id, rid(8), f, o, m, '', u]);
   return out({ ok: true });
 }
 function noteDel(b) {

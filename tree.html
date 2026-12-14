@@ -138,13 +138,16 @@ input.t:focus,textarea.t:focus{outline:3px solid var(--yel);outline-offset:1px}
 <script src="config.js?v=2"></script>
 <script src="nick.js?v=1"></script>
 <script src="share.js?v=2"></script>
-<script src="tree.js?v=1"></script>
+<script src="tree.js?v=2"></script>
 <script>
 const API=window.MONGLE_API,$=id=>document.getElementById(id),app=$('app');
 const OPEN=new Date('2026-12-25T00:00:00+09:00').getTime();
 const PER=TR.slots.length;
 const S={id:'',key:'',tree:null,page:0,pick:0,sel:null};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function did(){let u='';try{u=localStorage.getItem('did')||''}catch(e){}if(!/^[a-z0-9]{12,24}$/.test(u)){u='';const c='abcdefghijklmnopqrstuvwxyz0123456789',a=crypto.getRandomValues(new Uint8Array(16));a.forEach(x=>u+=c[x%36]);try{localStorage.setItem('did',u)}catch(e){}}return u}
+function noted(id){const L=ls.get('noted')||[];return L.includes(id)}
+function markNoted(id){const L=ls.get('noted')||[];if(!L.includes(id)){L.push(id);ls.set('noted',L.slice(-200))}}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('s');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('s'),2200)}
 function dday(){const d=Math.ceil((OPEN-Date.now())/864e5);return d}
 function openNow(){return Date.now()>=OPEN}
@@ -214,39 +217,40 @@ function render(){
    <div class="row2"><button class="btn w" type="button" id="img">스토리 이미지</button><button class="btn w" type="button" id="kl">주인 링크 보관</button></div>
    ${j.open&&N?`<button class="btn y" type="button" id="all">메모 모아 읽기</button>`:''}
    <p class="note" style="color:var(--tc,#fff);opacity:.85;text-align:center">${j.open?'장식을 누르면 메모를 읽을 수 있어요':'장식을 누르면 누가 달았는지 볼 수 있어요. 내용은 크리스마스에 열려요'}</p>`
-  :`<button class="btn" type="button" id="wr">메모 달아 주기</button><a class="btn g" href="tree.html?new=1">나도 트리 만들기</a>`}`;
+  :`${noted(S.id)?'<p class="cnt" style="font-size:16px">이 트리에는 이미 메모를 달았어요</p>':'<button class="btn" type="button" id="wr">메모 달아 주기</button>'}<a class="btn g" href="tree.html?new=1">나도 트리 만들기</a>`}`;
  const tw=$('tw');
  tw.addEventListener('click',e=>{const g=e.target.closest('.on');if(g)tapOrn(pn[+g.dataset.k])});
  tw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.on');if(g){e.preventDefault();tapOrn(pn[+g.dataset.k])}}});
  if($('pp'))$('pp').onclick=()=>{S.page--;render()};
  if($('np'))$('np').onclick=()=>{S.page++;render()};
  if(own){$('sh1').onclick=()=>shareSheet(false);$('kl').onclick=keySheet;$('img').onclick=story;if($('all'))$('all').onclick=allSheet}
- else $('wr').onclick=writeSheet;
+ else if($('wr'))$('wr').onclick=writeSheet;
  const m=ls.get('mytree');$('mine').hidden=!m||m.id===S.id;if(m)$('mine').href='tree.html?t='+m.id;
 }
 function tapOrn(n){if(!n)return;const j=S.tree,own=!!S.key;
  if(own&&j.open&&n.m!=null){sheet(`<h2 id="shT">${esc(n.f)}님의 메모</h2><div class="from">${TR.ornSvg(n.o,46)}<span>${TR.ornN[n.o]} · ${esc(n.d||'')}</span></div><div class="letter">${esc(n.m)}</div><button class="del" type="button" id="dl">이 메모 지우기</button>`);$('dl').onclick=()=>delNote(n);return}
  const dd=dday();
- sheet(`<h2 id="shT">${esc(n.f)}님이 단 ${TR.ornN[n.o]}</h2><div class="lock">${TR.ornSvg(n.o,90)}<p class="big">${j.open?'열림':'D-'+dd}</p><p>${own?(j.open?'':'크리스마스가 되면 메모를 읽을 수 있어요.'):`이 메모는 ${esc(j.n)}님만 읽을 수 있어요.`}</p></div>${own?'':'<button class="btn" type="button" id="w2">나도 메모 달아 주기</button>'}`);
+ sheet(`<h2 id="shT">${esc(n.f)}님이 단 ${TR.ornN[n.o]}</h2><div class="lock">${TR.ornSvg(n.o,90)}<p class="big">${j.open?'열림':'D-'+dd}</p><p>${own?(j.open?'':'크리스마스가 되면 메모를 읽을 수 있어요.'):`이 메모는 ${esc(j.n)}님만 읽을 수 있어요.`}</p></div>${own||noted(S.id)?'':'<button class="btn" type="button" id="w2">나도 메모 달아 주기</button>'}`);
  if($('w2'))$('w2').onclick=writeSheet}
 
 // ── 3. 메모 쓰기 ──
-function writeSheet(){const j=S.tree;let nick='';try{nick=localStorage.getItem('nick')||''}catch(e){}
+function writeSheet(){const j=S.tree;if(noted(S.id)){toast('이 트리에는 이미 메모를 달았어요.');return}let nick='';try{nick=localStorage.getItem('nick')||''}catch(e){}
  sheet(`<h2 id="shT">${esc(j.n)}님에게 메모 달기</h2>
  <label class="l">장식 고르기</label><div class="og" id="og">${TR.ornN.map((n,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===S.pick}">${TR.ornSvg(i,40)}${n}</button>`).join('')}</div>
  <label class="l" for="ff">보내는 사람 <small>(트리에 이름표로 보여요)</small></label><input class="t" id="ff" maxlength="10" value="${esc(nick.slice(0,10))}" placeholder="이름 또는 별명">
  <label class="l" for="mm">메모</label><textarea class="t" id="mm" maxlength="300" placeholder="하고 싶은 말을 적어 주세요"></textarea><div class="cc"><span id="mc">0</span>/300</div>
  <p class="err" id="we" role="alert"></p><button class="btn" type="button" id="go">트리에 달기</button>
- <p class="note">메모 내용은 크리스마스(12월 25일)에 트리 주인만 읽을 수 있어요. 한 번 단 메모는 고칠 수 없어요. 욕설이 들어간 메모는 달 수 없어요.</p>`);
+ <p class="note">메모 내용은 크리스마스(12월 25일)에 트리 주인만 읽을 수 있어요. 메모는 트리 하나에 <b>한 사람당 하나</b>만 달 수 있고, 단 뒤에는 고칠 수 없어요. 욕설이 들어간 메모는 달 수 없어요.</p>`);
  $('og').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pick=+b.dataset.v;$('og').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
  $('mm').oninput=()=>$('mc').textContent=$('mm').value.length;
  $('go').onclick=async()=>{const f=$('ff').value.trim(),m=$('mm').value.trim();
   if(!f){$('we').textContent='보내는 사람 이름을 적어 주세요.';$('ff').focus();return}
   if(m.length<2){$('we').textContent='메모를 두 글자 이상 적어 주세요.';$('mm').focus();return}
   const b=$('go');b.disabled=true;b.textContent='다는 중…';$('we').textContent='';
-  try{const r=await api({t:'note',id:S.id,f,o:S.pick,m});
+  try{const r=await api({t:'note',id:S.id,f,o:S.pick,m,u:did()});
+   if(!r.ok&&r.err==='dup'){markNoted(S.id);close();render();toast('이 트리에는 이미 메모를 달았어요. 한 사람당 하나씩만 달 수 있어요.');return}
    if(!r.ok){$('we').textContent=r.err==='bad'?'쓸 수 없는 말이 들어 있어요. 고운 말로 바꿔 주세요.':r.err==='full'?'트리가 메모로 가득 찼어요!':'메모를 달지 못했어요. 잠시 뒤 다시 해 주세요.';b.disabled=false;b.textContent='트리에 달기';return}
-   const j=S.tree;j.notes.push({f,o:S.pick});S.page=Math.ceil(j.notes.length/PER)-1;close();render();
+   markNoted(S.id);const j=S.tree;j.notes.push({f,o:S.pick});S.page=Math.ceil(j.notes.length/PER)-1;close();render();
    const gs=$('tw').querySelectorAll('.on');const g=gs[gs.length-1];if(g)g.classList.add('drop');
    const mt=ls.get('mytree');
    setTimeout(()=>sheet(`<div class="lock">${TR.ornSvg(S.pick,96)}<h2 id="shT" style="margin-top:8px">메모를 달았어요!</h2><p>${esc(j.n)}님이 크리스마스에 읽게 될 거예요.</p></div>
