@@ -34,7 +34,7 @@ body{background:linear-gradient(var(--bg) 0,var(--bg) 250px,var(--paper) 250px)}
 #msg{min-height:22px;font-size:14px;margin:8px 2px 0;color:var(--mute)}
 #msg.bad{color:#d64545}
 .cnt{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 6px;font-size:14px;color:var(--mute)}
-.cnt button{min-height:36px;padding:0 12px;background:var(--soft);color:var(--ink);font-size:13px}
+.gub{text-align:center;margin:18px 0 4px}.gub button{min-height:40px;padding:0 14px;background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 td{padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
@@ -82,8 +82,9 @@ tr.hit td{background:color-mix(in srgb,#2fb36d 16%,transparent);font-weight:700}
  <div class="st" id="st"><div>1위 유사도<b>—</b></div><div>10위 유사도<b>—</b></div><div>1000위 유사도<b>—</b></div></div>
  <form id="f" autocomplete="off"><input id="q" placeholder="단어를 입력하세요" maxlength="10" aria-label="추측할 단어" disabled><button id="sb" disabled>추측</button></form>
  <p id="msg" role="status">오늘의 문제를 불러오는 중…</p>
- <div class="cnt"><span id="cn">0번 추측</span><button type="button" id="gu">포기하고 정답 보기</button></div>
+ <div class="cnt"><span id="cn">0번 추측</span></div>
  <table><thead><tr><th>#</th><th>추측한 단어</th><th style="text-align:right">유사도</th><th>순위</th></tr></thead><tbody id="tb"></tbody></table>
+ <p class="gub"><button type="button" id="gu">포기하고 정답 보기</button></p>
 </div>
 <div class="box" id="win" role="dialog"></div>
 <section class="box rkb"><h2><span>오늘의 랭킹</span><small id="rkD"></small></h2><ol id="rkL"></ol><p class="empty">적은 횟수로 맞힐수록 높은 순위예요. 횟수가 같으면 더 빨리 맞힌 사람이 앞서요. 포기하면 랭킹에 오르지 않아요.</p></section>
@@ -147,7 +148,7 @@ $('f').onsubmit=e=>{e.preventDefault();const w=$('q').value.trim().replace(/\s+/
  if(G.g.some(g=>g.i===i)){$('msg').textContent=`'${w}'은(는) 이미 넣은 단어예요.`;return}
  if(!G.t0)G.t0=Date.now();G.g.push({w,i});$('msg').textContent='';
  if(R[i]===1){G.done=1;G.t=Date.now();if(typeof MP!=='undefined')MP.streak('word')}save();draw();$('q').focus()};
-let arm=0;$('gu').onclick=()=>{if(!S)return;if(!arm){arm=1;$('gu').textContent='정말 포기할까요? 한 번 더 누르면 정답 공개';setTimeout(()=>{arm=0;$('gu').textContent='포기하고 정답 보기'},4000);return}G.gave=1;G.t=Date.now();save();draw()};
+$('gu').onclick=()=>{if(!S)return;if(!confirm('정말 포기할까요? 정답이 공개되고 오늘은 랭킹에 오를 수 없어요.'))return;G.gave=1;G.t=Date.now();save();draw()};
 (async()=>{loadRank();
  try{const [v,d]=await Promise.all([fetch('kword/vocab.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(`kword/${D}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})]);
   V=v;V.forEach((w,i)=>M.set(w,i));const b=atob(d.s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);S=new Int16Array(u.buffer);
