@@ -264,17 +264,19 @@ const L=[
  {f:'saju.html',i:'seal',n:'내 사주 풀어보기',d:'십신·대운·신살까지 보는 상세 사주',c:'#1c1714',k:'#f2c14e',cat:'fortune',nw:1},
  {f:'word.html',i:'abc',n:'오늘의 단어',d:'유사도 힌트로 비밀 단어 맞히기 · 매일 랭킹',c:'#5b3fd6',k:'#fff',cat:'game',nw:1},
  {f:'sudoku.html',i:'grid',n:'오늘의 스도쿠 대결',d:'쉬움 · 중간 · 어려움 · 매일 랭킹',c:'#1f8a8a',k:'#fff',cat:'game',nw:1},
- {f:'ornament.html',i:'orn',n:'나랑 닮은 트리 장식은?',d:'꼭대기 별? 진저브레드 쿠키? 나와 닮은 장식 찾기',c:'#2f9e5b',k:'#ffd23f',nw:1}
+ {f:'ornament.html',i:'orn',n:'나랑 닮은 트리 장식은?',d:'꼭대기 별? 진저브레드 쿠키? 나와 닮은 장식 찾기',c:'#2f9e5b',k:'#ffd23f',nw:1},
+ {f:'chatroom.html',i:'chat',n:'단톡방 속 나는 어떤 캐릭터?',d:'공지 정리왕? 새벽 감성러? 단톡방 속 내 모습 찾기',c:'#ff8a4c',k:'#ffd23f',nw:1}
 ];
 const BN=[
  {f:'tree.html',i:'tree',t:'크리스마스 한정',n:'내 트리에 메모를 달아 줘!',d:'친구들이 단 메모는 12월 25일에 열려요',c:'#1d2a4d',k:'#3fa46a'},
  {f:'newyear.html',i:'sheep',t:'2027 신년운세',n:'붉은 양의 해, 나의 2027년',d:'띠별 운세 · 생년월일 풀이',c:'#a4161a',k:'#d4a24c'},
  {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'십신 · 대운 · 신살까지 상세 풀이',c:'#1c1714',k:'#f2c14e'},
- {f:'ornament.html',i:'orn',t:'NEW',n:'나랑 닮은 트리 장식은?',d:'별, 전구, 쿠키… 나는 어떤 장식일까?',c:'#2f9e5b',k:'#ffd23f'},
+ {f:'chatroom.html',i:'chat',t:'NEW',n:'단톡방 속 나는 어떤 캐릭터?',d:'공지 정리왕? 눈팅러? 친구들이랑 같이 해 봐요',c:'#ff8a4c',k:'#ffd23f'},
  {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
  {f:'sudoku.html',i:'grid',t:'매일 랭킹전',n:'오늘의 스도쿠 대결',d:'모두 같은 문제, 누가 제일 빠를까?',c:'#1f8a8a',k:'#fff'}
 ];
 const I={
+ chat:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 10h56a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H40l-14 12v-12H14A10 10 0 0 1 4 44V20a10 10 0 0 1 10-10z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="32" r="4.5" fill="#ff8a4c"/><circle cx="42" cy="32" r="4.5" fill="#ffd23f"/><circle cx="58" cy="32" r="4.5" fill="#b9a4f0"/><path d="M66 42h20a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-2v8l-10-8h-8a8 8 0 0 1-8-8v-10a8 8 0 0 1 8-8z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M67 55h18" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/></svg>`,
  orn:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 4v8" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><rect x="42" y="11" width="16" height="10" rx="2" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="47" r="27" fill="#e94b5a" stroke="#2b1a17" stroke-width="3"/><path d="M24 42q13 8 26 0t26 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M25 54q12.5 7 25 0t25 0" fill="none" stroke="#3fa46a" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="6" ry="3.5" fill="#fff" opacity=".6"/></svg>`,
  tree:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="45" y="64" width="10" height="12" rx="2" fill="#9a6236" stroke="#2b1a17" stroke-width="3"/><path d="M50 22L76 66H24z" fill="#2b7a4b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 14L70 48H30z" fill="#3fa46a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 2l3.5 7 7.5 1-5.5 5 1.5 7.5L50 19l-7 3.5 1.5-7.5-5.5-5 7.5-1z" fill="#ffd23f" stroke="#2b1a17" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="38" r="4.5" fill="#e94b5a" stroke="#2b1a17" stroke-width="2"/><circle cx="58" cy="52" r="4.5" fill="#ffd23f" stroke="#2b1a17" stroke-width="2"/><circle cx="38" cy="58" r="4.5" fill="#7fd3ff" stroke="#2b1a17" stroke-width="2"/><rect x="62" y="58" width="14" height="14" rx="3" fill="#ff5c8a" stroke="#2b1a17" stroke-width="2.5"/></svg>`,
  mac:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="26" rx="34" ry="15" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="34" width="64" height="11" rx="5.5" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="50" cy="54" rx="34" ry="14" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><path d="M22 40h56" stroke="#9be7c4" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
