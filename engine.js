@@ -6,6 +6,7 @@ const TESTS=[
  {f:'travel.html',n:'나에게 어울리는 여행지는?',c:'#14a6b8'},
  {f:'ornament.html',n:'나랑 닮은 트리 장식은?',c:'#2f9e5b'},
  {f:'chatroom.html',n:'단톡방 속 나는 어떤 캐릭터?',c:'#ff8a4c'},
+ {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
  {f:'saju.html',n:'내 사주 풀어보기',c:'#1c1714'},
  {f:'namefit.html',n:'이름 궁합',c:'#ff7aa2'}

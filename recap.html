@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 나의 한 해 결산 카드 | 몽글테스트</title>
+<meta name="claude:search" content="질문 여덟 개에 답하면 2026년 한 해를 정리한 결산 카드 이미지를 만들어 주는 페이지입니다. 올해의 키워드와 올해 나에게 주는 상, 올해의 순간, 사진첩 1위, 2027년의 나에게 바라는 점이 한 장에 담기고, 인스타그램 스토리 크기 이미지로 저장하거나 공유할 수 있습니다. 남색 배경의 모바일용 화면입니다.">
+<meta name="description" content="질문 8개로 만드는 나만의 2026 결산 카드. 올해의 키워드, 올해의 순간, 내년의 나까지 한 장에 담아 스토리에 올려 보세요.">
+<link rel="canonical" href="https://mongletest.com/recap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="2026 나의 한 해 결산 카드 | 몽글테스트">
+<meta property="og:description" content="질문 8개로 만드는 나만의 2026 결산 카드. 올해의 키워드, 올해의 순간, 내년의 나까지 한 장에 담아 스토리에 올려 보세요.">
+<meta property="og:url" content="https://mongletest.com/recap.html">
+<meta property="og:image" content="https://mongletest.com/og/recap.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=10">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<style>
+.nm{margin:18px 20px 0;text-align:left}
+.nm label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.nm input{width:100%;font:inherit;font-size:18px;font-weight:700;text-align:center;min-height:52px;border-radius:14px;border:2px solid var(--soft);background:var(--soft);color:var(--ink)}
+.nm small{display:block;margin-top:6px;color:var(--mute);font-size:13px;text-align:center}
+.yr{position:relative;display:block;font-size:clamp(64px,20vw,96px);font-weight:900;line-height:1;color:#fff;letter-spacing:-.04em;text-shadow:4px 4px 0 var(--dk)}
+.rc{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:22px 18px;text-align:center}
+.rc .kw{font-size:14px;font-weight:700;color:var(--mute)}
+.rc h2{font-size:clamp(30px,9vw,40px);margin:4px 0 6px}
+.rc .ln{margin:0 0 12px;font-weight:700}
+.rc .ms{text-align:left;margin:0 0 16px;line-height:1.75}
+.pv{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:20px;box-shadow:var(--sh);aspect-ratio:9/16;background:var(--soft)}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.ny{display:block;margin-top:10px;background:#a4161a;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;min-height:48px}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="몽글테스트">
+<script src="ga.js?v=2" async></script>
+</head>
+<body style="--bg:#2d3a8c;--dk:#182259">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+
+<section id="start">
+ <div class="stage"><span class="kick">연말 한정 · 질문 8개</span><span class="yr">2026</span><h1>나의 한 해<br>결산 카드</h1></div>
+ <div class="nm"><label for="nick">카드에 넣을 이름 (선택)</label><input id="nick" maxlength="8" placeholder="몽글이" autocomplete="off"><small>비워 두면 '나의 한 해 결산'으로 나와요</small></div>
+ <p>올해를 떠올리며 가장 가까운 답을 골라 주세요. 마지막에 스토리에 올리기 좋은 카드 한 장을 만들어 드려요.</p>
+ <button class="go" id="goBtn">결산 시작하기</button>
+ <div class="meta">로그인 없이 무료 · 이름은 이 기기 밖으로 나가지 않아요</div>
+</section>
+
+<section id="quiz" aria-live="polite">
+ <div class="bar"><i id="barFill"></i></div>
+ <div class="qn" id="qNum"></div>
+ <h2 id="qText"></h2>
+ <div id="opts"></div>
+ <button class="back" id="backBtn">← 이전 질문</button>
+</section>
+
+<section id="result" aria-live="polite">
+ <div class="rc">
+  <div class="kw">나의 2026 키워드는</div>
+  <h2 id="kName"></h2>
+  <p class="ln" id="kLine"></p>
+  <img class="pv" id="pv" alt="나의 2026 결산 카드">
+  <p class="hint">저장이 안 되면 카드 이미지를 길게 눌러 저장해 주세요.</p>
+  <p class="ms" id="kMsg"></p>
+  <div class="acts"><button class="share" id="saveBtn">카드 이미지 저장하기</button><button class="again" id="linkBtn">친구에게 링크 보내기</button><button class="again" id="againBtn">다시 만들기</button></div>
+  <a class="ny" href="newyear.html">2027 정미년 신년운세도 미리 보기 ›</a>
+  <div id="toast" role="status"></div>
+ </div>
+</section>
+
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>이 페이지는요</h2>
+ <p>올해의 순간, 사진첩을 가장 많이 채운 것, 나를 버티게 해 준 것 같은 질문 8개에 답하면 여섯 가지 키워드 가운데 나의 2026년을 가장 잘 나타내는 하나를 골라, 답변과 함께 결산 카드 한 장으로 만들어 드려요. 카드는 휴대폰 스토리 크기(1080×1920)라서 저장해서 바로 올릴 수 있어요. 결과는 재미를 위한 것이고 심리학적 진단이 아니에요.</p>
+ <h3>여섯 가지 올해의 키워드</h3>
+ <div class="dlist" id="dList"></div>
+ <h3>연말 상식 한 스푼</h3>
+ <p><b>제야의 종</b>은 12월 31일 자정에 서울 보신각에서 33번 울려요. 조선 시대에 새벽마다 도성 문을 열며 종을 33번 치던 '파루'에서 이어진 숫자예요.</p>
+ <p><b>2027년</b>은 천간 '정(丁)'과 지지 '미(未)'가 만나는 정미년이에요. 정은 오행으로 불이라 붉은색, 미는 양을 뜻해서 '붉은 양의 해'라고 불러요.</p>
+ <p><b>송년회</b>와 같은 뜻으로 쓰이던 '망년회'는 일본식 한자어라서, 국립국어원은 '송년회'나 '송년 모임'으로 바꿔 쓰기를 권해요.</p>
+ <h3>다른 테스트도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+<script src="share.js?v=1"></script>
+<script src="profile.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const K={
+ grow:{n:'한 뼘 성장',c:'#2f9e5b',s:'#17603a',a:'성장 우수상',l:'어제보다 조금씩 나아진 한 해',m:'올해의 당신은 넘어져도 "이것도 경험이지" 하며 다시 일어났어요. 해냈다 싶은 순간도, 아쉬운 순간도 모두 다음 걸음의 발판이 됐어요. 내년에는 그동안 쌓은 걸 마음껏 꺼내 써 보세요.'},
+ adv:{n:'새로운 도전',c:'#ff7a3d',s:'#a8400f',a:'용기 대상',l:'처음 해 보는 일에 손을 든 한 해',m:'올해의 당신은 "가 보자고"를 입에 달고 살았어요. 처음 가 본 곳, 처음 해 본 일이 사진첩 곳곳에 남아 있어요. 2027년에도 그 설레는 발걸음이 더 넓은 곳으로 이어질 거예요.'},
+ rest:{n:'나만의 쉼표',c:'#4f7fe0',s:'#1f4596',a:'셀프 돌봄상',l:'나를 아끼는 법을 배운 한 해',m:'올해의 당신은 쉬어 가는 것도 실력이라는 걸 알게 됐어요. 알림을 끄고 이불 속에서 보낸 시간이 다음 날을 버티는 힘이 됐어요. 내년에도 나에게 다정한 쉼표를 자주 찍어 주세요.'},
+ bond:{n:'소중한 사람들',c:'#ff5c8a',s:'#a8264f',a:'우정 공로상',l:'좋은 사람들과 실컷 웃은 한 해',m:'올해의 당신 곁에는 언제든 연락하면 달려와 주는 사람들이 있었어요. 배 아프게 웃은 밤과 단체 사진이 한 해를 꽉 채웠어요. 연말에는 고마운 사람에게 짧은 인사 한 줄 보내 보는 건 어때요?'},
+ steady:{n:'꾸준함',c:'#7b6cf0',s:'#43379e',a:'꾸준함 개근상',l:'묵묵히 하루하루를 쌓아 온 한 해',m:'올해의 당신은 티 나지 않게 매일 조금씩 해냈어요. 다이어리 한 줄, 작은 루틴 하나가 모여 1년이라는 두꺼운 기록이 됐어요. 지금처럼만 가도 2027년의 당신은 훨씬 멀리 가 있을 거예요.'},
+ joy:{n:'소소한 행복',c:'#e0880b',s:'#8a4d00',a:'행복 수집상',l:'작은 기쁨을 잘 찾아낸 한 해',m:'올해의 당신은 맛있는 한 끼, 단골 카페의 따뜻한 음료 한 잔에서도 행복을 찾아냈어요. 큰 사건이 없어도 웃을 일이 많았던 건 당신이 기쁨을 잘 알아보는 사람이라서예요. 내년에도 행복 수집, 계속해 주세요.'}
+};
+// [질문, 카드 항목 이름(없으면 점수만), [[보기, 키워드, 카드에 적을 말]]]
+const Q=[
+ ['올해 가장 기억에 남는 순간은?','올해의 순간',[['처음 가 본 곳에 발을 디딘 순간','adv','처음 가 본 곳에 도착한 순간'],['친구들과 배 아프게 웃은 밤','bond','친구들과 배 아프게 웃은 밤'],['아무 계획 없이 푹 쉰 주말','rest','아무 계획 없이 푹 쉰 주말'],['"해냈다!" 싶은 결과를 받은 날','grow','"해냈다!" 싶었던 그날']]],
+ ['올해 내 사진첩을 가장 많이 채운 건?','사진첩 1위',[['맛있게 먹은 음식 사진','joy','맛있게 먹은 음식'],['다 같이 찍은 단체 사진','bond','다 같이 찍은 단체 사진'],['여행지에서 찍은 풍경','adv','여행지 풍경'],['공부나 일 하다가 찍은 캡처','steady','공부·일 캡처']]],
+ ['올해 나를 버티게 해 준 건?','올해의 버팀목',[['하루 끝에 보는 좋아하는 영상','rest','하루 끝에 보는 좋아하는 영상'],['매일 조금씩 지켜 온 나만의 루틴','steady','매일 지켜 온 나만의 루틴'],['언제 연락해도 받아 주는 사람','bond','언제 연락해도 받아 주는 사람'],['손꼽아 기다린 다음 약속','joy','손꼽아 기다린 다음 약속']]],
+ ['올해 새로 생긴 습관은?','',[['자기 전에 다이어리 쓰기','steady'],['단골 카페 하나 만들기','joy'],['배우고 싶던 걸 덜컥 등록하기','grow'],['주말에는 알림 끄고 쉬기','rest']]],
+ ['올해 내가 가장 많이 한 말은?','올해 가장 많이 한 말',[['"가 보자고"','adv','"가 보자고"'],['"오늘은 그냥 쉬자"','rest','"오늘은 그냥 쉬자"'],['"이것도 다 경험이지"','grow','"이것도 다 경험이지"'],['"아 진짜 웃겨 ㅋㅋㅋ"','bond','"아 진짜 웃겨 ㅋㅋㅋ"']]],
+ ['연말에 가장 하고 싶은 건?','',[['좋아하는 사람들과 송년회','bond'],['따뜻한 이불 속에서 늦잠','rest'],['올해 체크리스트 마저 채우기','steady'],['반짝이는 연말 거리 구경','joy']]],
+ ['올해의 나에게 점수를 준다면?','올해 내 점수',[['100점! 이 정도면 잘 살았다','joy','100점, 이 정도면 잘 살았다'],['80점, 아쉬워도 뿌듯해','grow','80점, 아쉬워도 뿌듯해'],['70점, 꾸준한 게 내 매력','steady','70점, 꾸준한 게 내 매력'],['점수는 모르겠고 재밌었어','adv','점수보다 재미, 재밌었다']]],
+ ['2027년의 나에게 바라는 건?','2027년의 나에게',[['더 넓은 세상 구경하기','adv','더 넓은 세상 구경하기'],['어제보다 한 뼘 더 자라기','grow','어제보다 한 뼘 더 자라기'],['조금 더 나를 챙기기','rest','조금 더 나를 챙기기'],['보고 싶은 사람 더 자주 만나기','bond','보고 싶은 사람 더 자주 만나기']]]
+];
+const show=id=>{['start','quiz','result'].forEach(s=>$(s).style.display=s===id?'block':'none');window.scrollTo(0,0)};
+let i=0,ans=[];
+const draw=()=>{const [q,,o]=Q[i];$('qNum').textContent=`${i+1} / ${Q.length}`;$('qText').textContent=q;$('barFill').style.width=(i/Q.length*100)+'%';$('opts').innerHTML=o.map((x,j)=>`<button class="opt" data-j="${j}">${x[0]}</button>`).join('');$('backBtn').style.visibility=i?'visible':'hidden'};
+const pick=()=>{const s={},last={};ans.forEach((j,q)=>{const k=Q[q][2][j][1];s[k]=(s[k]||0)+1;last[k]=q});return Object.keys(s).sort((a,b)=>s[b]-s[a]||last[b]-last[a])[0]};
+const F='"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+const rr=(x,y,w,h,r,c)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const fit=(c,t,max,size,wt)=>{let s=size;do{c.font=`${wt} ${s}px ${F}`;if(c.measureText(t).width<=max)break;s-=2}while(s>24);return s};
+async function render(nick,k,rows){
+ const cv=$('cv'),c=cv.getContext('2d'),W=1080,H=1920,t=K[k];
+ const head=(nick?nick+'의':'나의')+' 한 해 결산';
+ const txt='2026'+head+t.n+t.l+t.a+rows.map(r=>r.join('')).join('')+'올해의 키워드올해 나에게 주는 상mongletest.com 몽글테스트에서 만들었어요#';
+ try{await Promise.race([Promise.all(['900','800','700','600'].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,txt))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ c.fillStyle=t.c;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.12)';[[980,120,260],[90,1780,220],[1000,1500,120]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()});
+ const star=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,rad=j%2?r*.38:r;c.lineTo(x+Math.sin(a)*rad,y-Math.cos(a)*rad)}c.closePath();c.fill()};
+ star(150,150,34,'#ffd23f');star(900,330,22,'rgba(255,255,255,.8)');star(220,330,16,'rgba(255,255,255,.7)');star(860,110,14,'#ffd23f');
+ c.textAlign='center';c.textBaseline='alphabetic';
+ c.font=`900 230px ${F}`;c.fillStyle=t.s;c.fillText('2026',W/2+10,300);c.fillStyle='#fff';c.fillText('2026',W/2,290);
+ fit(c,head,880,64,800);c.fillStyle='#fff';c.fillText(head,W/2,390);
+ rr(70,450,940,1230,56,c);c.fillStyle='#fff';c.fill();
+ c.fillStyle='#6c6c78';c.font=`700 36px ${F}`;c.fillText('올해의 키워드',W/2,540);
+ fit(c,'#'+t.n,820,96,900);c.fillStyle=t.s;c.fillText('#'+t.n,W/2,650);
+ c.fillStyle='#2b2b33';fit(c,t.l,820,40,600);c.fillText(t.l,W/2,715);
+ c.strokeStyle='#ebebef';c.lineWidth=4;c.beginPath();c.moveTo(150,770);c.lineTo(930,770);c.stroke();
+ c.textAlign='left';let y=840;
+ rows.forEach(([lb,v])=>{c.fillStyle=t.c;c.font=`700 32px ${F}`;c.fillText(lb,140,y);c.fillStyle='#121216';fit(c,v,800,46,800);c.fillText(v,140,y+62);y+=138});
+ c.textAlign='center';
+ const aw=`올해 나에게 주는 상 · ${t.a}`;c.font=`800 44px ${F}`;const bw=Math.min(940,c.measureText(aw).width+120);
+ rr((W-bw)/2,1720,bw,96,48,c);c.fillStyle='#ffd23f';c.fill();c.fillStyle='#2b1a17';c.fillText(aw,W/2,1784);
+ c.fillStyle='rgba(255,255,255,.9)';c.font=`700 32px ${F}`;c.fillText('mongletest.com 몽글테스트에서 만들었어요',W/2,1882);
+ return cv;
+}
+let cur=null;
+async function finish(){
+ const k=pick(),t=K[k],nick=$('nick').value.trim().slice(0,8);
+ const rows=Q.map((q,n)=>q[1]?[q[1],q[2][ans[n]][2]]:null).filter(Boolean);
+ $('kName').textContent='#'+t.n;$('kLine').textContent=t.l;$('kLine').style.color=t.c;$('kMsg').textContent=t.m;$('toast').textContent='';
+ $('pv').removeAttribute('src');show('result');
+ const cv=await render(nick,k,rows);
+ const url=cv.toDataURL('image/jpeg',.92);$('pv').src=url;cur={k,url};
+ if(typeof MP!=='undefined')MP.rec('recap.html','2026 올해의 키워드',t.n);
+}
+$('goBtn').onclick=()=>{i=0;ans=[];draw();show('quiz')};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.j;if(++i<Q.length)draw();else{ans.length=Q.length;finish()}};
+$('backBtn').onclick=()=>{if(i>0){i--;draw()}};
+$('againBtn').onclick=()=>{cur=null;show('start')};
+$('saveBtn').onclick=async()=>{if(!cur)return;
+ const blob=await (await fetch(cur.url)).blob(),name='mongle-2026-recap.jpg';
+ try{const file=new File([blob],name,{type:'image/jpeg'});
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});$('toast').textContent='공유창을 열었어요. "이미지 저장"을 누르면 사진첩에 들어가요.';return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ $('toast').textContent='이미지를 저장했어요. 안 보이면 카드 이미지를 길게 눌러 저장해 주세요.'};
+$('linkBtn').onclick=async()=>{const t=cur?K[cur.k]:null;try{await shareText(`${t?`나의 2026 키워드는 #${t.n}! `:''}너도 올해 결산 카드 만들어 봐 ${location.origin+location.pathname}`);$('toast').textContent='링크를 복사했어요. 카톡에 붙여 넣어 보내 보세요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
+try{const P=MP.get();const n=P.n||localStorage.getItem('nick')||'';if(n)$('nick').value=n.slice(0,8)}catch(e){}
+$('dList').innerHTML=Object.values(K).map(t=>`<a><b>#${t.n}</b><span>${t.l}</span></a>`).join('');
+const L=[['newyear.html','2027 정미년 신년운세','#a4161a'],['chatroom.html','단톡방 속 나는 어떤 캐릭터?','#ff8a4c'],['tree.html','크리스마스 메모 트리','#1d2a4d'],['ornament.html','나랑 닮은 트리 장식은?','#2f9e5b'],['saju.html','내 사주 풀어보기','#1c1714'],['mbti-quick.html','성격유형 약식 검사','#7b6cf0'],['enneagram.html','에니어그램 검사','#2a9d8f'],['index.html','처음으로','#ff5c8a']];
+$('more').innerHTML=L.map(x=>`<a href="${x[0]}" style="background:${x[2]}">${x[1]}</a>`).join('');
+}
+</script>
+</body>
+</html>
