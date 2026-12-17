@@ -7,6 +7,7 @@ const TESTS=[
  {f:'ornament.html',n:'나랑 닮은 트리 장식은?',c:'#2f9e5b'},
  {f:'chatroom.html',n:'단톡방 속 나는 어떤 캐릭터?',c:'#ff8a4c'},
  {f:'winteritem.html',n:'나랑 닮은 겨울 아이템은?',c:'#b5714a'},
+ {f:'stationery.html',n:'나랑 닮은 문방구 아이템은?',c:'#c2577a'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
  {f:'saju.html',n:'내 사주 풀어보기',c:'#1c1714'},
