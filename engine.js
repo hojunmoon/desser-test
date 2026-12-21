@@ -11,6 +11,7 @@ const TESTS=[
  {f:'bunsik.html',n:'나랑 닮은 분식 메뉴는?',c:'#e8573a'},
  {f:'weather.html',n:'나랑 닮은 날씨는?',c:'#4f7cac'},
  {f:'fruit.html',n:'나랑 닮은 과일은?',c:'#ef8a17'},
+ {f:'winterdrink.html',n:'나랑 닮은 겨울 음료는?',c:'#8d5b9c'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
  {f:'saju.html',n:'내 사주 풀어보기',c:'#1c1714'},
