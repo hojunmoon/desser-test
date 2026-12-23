@@ -12,6 +12,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .top a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.03em}
 .top a::before{content:"";width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.92);transform:rotate(-8deg)}
 .ad{margin:20px 0;min-height:90px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;font-size:13px;color:var(--mute);background:var(--card)}
+.ad{visibility:hidden;height:20px;min-height:0;margin:0;border:0;overflow:hidden} /* 광고가 붙기 전까지 빈 칸 숨김(간격만 유지). 광고를 넣을 때 이 줄만 지우면 돼요 */
 .rcard>svg,.me>svg{display:none}
 .tag{font-size:14px;color:var(--mute)}
 
