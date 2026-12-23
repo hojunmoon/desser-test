@@ -46,7 +46,7 @@ $('app').innerHTML=`
   <div id="rCmp" hidden style="background:var(--soft);border-radius:16px;padding:14px 12px;margin:14px 0"></div>
   <p id="rDesc"></p>
   <div class="pair"><div>${D.good}<b id="rGood"></b></div><div>${D.bad}<b id="rBad"></b></div></div>
-  <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="againBtn">다시 하기</button></div>
+  <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="saveBtn">스토리용 이미지 저장</button><button class="again" id="againBtn">다시 하기</button></div>
   <div id="toast" role="status"></div>
  </div>
 </section>`;
@@ -58,26 +58,67 @@ const draw=()=>{const [q,o]=Q[i];$('qNum').textContent=`${i+1} / ${Q.length}`;$(
 // 공유 링크(?f=1#유형)로 들어온 친구: 보낸 사람 결과를 보여 주고, 테스트를 마치면 둘을 비교해 줘요.
 const PG=location.pathname.split('/').pop()||'test';
 const myKey=()=>{try{const r=MP.get().r[PG];return Object.keys(T).find(k=>T[k].n===r.v)}catch(e){}};
-let pal=null,vs=null;
+let pal=null,vs=null,img=null;
+// 결과 카드 이미지(1080×1920, 인스타 스토리 크기). 결과가 뜰 때 미리 그려 두고, 버튼을 누르면 바로 저장/공유해요.
+const FN='"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+const rrect=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const fitF=(c,t,max,size,wt)=>{let z=size;do{c.font=`${wt} ${z}px ${FN}`;if(c.measureText(t).width<=max)break;z-=2}while(z>24);return z};
+const wrapL=(c,txt,max)=>{const out=[];let ln='';for(const w of txt.split(' ')){const x=ln?ln+' '+w:w;if(ln&&c.measureText(x).width>max){out.push(ln);ln=w}else ln=x}if(ln)out.push(ln);return out};
+async function card(k,pair){
+ const t=T[k],W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const cs=getComputedStyle(document.body),bg=cs.getPropertyValue('--bg').trim()||t.s;
+ const title=D.title.split('\n'),site='mongletest.com/'+PG,cta='너는 뭐 나와? 몽글테스트에서 해 보기',vsl=pair?`친구는 ${T[pair[0]].n}, 나는 ${T[pair[1]].n} · ${cmp(...pair)}`:'';
+ const txt=D.title+D.tag+t.n+t.l+t.t.join('#')+t.d+D.good+D.bad+t.g+t.b+site+cta+vsl+'·';
+ try{await Promise.race([Promise.all(['900','800','700','500'].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,txt))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ c.fillStyle=bg;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.12)';[[990,110,240],[80,1800,230],[1010,1560,110]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()});
+ c.textAlign='center';c.textBaseline='alphabetic';
+ title.forEach((ln,j)=>{const y=(title.length>1?190:250)+j*118;fitF(c,ln,940,104,900);c.fillStyle='rgba(0,0,0,.18)';c.fillText(ln,W/2+6,y+6);c.fillStyle='#fff';c.fillText(ln,W/2,y)});
+ rrect(c,70,430,940,1250,56);c.fillStyle='#fff';c.fill();
+ c.fillStyle='#8a8a94';c.font=`700 36px ${FN}`;c.fillText(D.tag,W/2,515);
+ try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(face(k,'width="400" height="311"').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));await im.decode();c.drawImage(im,340,545,400,311)}catch(e){}
+ fitF(c,t.n,860,110,900);c.fillStyle=t.s;c.fillText(t.n,W/2,980);
+ fitF(c,t.l,860,42,700);c.fillStyle='#2b2b33';c.fillText(t.l,W/2,1048);
+ fitF(c,t.t.map(x=>'#'+x).join('  '),860,36,700);c.fillStyle=t.s;c.fillText(t.t.map(x=>'#'+x).join('  '),W/2,1112);
+ c.strokeStyle='#ebebef';c.lineWidth=4;c.beginPath();c.moveTo(150,1160);c.lineTo(930,1160);c.stroke();
+ c.font=`500 34px ${FN}`;c.fillStyle='#44444c';
+ if(vsl){fitF(c,vsl,860,36,800);c.fillStyle=t.s;c.fillText(vsl,W/2,1225);c.font=`500 34px ${FN}`;c.fillStyle='#44444c'}
+ const sen=t.d.split(/(?<=[요다][.!?])\s+/),max=vsl?4:5;let lines=[];
+ for(const x of sen){const nx=wrapL(c,(lines.length?lines.join(' ')+' ':'')+x.trim(),840);if(nx.length>max)break;lines=nx}
+ if(!lines.length)lines=wrapL(c,t.d,840).slice(0,max);
+ lines.forEach((ln,j)=>c.fillText(ln,W/2,(vsl?1290:1235)+j*54));
+ const py=1540;[[D.good,t.g,300],[D.bad,t.b,780]].forEach(([a,v,x])=>{rrect(c,x-210,py,420,104,28);c.fillStyle='#f3f3f6';c.fill();c.fillStyle='#8a8a94';c.font=`700 28px ${FN}`;c.fillText(a,x,py+40);c.fillStyle='#2b2b33';fitF(c,v,380,38,800);c.fillText(v,x,py+86)});
+ c.font=`800 44px ${FN}`;const bw=Math.min(940,c.measureText(cta).width+110);rrect(c,(W-bw)/2,1730,bw,96,48);c.fillStyle='#ffd23f';c.fill();c.fillStyle='#2b1a17';c.fillText(cta,W/2,1794);
+ c.fillStyle='rgba(255,255,255,.92)';c.font=`700 34px ${FN}`;c.fillText(site,W/2,1880);
+ return await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+}
 const cmp=(a,b)=>a===b?'똑 닮은 사이! 말 안 해도 통해요':T[a].g===T[b].n||T[b].g===T[a].n?'찰떡 사이! 같이 있으면 더 빛나요':T[a].b===T[b].n||T[b].b===T[a].n?'서로 달라서 더 재밌는 사이':'은근히 잘 어울리는 사이';
 const view=(k,me)=>{const fr=pal&&k===pal&&!me;vs=me&&pal?[pal,me]:null;
  $('rTag').textContent=fr?`친구의 결과 · ${D.tag}`:D.tag;
  $('rCmp').hidden=!vs;if(vs)$('rCmp').innerHTML=`<b>친구는 ${T[pal].n}, 나는 ${T[me].n}</b><br>${cmp(pal,me)}`;
  $('shareBtn').textContent=fr?'나는 뭐가 나올까? 테스트하기':vs?'친구에게 내 결과 보내기':'결과 링크 복사하기';
- $('shareBtn').dataset.go=fr?'1':'';$('againBtn').hidden=!!fr};
+ $('shareBtn').dataset.go=fr?'1':'';$('againBtn').hidden=!!fr;$('saveBtn').hidden=!!fr;img=null;if(k&&!fr)img={k,vs,p:card(k,vs).catch(()=>null)}};
 const result=(k,me)=>{const t=T[k];if(!t)return;view(k,me);$('rArt').innerHTML=face(k,'width="180" height="140"');$('rName').textContent=t.n;$('rLine').textContent=t.l;$('rDesc').textContent=t.d;$('rTraits').innerHTML=t.t.map(x=>`<li>#${x}</li>`).join('');$('rGood').textContent=t.g;$('rBad').textContent=t.b;$('toast').textContent='';try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}show('result')};
 const LZ=['첫 번째','두 번째','세 번째','네 번째'];
 const lazy=j=>{view(null);$('rArt').innerHTML='<svg viewBox="0 0 180 140" width="180" height="140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="#ffd9d9" stroke="#2b1a17" stroke-width="5"/><path d="M55 58 L80 66 M125 58 L100 66" stroke="#2b1a17" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="74" r="6" fill="#2b1a17"/><circle cx="110" cy="74" r="6" fill="#2b1a17"/><path d="M76 100 Q90 90 104 100" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
  $('rName').innerHTML='똑바로 해<br>이놈아~';$('rLine').textContent=`${LZ[j]} 답만 ${Q.length}번 연속으로 누르셨어요`;
  $('rDesc').textContent='손가락 운동은 잘 봤어요. 그런데 이러면 결과가 당신이 아니라 버튼 위치를 닮게 돼요. 질문을 읽고 진짜 내 모습에 가까운 답을 골라 주세요.';
  $('rTraits').innerHTML='<li>#성의없음</li><li>#손가락운동</li><li>#다시해</li>';$('rGood').textContent='다시 하기';$('rBad').textContent='대충 하기';$('toast').textContent='';
- try{history.replaceState(null,'','#lazy-'+j)}catch(e){}show('result')};
+ $('saveBtn').hidden=true;try{history.replaceState(null,'','#lazy-'+j)}catch(e){}show('result')};
 const finish=()=>{if(location.search)try{history.replaceState(null,'',location.pathname)}catch(e){}if(sel.length===Q.length&&sel.every(x=>x===sel[0]))return lazy(sel[0]);const _s={},_l={};ans.forEach((k,j)=>{_s[k]=(_s[k]||0)+1;_l[k]=j});const _b=Object.keys(_s).sort((a,b)=>_s[b]-_s[a]||_l[b]-_l[a])[0];if(typeof MP!=='undefined'&&T[_b])MP.rec(location.pathname.split('/').pop()||'test',(D.shareText||D.tag||'테스트'),T[_b].n);const s={},last={};ans.forEach((k,j)=>{s[k]=(s[k]||0)+1;last[k]=j});result(Object.keys(s).sort((a,b)=>s[b]-s[a]||last[b]-last[a])[0],_b)};
 $('goBtn').onclick=()=>{i=0;ans=[];sel=[];draw();show('quiz')};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=Q[i][1][+b.dataset.j][1];sel[i]=+b.dataset.j;if(++i<Q.length)draw();else{ans.length=Q.length;sel.length=Q.length;finish()}};
 $('backBtn').onclick=()=>{if(i>0){i--;draw()}};
 $('againBtn').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('start')};
 $('shareBtn').onclick=async()=>{if($('shareBtn').dataset.go)return $('goBtn').onclick();const url=location.origin+location.pathname+'?f=1'+location.hash;try{await shareText(vs?`[${D.title.replace('\n',' ')}] 너는 ${T[vs[0]].n}, 나는 ${T[vs[1]].n}! ${cmp(...vs)} ${url}`:`${D.shareText} ${$('rName').textContent}! 너는 뭐 나와? ${url}`);$('toast').textContent='링크를 복사했어요. 카톡에 붙여 넣어 보내 보세요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
+$('saveBtn').onclick=async()=>{if(!img)return;const cur=img;$('toast').textContent='이미지를 만드는 중이에요…';
+ const blob=await cur.p;if(!blob){$('toast').textContent='이미지를 만들지 못했어요. 결과 화면을 캡처해 주세요.';return}
+ const name=`mongle-${PG.replace(/\.html$/,'')}-${cur.k}.jpg`;
+ try{const file=new File([blob],name,{type:'image/jpeg'});
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});$('toast').textContent='공유창을 열었어요. "이미지 저장"을 누르면 사진첩에 들어가요.';return}
+ }catch(e){if(e&&e.name==='AbortError'){$('toast').textContent='';return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ $('toast').textContent='이미지를 저장했어요. 스토리에 올릴 때 링크 스티커로 이 테스트 주소를 붙여 보세요.'};
 if(dl)dl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();result(a.dataset.k)};
 const h=location.hash.slice(1);if(T[h]){const mine=myKey();if(/[?&]f=1/.test(location.search)||!mine)pal=h;result(h)}else{const lm=h.match(/^lazy-([0-3])$/);if(lm)lazy(+lm[1])}
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k])result(k)});
