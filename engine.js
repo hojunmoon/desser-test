@@ -48,6 +48,7 @@ $('app').innerHTML=`
   <div class="pair"><div>${D.good}<b id="rGood"></b></div><div>${D.bad}<b id="rBad"></b></div></div>
   <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="saveBtn">스토리용 이미지 저장</button><button class="again" id="againBtn">다시 하기</button></div>
   <div id="toast" role="status"></div>
+  <img id="rImg" alt="스토리용 결과 카드" hidden style="display:none;width:100%;border-radius:16px;margin-top:12px">
  </div>
 </section>`;
 const dl=$('dList');if(dl)dl.innerHTML=Object.entries(T).map(([k,t])=>`<a href="#${k}" data-k="${k}"><b>${t.n}</b><span>${t.l}</span></a>`).join('');
@@ -83,7 +84,7 @@ async function card(k,pair){
  c.strokeStyle='#ebebef';c.lineWidth=4;c.beginPath();c.moveTo(150,1160);c.lineTo(930,1160);c.stroke();
  c.font=`500 34px ${FN}`;c.fillStyle='#44444c';
  if(vsl){fitF(c,vsl,860,36,800);c.fillStyle=t.s;c.fillText(vsl,W/2,1225);c.font=`500 34px ${FN}`;c.fillStyle='#44444c'}
- const sen=t.d.split(/(?<=[요다][.!?])\s+/),max=vsl?4:5;let lines=[];
+ const sen=t.d.replace(/([요다][.!?])\s+/g,'$1\n').split('\n'),max=vsl?4:5;let lines=[];
  for(const x of sen){const nx=wrapL(c,(lines.length?lines.join(' ')+' ':'')+x.trim(),840);if(nx.length>max)break;lines=nx}
  if(!lines.length)lines=wrapL(c,t.d,840).slice(0,max);
  lines.forEach((ln,j)=>c.fillText(ln,W/2,(vsl?1290:1235)+j*54));
@@ -97,7 +98,7 @@ const view=(k,me)=>{const fr=pal&&k===pal&&!me;vs=me&&pal?[pal,me]:null;
  $('rTag').textContent=fr?`친구의 결과 · ${D.tag}`:D.tag;
  $('rCmp').hidden=!vs;if(vs)$('rCmp').innerHTML=`<b>친구는 ${T[pal].n}, 나는 ${T[me].n}</b><br>${cmp(pal,me)}`;
  $('shareBtn').textContent=fr?'나는 뭐가 나올까? 테스트하기':vs?'친구에게 내 결과 보내기':'결과 링크 복사하기';
- $('shareBtn').dataset.go=fr?'1':'';$('againBtn').hidden=!!fr;$('saveBtn').hidden=!!fr;img=null;if(k&&!fr)img={k,vs,p:card(k,vs).catch(()=>null)}};
+ $('shareBtn').dataset.go=fr?'1':'';$('againBtn').hidden=!!fr;$('saveBtn').hidden=!!fr;$('rImg').style.display='none';$('rImg').hidden=true;img=null;if(k&&!fr)img={k,vs,p:card(k,vs).catch(()=>null)}};
 const result=(k,me)=>{const t=T[k];if(!t)return;view(k,me);$('rArt').innerHTML=face(k,'width="180" height="140"');$('rName').textContent=t.n;$('rLine').textContent=t.l;$('rDesc').textContent=t.d;$('rTraits').innerHTML=t.t.map(x=>`<li>#${x}</li>`).join('');$('rGood').textContent=t.g;$('rBad').textContent=t.b;$('toast').textContent='';try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}show('result')};
 const LZ=['첫 번째','두 번째','세 번째','네 번째'];
 const lazy=j=>{view(null);$('rArt').innerHTML='<svg viewBox="0 0 180 140" width="180" height="140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="#ffd9d9" stroke="#2b1a17" stroke-width="5"/><path d="M55 58 L80 66 M125 58 L100 66" stroke="#2b1a17" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="74" r="6" fill="#2b1a17"/><circle cx="110" cy="74" r="6" fill="#2b1a17"/><path d="M76 100 Q90 90 104 100" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
@@ -118,7 +119,9 @@ $('saveBtn').onclick=async()=>{if(!img)return;const cur=img;$('toast').textConte
   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});$('toast').textContent='공유창을 열었어요. "이미지 저장"을 누르면 사진첩에 들어가요.';return}
  }catch(e){if(e&&e.name==='AbortError'){$('toast').textContent='';return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- $('toast').textContent='이미지를 저장했어요. 스토리에 올릴 때 링크 스티커로 이 테스트 주소를 붙여 보세요.'};
+ // 카톡·인스타 안에서 열면 다운로드가 막힐 수 있어서, 저장됐다고 단정하지 않고 이미지를 같이 보여 줘요.
+ const fr=new FileReader();fr.onload=()=>{if(img!==cur)return;$('rImg').src=fr.result;$('rImg').hidden=false;$('rImg').style.display='block'};fr.readAsDataURL(blob);
+ $('toast').textContent='이미지를 만들었어요. 저장이 안 됐으면 아래 이미지를 길게 누르거나 캡처해 주세요.'};
 if(dl)dl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();result(a.dataset.k)};
 const h=location.hash.slice(1);if(T[h]){const mine=myKey();if(/[?&]f=1/.test(location.search)||!mine)pal=h;result(h)}else{const lm=h.match(/^lazy-([0-3])$/);if(lm)lazy(+lm[1])}
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k])result(k)});
