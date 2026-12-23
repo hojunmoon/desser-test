@@ -49,6 +49,7 @@ $('app').innerHTML=`
   <div class="acts"><button class="share" id="shareBtn">결과 링크 복사하기</button><button class="again" id="saveBtn">스토리용 이미지 저장</button><button class="again" id="againBtn">다시 하기</button></div>
   <div id="toast" role="status"></div>
   <img id="rImg" alt="스토리용 결과 카드" hidden style="display:none;width:100%;border-radius:16px;margin-top:12px">
+  <div id="rNext" style="display:none;margin-top:16px;padding-top:18px;border-top:1px solid var(--line)"></div>
  </div>
 </section>`;
 const dl=$('dList');if(dl)dl.innerHTML=Object.entries(T).map(([k,t])=>`<a href="#${k}" data-k="${k}"><b>${t.n}</b><span>${t.l}</span></a>`).join('');
@@ -94,11 +95,19 @@ async function card(k,pair){
  return await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
 }
 const cmp=(a,b)=>a===b?'똑 닮은 사이! 말 안 해도 통해요':T[a].g===T[b].n||T[b].g===T[a].n?'찰떡 사이! 같이 있으면 더 빛나요':T[a].b===T[b].n||T[b].b===T[a].n?'서로 달라서 더 재밌는 사이':'은근히 잘 어울리는 사이';
+// 결과 아래 "하나 더 해 볼까요?": 아직 안 해 본 1분 테스트 하나와 조금 더 깊은 콘텐츠 하나를 추천해요.
+// DEEP의 값은 내 몽글 카드(profile.js)에 결과가 저장되는 이름이에요. 앞에 있는 것부터 추천해요(TESTS 순서).
+const DEEP={'recap.html':'recap.html','mbti-quick.html':'mbti','saju.html':'saju','namefit.html':''};let nx=null;
+const nextUp=()=>{let r={};try{r=MP.get().r||{}}catch(e){}
+ const q=TESTS.filter(x=>!(x.f in DEEP)),did=q.filter(x=>r[x.f]).length,pick=l=>l[Math.floor(Math.random()*l.length)];
+ if(!nx){const other=q.filter(x=>x.f!==PG),left=other.filter(x=>!r[x.f]),deep=TESTS.filter(x=>x.f in DEEP&&!(DEEP[x.f]&&r[DEEP[x.f]]));
+  const a=pick(left.length?left:other);nx=[a,deep[0]||pick(other.filter(x=>x!==a))]}
+ $('rNext').innerHTML=`<b style="display:block;font-size:17px;font-weight:800">하나 더 해 볼까요?</b>${did?`<span style="display:block;font-size:13px;color:var(--mute);margin-top:3px">${did<q.length?`1분 테스트 ${q.length}개 중 ${did}개 해 봤어요`:`1분 테스트 ${q.length}개를 모두 해 봤어요!`}</span>`:''}<div class="more" style="grid-template-columns:1fr 1fr;text-align:left">${nx.map(x=>`<a href="${x.f}" style="background:${x.c}">${x.n}</a>`).join('')}</div>`};
 const view=(k,me)=>{const fr=pal&&k===pal&&!me;vs=me&&pal?[pal,me]:null;
  $('rTag').textContent=fr?`친구의 결과 · ${D.tag}`:D.tag;
  $('rCmp').hidden=!vs;if(vs)$('rCmp').innerHTML=`<b>친구는 ${T[pal].n}, 나는 ${T[me].n}</b><br>${cmp(pal,me)}`;
  $('shareBtn').textContent=fr?'나는 뭐가 나올까? 테스트하기':vs?'친구에게 내 결과 보내기':'결과 링크 복사하기';
- $('shareBtn').dataset.go=fr?'1':'';$('againBtn').hidden=!!fr;$('saveBtn').hidden=!!fr;$('rImg').style.display='none';$('rImg').hidden=true;img=null;if(k&&!fr)img={k,vs,p:card(k,vs).catch(()=>null)}};
+ $('shareBtn').dataset.go=fr?'1':'';$('againBtn').hidden=!!fr;$('saveBtn').hidden=!!fr;$('rImg').style.display='none';$('rImg').hidden=true;img=null;const own=!!k&&!fr;$('rNext').style.display=own?'block':'none';if(own){nextUp();img={k,vs,p:card(k,vs).catch(()=>null)}}};
 const result=(k,me)=>{const t=T[k];if(!t)return;view(k,me);$('rArt').innerHTML=face(k,'width="180" height="140"');$('rName').textContent=t.n;$('rLine').textContent=t.l;$('rDesc').textContent=t.d;$('rTraits').innerHTML=t.t.map(x=>`<li>#${x}</li>`).join('');$('rGood').textContent=t.g;$('rBad').textContent=t.b;$('toast').textContent='';try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}show('result')};
 const LZ=['첫 번째','두 번째','세 번째','네 번째'];
 const lazy=j=>{view(null);$('rArt').innerHTML='<svg viewBox="0 0 180 140" width="180" height="140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="#ffd9d9" stroke="#2b1a17" stroke-width="5"/><path d="M55 58 L80 66 M125 58 L100 66" stroke="#2b1a17" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="74" r="6" fill="#2b1a17"/><circle cx="110" cy="74" r="6" fill="#2b1a17"/><path d="M76 100 Q90 90 104 100" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
