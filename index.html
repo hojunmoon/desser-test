@@ -274,18 +274,20 @@ const L=[
  {f:'fruit.html',i:'gyul',n:'나랑 닮은 과일은?',d:'귤? 딸기? 키위? 나와 닮은 과일 찾기',c:'#ef8a17',k:'#9ccc4a'},
  {f:'winterdrink.html',i:'mug',n:'나랑 닮은 겨울 음료는?',d:'유자차? 핫초코? 생강차? 나와 닮은 따뜻한 한 잔 찾기',c:'#8d5b9c',k:'#ffd23f',nw:1},
  {f:'instrument.html',i:'tamb',n:'나랑 닮은 악기는?',d:'피아노? 탬버린? 첼로? 나와 닮은 악기 찾기',c:'#2a8c82',k:'#ffd84d',nw:1},
- {f:'planet.html',i:'planet',n:'나랑 닮은 행성은?',d:'수성? 토성? 천왕성? 나와 닮은 행성 찾기',c:'#4b3fa0',k:'#f5dc8f',nw:1}
+ {f:'planet.html',i:'planet',n:'나랑 닮은 행성은?',d:'수성? 토성? 천왕성? 나와 닮은 행성 찾기',c:'#4b3fa0',k:'#f5dc8f',nw:1},
+ {f:'nori.html',i:'kite',n:'나랑 닮은 전통 놀이는?',d:'윷놀이? 연날리기? 널뛰기? 나와 닮은 새해 놀이 찾기',c:'#5b8c2a',k:'#f2c14e',nw:1}
 ];
 const BN=[
  {f:'tree.html',i:'tree',t:'크리스마스 한정',n:'내 트리에 메모를 달아 줘!',d:'친구들이 단 메모는 12월 25일에 열려요',c:'#1d2a4d',k:'#3fa46a'},
  {f:'newyear.html',i:'sheep',t:'2027 신년운세',n:'붉은 양의 해, 나의 2027년',d:'띠별 운세 · 생년월일 풀이',c:'#a4161a',k:'#d4a24c'},
  {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'십신 · 대운 · 신살까지 상세 풀이',c:'#1c1714',k:'#f2c14e'},
- {f:'planet.html',i:'planet',t:'NEW',n:'나랑 닮은 행성은?',d:'별똥별에 소원 빌기 전에! 나와 닮은 행성 찾기',c:'#4b3fa0',k:'#f5dc8f'},
+ {f:'nori.html',i:'kite',t:'NEW',n:'나랑 닮은 전통 놀이는?',d:'새해 모임 전에! 윷놀이부터 널뛰기까지 나와 닮은 놀이 찾기',c:'#5b8c2a',k:'#f2c14e'},
  {f:'recap.html',i:'recap',t:'연말 한정',n:'2026 나의 한 해 결산 카드',d:'올해의 키워드 · 올해의 순간 · 내년의 나',c:'#2d3a8c',k:'#ffd23f'},
  {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
  {f:'sudoku.html',i:'grid',t:'매일 랭킹전',n:'오늘의 스도쿠 대결',d:'모두 같은 문제, 누가 제일 빠를까?',c:'#1f8a8a',k:'#fff'}
 ];
 const I={
+ kite:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 58q-8 10-26 18" stroke="#2b1a17" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="6" width="44" height="52" rx="3" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="29.5" y="7.5" width="41" height="9" fill="#e63946"/><path d="M28 17h44" stroke="#2b1a17" stroke-width="3"/><path d="M30 8l40 48M70 8L30 56" stroke="#2b1a17" stroke-width="2"/><circle cx="50" cy="35" r="9" fill="#5b8c2a" stroke="#2b1a17" stroke-width="3"/></svg>`,
  planet:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/><circle cx="86" cy="66" r="3" fill="#fff"/><g transform="rotate(-18 50 42)"><path d="M8 42a42 12 0 0 1 84 0" fill="none" stroke="#2b1a17" stroke-width="3"/></g><circle cx="50" cy="42" r="24" fill="#f5dc8f" stroke="#2b1a17" stroke-width="3"/><path d="M30 34q20 6 40 0M28 46q22 6 44 0" stroke="#d9a94a" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-18 50 42)"><path d="M8 42a42 12 0 0 0 84 0" fill="none" stroke="#9fe3e6" stroke-width="7"/><path d="M8 42a42 12 0 0 0 84 0" fill="none" stroke="#2b1a17" stroke-width="3"/></g></svg>`,
  tamb:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="30" fill="#ffd84d" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="40" r="21" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><rect x="14" y="33" width="10" height="14" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><rect x="76" y="33" width="10" height="14" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><rect x="43" y="4" width="14" height="10" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><rect x="43" y="66" width="14" height="10" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><path d="M44 36q6 8 12 0" stroke="#2b1a17" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="43" cy="30" r="2.5" fill="#2b1a17"/><circle cx="57" cy="30" r="2.5" fill="#2b1a17"/><path d="M8 14l4 4M90 12l-4 5M92 66l-5-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
  mug:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M40 20q-6-6 0-12M52 20q-6-6 0-12M64 20q-6-6 0-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M72 36h4a10 10 0 0 1 0 20h-6" fill="none" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M28 26h46v30a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><ellipse cx="51" cy="26" rx="23" ry="4" fill="#a0694a" stroke="#2b1a17" stroke-width="3"/><circle cx="44" cy="44" r="2.5" fill="#2b1a17"/><circle cx="58" cy="44" r="2.5" fill="#2b1a17"/><path d="M47 50q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="38" cy="50" r="3" fill="#ff9ab8" opacity=".7"/><circle cx="64" cy="50" r="3" fill="#ff9ab8" opacity=".7"/></svg>`,
