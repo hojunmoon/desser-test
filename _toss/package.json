@@ -1,0 +1,19 @@
+{
+  "name": "mongle-test-toss",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-tests.mjs",
+    "dev": "npm run sync && vite",
+    "build": "npm run sync && vite build && ait build",
+    "deploy": "ait deploy"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8",
+    "@apps-in-toss/devtools": "^3.13.0"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  }
+}
