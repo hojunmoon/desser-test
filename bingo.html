@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 새해 다짐 빙고 만들기 | 몽글테스트</title>
+<meta name="claude:search" content="새해 다짐 아홉 개를 골라 3×3 빙고판을 만드는 페이지입니다. 준비된 다짐 30개 가운데 고르거나 직접 적을 수 있고, 한 해 동안 이룬 칸에 도장을 찍어 빙고 줄 수를 셀 수 있습니다. 빙고판은 링크나 인스타그램 스토리 크기 이미지로 공유할 수 있고, 기록은 이 기기에만 저장됩니다. 산호색 배경의 모바일용 화면입니다.">
+<meta name="description" content="새해 다짐 9개로 만드는 나만의 2027 빙고판. 이룬 칸에 도장을 찍으며 한 해 동안 빙고 줄을 채워 보세요. 친구에게 링크나 스토리 이미지로 보낼 수 있어요.">
+<link rel="canonical" href="https://mongletest.com/bingo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="2027 새해 다짐 빙고 만들기 | 몽글테스트">
+<meta property="og:description" content="새해 다짐 9개로 만드는 나만의 2027 빙고판. 이룬 칸에 도장을 찍으며 한 해 동안 빙고 줄을 채워 보세요.">
+<meta property="og:url" content="https://mongletest.com/bingo.html">
+<meta property="og:image" content="https://mongletest.com/og/bingo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=10">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="몽글테스트">
+<style>
+.bk{background:var(--card);border-radius:28px;box-shadow:var(--sh);overflow:hidden;text-align:center;padding:0 0 22px}
+.bk .stage{background:var(--bg);padding:30px 20px 24px;position:relative;overflow:hidden}
+.bk .stage::before{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:rgba(255,255,255,.14)}
+.bk .kick{display:inline-block;position:relative;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.16);border-radius:99px;padding:4px 12px;margin-bottom:12px}
+.bk h1{position:relative;color:#fff;font-size:clamp(32px,9vw,42px);line-height:1.15}
+.bk .sub{margin:14px 20px 0;color:var(--mute);font-size:15px}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 16px 0}
+.grid9 button{position:relative;aspect-ratio:1;min-height:0;padding:6px;border-radius:16px;background:var(--soft);color:var(--ink);font-size:clamp(12px,3.6vw,15px);font-weight:700;line-height:1.3;display:grid;place-items:center;border:2px solid transparent;overflow:hidden}
+.grid9 button.on{background:var(--tint);border-color:color-mix(in srgb,var(--bg) 45%,transparent)}
+.grid9 button.empty{color:var(--mute);font-weight:600;border:2px dashed var(--line);background:transparent}
+.grid9 button span{position:relative;z-index:1}
+.grid9 button.done::before{content:"달성";position:absolute;left:50%;top:50%;width:76%;aspect-ratio:1;border-radius:50%;border:4px solid var(--dk);color:var(--dk);font-size:clamp(18px,5.5vw,24px);font-weight:900;display:grid;place-items:center;transform:translate(-50%,-50%) rotate(-14deg);opacity:.3;z-index:0}
+.grid9 button.done{background:color-mix(in srgb,var(--bg) 22%,var(--card))}
+.cnt{margin:14px 16px 0;font-size:14px;font-weight:700;color:var(--mute)}
+.cnt b{color:var(--dk);font-size:18px}
+.pk{margin:18px 16px 0;text-align:left}
+.pk h3{font-size:15px;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;border:2px solid transparent}
+.chips button.on{background:var(--bg);color:#fff}
+.own{display:flex;gap:6px;margin-top:8px}
+.own input{flex:1;font:inherit;font-size:15px;min-height:46px;border-radius:14px;border:2px solid var(--soft);background:var(--soft);color:var(--ink);padding:0 12px}
+.own button{background:var(--ink);color:var(--page);font-weight:800;padding:0 16px;min-height:46px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 16px 0}
+.row2 button,.bk .wide{min-height:52px;border-radius:16px;font-weight:800;font-size:16px;background:var(--soft);color:var(--ink)}
+.bk .wide{display:block;width:calc(100% - 32px);margin:10px 16px 0}
+.bk .main{background:var(--ink);color:var(--page)}
+.bk .main:disabled{opacity:.35;cursor:default}
+#toast{min-height:22px;margin:10px 16px 0;font-size:14px;color:var(--mute)}
+#bImg{display:none;width:calc(100% - 32px);margin:12px 16px 0;border-radius:16px}
+</style>
+<script src="ga.js?v=2" async></script>
+</head>
+<body style="--bg:#f0605d;--dk:#a8302e">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+
+<section class="bk" id="mk">
+ <div class="stage"><span class="kick">2027 새해 한정</span><h1>새해 다짐<br>빙고 만들기</h1></div>
+ <p class="sub">다짐 9개를 골라 빙고판을 채워 주세요. 직접 적어도 돼요. 칸을 누르면 빠져요.</p>
+ <div class="grid9" id="mGrid"></div>
+ <div class="cnt" id="mCnt"></div>
+ <button class="wide main" id="doneBtn" disabled>빙고판 완성하기</button>
+ <div class="pk" id="pk"></div>
+ <div class="row2"><button id="rndBtn">남은 칸 랜덤 채우기</button><button id="clrBtn">모두 비우기</button></div>
+</section>
+
+<section class="bk" id="bd" style="display:none">
+ <div class="stage"><span class="kick" id="bKick">나의 2027 새해 빙고</span><h1 id="bTitle">2027<br>다짐 빙고</h1></div>
+ <p class="sub" id="bSub">이룬 다짐을 누르면 도장이 찍혀요. 한 해 동안 가끔 들러서 빙고 줄을 채워 보세요.</p>
+ <div class="grid9" id="bGrid"></div>
+ <div class="cnt" id="bCnt"></div>
+ <button class="wide main" id="shareBtn">친구에게 빙고 링크 보내기</button>
+ <button class="wide" id="saveBtn">스토리용 이미지 저장</button>
+ <button class="wide" id="editBtn">다짐 고치기</button>
+ <div id="toast" role="status"></div>
+ <img id="bImg" alt="2027 새해 다짐 빙고 이미지" hidden>
+</section>
+
+<section class="info">
+ <h2>새해 다짐 빙고는요</h2>
+ <p>한 해 목표를 한 줄로 길게 적는 대신, 작게 나눈 다짐 아홉 개를 3×3 빙고판에 담는 방법이에요. 이룬 칸에 도장을 찍다 보면 가로, 세로, 대각선 줄이 하나씩 완성돼서 끝까지 이어 가는 재미가 생겨요.</p>
+ <p>빙고판과 도장 기록은 지금 쓰는 기기의 브라우저에만 저장되고, 몽글테스트 서버로 보내지 않아요. 친구에게 보내는 링크에는 고른 다짐과 도장 위치만 들어가요.</p>
+ <div class="ad">광고 자리</div>
+ <h3>빙고판 잘 채우는 요령</h3>
+ <p>가운데 칸은 가로, 세로, 대각선 네 줄에 모두 걸쳐 있어서 가장 중요한 다짐을 두기 좋아요. 네 귀퉁이 칸도 세 줄에 걸쳐 있어요.</p>
+ <p>"운동 열심히"보다 "주말 아침 산책"처럼 했는지 안 했는지 바로 알 수 있는 다짐이 도장 찍기 쉬워요. 쉬운 칸과 도전 칸을 섞으면 연초부터 첫 빙고를 노릴 수 있어요.</p>
+ <h3>다른 테스트도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<script src="share.js?v=1"></script>
+<script src="profile.js?v=1"></script>
+<script>
+{
+// 준비된 다짐(순서를 바꾸면 이미 보낸 링크가 달라지니, 새 다짐은 맨 뒤에만 붙이기)
+const P=[
+ ['생활',['아침에 이불 개기','일주일에 한 번 대청소','화분 하나 키우기','하루 한 번 하늘 보기','자기 전 휴대폰 내려놓기','방 한 칸 싹 정리하기']],
+ ['취미',['책 12권 읽기','새로운 취미 하나 시작','혼자 영화관 가 보기','전시회 세 곳 가기','사진 일기 쓰기','악기 한 곡 연주하기']],
+ ['사람',['고마운 사람에게 손편지','가족과 여행 한 번','친구 생일 다 챙기기','보고 싶은 친구에게 먼저 연락','가족에게 안부 자주 묻기','새 친구 한 명 사귀기']],
+ ['도전',['안 가 본 도시 여행','외국어 기초 회화','자격증 하나 따기','혼자 여행 가 보기','요리 다섯 가지 배우기','5km 달리기 완주']],
+ ['마음',['하루 한 줄 일기','나에게 선물 하나 하기','감사한 일 세 개 적기','좋아하는 것 목록 만들기','주말 아침 산책','하루 10분 멍때리기']]
+];
+const ALL=[].concat(...P.map(x=>x[1]));
+const $=id=>document.getElementById(id);
+const K='mongle_bingo_2027',LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&Array.isArray(s.g))return s}catch(e){}return null};
+const save=s=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+// 다짐 하나 = 준비된 다짐 번호(숫자) 또는 직접 쓴 글(~글)
+const txt=k=>typeof k==='number'?(ALL[k]||''):String(k).slice(1);
+const enc=g=>g.map(k=>typeof k==='number'?String(k):'~'+txt(k)).join('|');
+const dec=v=>{if(!v)return null;const g=v.split('|').slice(0,9).map(x=>/^\d+$/.test(x)&&ALL[+x]?+x:x.charAt(0)==='~'&&x.length>1?'~'+x.slice(1,21):null);return g.length===9&&g.every(x=>x!==null)?g:null};
+const lines=d=>LINES.filter(l=>l.every(j=>d&1<<j)).length;
+const ones=d=>{let n=0;for(let j=0;j<9;j++)if(d&1<<j)n++;return n};
+
+let pick=[],st=load(),friend=null;
+// 친구가 보낸 링크(?b=다짐들&d=도장)
+try{const q=new URLSearchParams(location.search),g=dec(q.get('b'));if(g)friend={g:g,d:(parseInt(q.get('d'),10)||0)&511}}catch(e){}
+
+const show=id=>{['mk','bd'].forEach(s=>$(s).style.display=s===id?'block':'none');window.scrollTo(0,0)};
+const drawMk=()=>{
+ $('mGrid').innerHTML=Array.from({length:9},(_,j)=>pick[j]!==undefined?`<button class="on" data-j="${j}">${esc(txt(pick[j]))}</button>`:`<button class="empty" data-j="${j}" tabindex="-1">${j===4?'가운데 칸':j+1}</button>`).join('');
+ $('mCnt').innerHTML=`<b>${pick.length}</b> / 9 칸`;$('doneBtn').disabled=pick.length<9;
+ $('pk').innerHTML=P.map(([h,l])=>`<h3>${h}</h3><div class="chips">${l.map(t=>{const k=ALL.indexOf(t);return `<button data-k="${k}" class="${pick.indexOf(k)>=0?'on':''}">${esc(t)}</button>`}).join('')}</div>`).join('')+
+  `<h3>직접 적기</h3><div class="own"><input id="ownIn" maxlength="20" placeholder="예: 매달 한 번 새로운 카페 가기"><button id="ownBtn">넣기</button></div>`;
+ $('ownBtn').onclick=addOwn;$('ownIn').onkeydown=e=>{if(e.key==='Enter')addOwn()}};
+const toggle=k=>{const i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else if(pick.length<9)pick.push(k);drawMk()};
+function addOwn(){const v=$('ownIn').value.replace(/[|]/g,' ').replace(/\s+/g,' ').trim().slice(0,20);if(!v||pick.length>=9)return;if(pick.some(k=>txt(k)===v))return;pick.push('~'+v);drawMk();const el=$('ownIn');if(el)el.focus()}
+$('pk').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)toggle(+b.dataset.k)};
+$('mGrid').onclick=e=>{const b=e.target.closest('button.on');if(b){pick.splice(+b.dataset.j,1);drawMk()}};
+$('rndBtn').onclick=()=>{const left=ALL.map((_,k)=>k).filter(k=>pick.indexOf(k)<0);while(pick.length<9&&left.length)pick.push(left.splice(Math.floor(Math.random()*left.length),1)[0]);drawMk()};
+$('clrBtn').onclick=()=>{pick=[];drawMk()};
+$('doneBtn').onclick=()=>{if(pick.length<9)return;const old=st&&enc(st.g)===enc(pick)?st.d:0;st={g:pick.slice(),d:old};save(st);if(typeof MP!=='undefined')MP.rec('bingo.html','2027 새해 다짐 빙고','빙고판 완성');friend=null;try{history.replaceState(null,'',location.pathname)}catch(e){}drawBd()};
+
+let img=null;
+const drawBd=()=>{const b=friend||st,mine=!friend;
+ $('bKick').textContent=mine?'나의 2027 새해 빙고':'친구의 2027 새해 빙고';
+ $('bSub').textContent=mine?'이룬 다짐을 누르면 도장이 찍혀요. 한 해 동안 가끔 들러서 빙고 줄을 채워 보세요.':'친구가 2027년에 이루고 싶은 다짐 9개예요. 나도 빙고판을 만들어서 서로 응원해 보세요.';
+ $('bGrid').innerHTML=b.g.map((k,j)=>`<button class="on${b.d&1<<j?' done':''}" data-j="${j}"${mine?'':' tabindex="-1"'}><span>${esc(txt(k))}</span></button>`).join('');
+ $('bCnt').innerHTML=`빙고 <b>${lines(b.d)}</b>줄 · 달성 <b>${ones(b.d)}</b> / 9`;
+ $('shareBtn').textContent=mine?'친구에게 빙고 링크 보내기':'나도 빙고 만들기';
+ $('saveBtn').hidden=!mine;$('editBtn').hidden=!mine;$('toast').textContent='';$('bImg').hidden=true;$('bImg').style.display='none';
+ img=mine?{key:enc(b.g)+b.d,p:card(b).catch(()=>null)}:null;show('bd')};
+$('bGrid').onclick=e=>{if(friend)return;const b=e.target.closest('button[data-j]');if(!b)return;st.d^=1<<+b.dataset.j;const before=lines(st.d^1<<+b.dataset.j);save(st);drawBd();if(lines(st.d)>before)$('toast').textContent=`빙고! ${lines(st.d)}줄 완성했어요.`};
+$('editBtn').onclick=()=>{pick=st.g.slice();drawMk();show('mk')};
+$('shareBtn').onclick=async()=>{
+ if(friend){friend=null;try{history.replaceState(null,'',location.pathname)}catch(e){}if(st)return drawBd();pick=[];drawMk();return show('mk')}
+ const url=location.origin+location.pathname+'?b='+encodeURIComponent(enc(st.g))+(st.d?'&d='+st.d:'');
+ try{await shareText(`[2027 새해 다짐 빙고] 내 다짐 9개 중에 몇 개나 이룰까? 너도 만들어서 같이 하자! ${url}`);$('toast').textContent='링크를 복사했어요. 카톡에 붙여 넣어 보내 보세요.'}catch(e){$('toast').textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'}};
+
+// 스토리용 이미지(1080×1920)
+const FN='"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const wrap=(c,t,max)=>{const out=[];let ln='';for(const ch of t.split(' ')){const x=ln?ln+' '+ch:ch;if(ln&&c.measureText(x).width>max){out.push(ln);ln=ch}else ln=x}if(ln)out.push(ln);
+ const res=[];out.forEach(l=>{if(c.measureText(l).width<=max){res.push(l);return}let s='';for(const ch of Array.from(l)){if(c.measureText(s+ch).width>max){res.push(s);s=ch}else s+=ch}if(s)res.push(s)});return res};
+async function card(b){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const cs=getComputedStyle(document.body),bg=cs.getPropertyValue('--bg').trim()||'#f0605d',dk=cs.getPropertyValue('--dk').trim()||'#a8302e';
+ const all=b.g.map(txt).join('')+'2027새해다짐빙고줄달성너도만들어봐!몽글테스트에서mongletest.com/bingo.html·0123456789';
+ try{await Promise.race([Promise.all(['900','800','700'].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,all))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.12)';[[980,120,240],[90,1790,220]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()});
+ c.textAlign='center';c.textBaseline='alphabetic';
+ [['2027',230,150],['새해 다짐 빙고',360,104]].forEach(([t,y,z])=>{c.font=`900 ${z}px ${FN}`;c.fillStyle='rgba(0,0,0,.18)';c.fillText(t,W/2+6,y+6);c.fillStyle='#fff';c.fillText(t,W/2,y)});
+ const gx=90,gy=450,gs=900,cell=(gs-40)/3;rr(c,gx-20,gy-20,gs+40,gs+40,48);c.fillStyle='#fff';c.fill();
+ b.g.forEach((k,j)=>{const x=gx+(j%3)*(cell+20),y=gy+Math.floor(j/3)*(cell+20),dn=b.d&1<<j;rr(c,x,y,cell,cell,28);c.fillStyle=dn?'#ffe3e2':'#f3f3f6';c.fill();
+  if(dn){c.save();c.globalAlpha=.3;c.translate(x+cell/2,y+cell/2);c.rotate(-.25);c.strokeStyle=dk;c.lineWidth=10;c.beginPath();c.arc(0,0,cell*.38,0,7);c.stroke();c.fillStyle=dk;c.font=`900 64px ${FN}`;c.fillText('달성',0,22);c.restore()}
+  let z=46,ls;do{c.font=`800 ${z}px ${FN}`;ls=wrap(c,txt(k),cell-36);z-=2}while((ls.length*z*1.3>cell-40)&&z>26);
+  c.fillStyle='#2b2b33';const lh=(z+2)*1.3,y0=y+cell/2-(ls.length-1)*lh/2+(z+2)*.35;ls.forEach((l,i)=>c.fillText(l,x+cell/2,y0+i*lh));
+  });
+ c.fillStyle='#fff';c.font=`800 52px ${FN}`;c.fillText(`빙고 ${lines(b.d)}줄 · 달성 ${ones(b.d)} / 9`,W/2,1500);
+ const cta='너도 만들어 봐! 몽글테스트에서';c.font=`800 44px ${FN}`;const bw=Math.min(940,c.measureText(cta).width+110);rr(c,(W-bw)/2,1640,bw,96,48);c.fillStyle='#ffd23f';c.fill();c.fillStyle='#2b1a17';c.fillText(cta,W/2,1704);
+ c.fillStyle='rgba(255,255,255,.92)';c.font=`700 34px ${FN}`;c.fillText('mongletest.com/bingo.html',W/2,1820);
+ return await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}
+$('saveBtn').onclick=async()=>{if(!st)return;const key=enc(st.g)+st.d;if(!img||img.key!==key)img={key:key,p:card(st).catch(()=>null)};const cur=img;$('toast').textContent='이미지를 만드는 중이에요…';
+ const blob=await cur.p;if(!blob){$('toast').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요.';return}
+ const name='mongle-bingo-2027.jpg';
+ try{const file=new File([blob],name,{type:'image/jpeg'});
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});$('toast').textContent='공유창을 열었어요. "이미지 저장"을 누르면 사진첩에 들어가요.';return}
+ }catch(e){if(e&&e.name==='AbortError'){$('toast').textContent='';return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ const fr=new FileReader();fr.onload=()=>{if(img!==cur)return;$('bImg').src=fr.result;$('bImg').hidden=false;$('bImg').style.display='block'};fr.readAsDataURL(blob);
+ $('toast').textContent='이미지를 만들었어요. 저장이 안 됐으면 아래 이미지를 길게 누르거나 캡처해 주세요.'};
+
+const MORE=[['recap.html','2026 나의 한 해 결산 카드','#2d3a8c'],['newyear.html','2027 정미년 신년운세','#a4161a'],['nori.html','나랑 닮은 전통 놀이는?','#5b8c2a'],['stationery.html','나랑 닮은 문방구 아이템은?','#c2577a'],['mbti-quick.html','5분 성격유형 검사','#7b6cf0'],['saju.html','내 사주 풀어보기','#1c1714']];
+$('more').innerHTML=MORE.map(([f,n,c])=>`<a href="${f}" style="background:${c}">${n}</a>`).join('');
+if(friend)drawBd();else if(st)drawBd();else{drawMk();show('mk')}
+}
+</script>
+</body>
+</html>

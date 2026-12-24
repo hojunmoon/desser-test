@@ -16,6 +16,7 @@ const TESTS=[
  {f:'planet.html',n:'나랑 닮은 행성은?',c:'#4b3fa0'},
  {f:'nori.html',n:'나랑 닮은 전통 놀이는?',c:'#5b8c2a'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
+ {f:'bingo.html',n:'2027 새해 다짐 빙고',c:'#f0605d'},
  {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
  {f:'saju.html',n:'내 사주 풀어보기',c:'#1c1714'},
  {f:'namefit.html',n:'이름 궁합',c:'#ff7aa2'}
@@ -98,7 +99,7 @@ async function card(k,pair){
 const cmp=(a,b)=>a===b?'똑 닮은 사이! 말 안 해도 통해요':T[a].g===T[b].n||T[b].g===T[a].n?'찰떡 사이! 같이 있으면 더 빛나요':T[a].b===T[b].n||T[b].b===T[a].n?'서로 달라서 더 재밌는 사이':'은근히 잘 어울리는 사이';
 // 결과 아래 "하나 더 해 볼까요?": 아직 안 해 본 1분 테스트 하나와 조금 더 깊은 콘텐츠 하나를 추천해요.
 // DEEP의 값은 내 몽글 카드(profile.js)에 결과가 저장되는 이름이에요. 앞에 있는 것부터 추천해요(TESTS 순서).
-const DEEP={'recap.html':'recap.html','mbti-quick.html':'mbti','saju.html':'saju','namefit.html':''};let nx=null;
+const DEEP={'recap.html':'recap.html','bingo.html':'bingo.html','mbti-quick.html':'mbti','saju.html':'saju','namefit.html':''};let nx=null;
 const nextUp=()=>{let r={};try{r=MP.get().r||{}}catch(e){}
  const q=TESTS.filter(x=>!(x.f in DEEP)),did=q.filter(x=>r[x.f]).length,pick=l=>l[Math.floor(Math.random()*l.length)];
  if(!nx){const other=q.filter(x=>x.f!==PG),left=other.filter(x=>!r[x.f]),deep=TESTS.filter(x=>x.f in DEEP&&!(DEEP[x.f]&&r[DEEP[x.f]]));
