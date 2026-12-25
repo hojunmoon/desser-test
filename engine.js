@@ -15,6 +15,7 @@ const TESTS=[
  {f:'instrument.html',n:'나랑 닮은 악기는?',c:'#2a8c82'},
  {f:'planet.html',n:'나랑 닮은 행성은?',c:'#4b3fa0'},
  {f:'nori.html',n:'나랑 닮은 전통 놀이는?',c:'#5b8c2a'},
+ {f:'tteok.html',n:'나랑 닮은 떡은?',c:'#9c4a4a'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'bingo.html',n:'2027 새해 다짐 빙고',c:'#f0605d'},
  {f:'mbti-quick.html',n:'5분 성격유형 검사',c:'#7b6cf0'},
