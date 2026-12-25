@@ -34,3 +34,5 @@ h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.02em}
 .info{background:var(--card);border-radius:24px;margin-top:14px;padding:20px 18px}
 .info h3{font-size:17px;margin-bottom:8px}.info p{margin:8px 0 0;font-size:15px;color:#333d4b}
 .note{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
+.vs{margin-top:14px;background:color-mix(in srgb,var(--bg) 14%,#fff);border-radius:16px;padding:12px;font-size:15px;color:var(--ink)}.vs b{display:block;font-size:17px;margin-bottom:2px}
+.msg{min-height:20px;margin:6px 0 0;font-size:13px;color:var(--mute)}
