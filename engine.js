@@ -23,6 +23,8 @@ const TESTS=[
  {f:'saju.html',n:'내 사주 풀어보기',c:'#1c1714'},
  {f:'namefit.html',n:'이름 궁합',c:'#ff7aa2'}
 ];
+// 해돋이 페이지는 2027년 1월 2일부터 추천에서 스스로 빠져요.
+{const i=TESTS.findIndex(x=>x.f==='sunrise.html');if(i>-1&&Date.now()>=Date.parse('2027-01-02T00:00:00+09:00'))TESTS.splice(i,1)}
 const D=window.TEST,T=D.types,Q=D.q;
 const $=id=>document.getElementById(id);
 const face=(k,w)=>{const t=T[k];return `<svg viewBox="0 0 180 140" ${w||''} aria-hidden="true"><ellipse cx="90" cy="128" rx="70" ry="8" fill="${t.s}" opacity=".2"/><rect x="25" y="25" width="130" height="95" rx="40" fill="${t.c}" stroke="${t.s}" stroke-width="5"/><circle cx="68" cy="68" r="6" fill="#2b1a17"/><circle cx="112" cy="68" r="6" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><ellipse cx="55" cy="42" rx="12" ry="6" fill="#fff" opacity=".5"/></svg>`};

@@ -278,7 +278,7 @@ const L=[
  {f:'nori.html',i:'kite',n:'나랑 닮은 전통 놀이는?',d:'윷놀이? 연날리기? 널뛰기? 나와 닮은 새해 놀이 찾기',c:'#5b8c2a',k:'#f2c14e',nw:1},
  {f:'bingo.html',n:'2027 새해 다짐 빙고',d:'다짐 9개로 만드는 빙고판 · 이룬 칸에 도장 찍기',c:'#f0605d',k:'#ffd23f',nw:1},
  {f:'tteok.html',i:'tteok',n:'나랑 닮은 떡은?',d:'인절미? 꿀떡? 가래떡? 떡국 먹기 전에 나와 닮은 떡 찾기',c:'#9c4a4a',k:'#f2cf7a',nw:1},
- {f:'sunrise.html',n:'2027 새해 첫 해돋이 시간',d:'독도 7:26, 정동진 7:39, 서울 7:47 · 지역별 일출과 마지막 해넘이',c:'#f08a4b',k:'#ffd23f',nw:1}
+ {f:'sunrise.html',i:'sun',n:'2027 새해 첫 해돋이 시간',d:'독도 7:26, 정동진 7:39, 서울 7:47 · 지역별 일출과 마지막 해넘이',c:'#f08a4b',k:'#ffd23f',nw:1}
 ];
 const BN=[
  {f:'tree.html',i:'tree',t:'크리스마스 한정',n:'내 트리에 메모를 달아 줘!',d:'친구들이 단 메모는 12월 25일에 열려요',c:'#1d2a4d',k:'#3fa46a'},
@@ -289,7 +289,16 @@ const BN=[
  {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
  {f:'sudoku.html',i:'grid',t:'매일 랭킹전',n:'오늘의 스도쿠 대결',d:'모두 같은 문제, 누가 제일 빠를까?',c:'#1f8a8a',k:'#fff'}
 ];
+// 날짜에 맞춰 스스로 바뀌는 부분 (한국 시간 0시 기준). 첫 배너: 12/25까지 트리, 12/26~1/1 해돋이, 1/2부터 새해 빙고. 트리 페이지는 12/26부터 목록 맨 뒤로 가요.
+{const on=d=>Date.now()>=Date.parse(d+'T00:00:00+09:00');
+ if(on('2026-12-26')){
+  BN[0]=on('2027-01-02')?{f:'bingo.html',t:'새해 다짐',n:'2027 새해 다짐 빙고',d:'다짐 9개로 만드는 빙고판 · 이룬 칸에 도장 찍기',c:'#f0605d',k:'#ffd23f'}
+   :{f:'sunrise.html',i:'sun',t:'새해 첫 해',n:'2027 새해 첫 해돋이 시간',d:'독도 7:26 · 정동진 7:39 · 서울 7:47, 우리 동네는?',c:'#3a3f7a',k:'#ffd23f'};
+  const i=L.findIndex(x=>x.f==='tree.html');
+  if(i>-1){const x=L.splice(i,1)[0];x.d='크리스마스에 열린 친구들의 메모 읽기 · 1월 31일까지 보관해요';L.push(x)}
+ }}
 const I={
+ sun:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 7v9M21 18l6 7M79 18l-6 7M8 44h9M83 44h9" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M23 62a27 27 0 0 1 54 0z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="49" r="2.5" fill="#2b1a17"/><circle cx="59" cy="49" r="2.5" fill="#2b1a17"/><path d="M45 54q5 4 10 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="10" y="61" width="80" height="13" rx="6.5" fill="#8fd0ff" stroke="#2b1a17" stroke-width="3"/></svg>`,
  tteok:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="64" rx="44" ry="12" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="10" y="26" width="38" height="34" rx="10" fill="#f2cf7a" stroke="#2b1a17" stroke-width="3"/><circle cx="68" cy="42" r="19" fill="#ffb3c8" stroke="#2b1a17" stroke-width="3"/><circle cx="22" cy="41" r="2.5" fill="#2b1a17"/><circle cx="36" cy="41" r="2.5" fill="#2b1a17"/><path d="M25 47q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="61" cy="40" r="2.5" fill="#2b1a17"/><circle cx="75" cy="40" r="2.5" fill="#2b1a17"/><path d="M64 46q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60 26q8-5 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
  kite:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 58q-8 10-26 18" stroke="#2b1a17" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="6" width="44" height="52" rx="3" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="29.5" y="7.5" width="41" height="9" fill="#e63946"/><path d="M28 17h44" stroke="#2b1a17" stroke-width="3"/><path d="M30 8l40 48M70 8L30 56" stroke="#2b1a17" stroke-width="2"/><circle cx="50" cy="35" r="9" fill="#5b8c2a" stroke="#2b1a17" stroke-width="3"/></svg>`,
  planet:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/><circle cx="86" cy="66" r="3" fill="#fff"/><g transform="rotate(-18 50 42)"><path d="M8 42a42 12 0 0 1 84 0" fill="none" stroke="#2b1a17" stroke-width="3"/></g><circle cx="50" cy="42" r="24" fill="#f5dc8f" stroke="#2b1a17" stroke-width="3"/><path d="M30 34q20 6 40 0M28 46q22 6 44 0" stroke="#d9a94a" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-18 50 42)"><path d="M8 42a42 12 0 0 0 84 0" fill="none" stroke="#9fe3e6" stroke-width="7"/><path d="M8 42a42 12 0 0 0 84 0" fill="none" stroke="#2b1a17" stroke-width="3"/></g></svg>`,
