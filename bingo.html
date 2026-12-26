@@ -192,7 +192,7 @@ $('saveBtn').onclick=async()=>{if(!st)return;const key=enc(st.g)+st.d;if(!img||i
  const fr=new FileReader();fr.onload=()=>{if(img!==cur)return;$('bImg').src=fr.result;$('bImg').hidden=false;$('bImg').style.display='block'};fr.readAsDataURL(blob);
  $('toast').textContent='이미지를 만들었어요. 저장이 안 됐으면 아래 이미지를 길게 누르거나 캡처해 주세요.'};
 
-const MORE=[['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['recap.html','2026 나의 한 해 결산 카드','#2d3a8c'],['newyear.html','2027 정미년 신년운세','#a4161a'],['nori.html','나랑 닮은 전통 놀이는?','#5b8c2a'],['stationery.html','나랑 닮은 문방구 아이템은?','#c2577a'],['mbti-quick.html','5분 성격유형 검사','#7b6cf0'],['saju.html','내 사주 풀어보기','#1c1714']];
+const MORE=[['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['recap.html','2026 나의 한 해 결산 카드','#2d3a8c'],['newyear.html','2027 정미년 신년운세','#a4161a'],['nori.html','나랑 닮은 전통 놀이는?','#5b8c2a'],['stationery.html','나랑 닮은 문방구 아이템은?','#c2577a'],['mbti-quick.html','5분 성격유형 검사','#7b6cf0'],['saju.html','내 사주 풀어보기','#1c1714']];
 $('more').innerHTML=MORE.map(([f,n,c])=>`<a href="${f}" style="background:${c}">${n}</a>`).join('');
 if(friend)drawBd();else if(st)drawBd();else{drawMk();show('mk')}
 }

@@ -132,7 +132,7 @@ $('shareBtn').addEventListener('click',function(){
  $('toast').textContent='';
  shareText(msg).then(function(){setTimeout(function(){if(!$('toast').textContent)$('toast').textContent='복사했어요. 카톡이나 메시지에 붙여 넣어 주세요.'},10)},function(){$('toast').textContent='복사가 안 됐어요. 주소창의 링크를 직접 복사해 주세요.'});
 });
-var M=[['bingo.html','2027 새해 다짐 빙고','#f0605d'],['newyear.html','2027 정미년 신년운세','#a4161a'],['tteok.html','나랑 닮은 떡은?','#9c4a4a'],['nori.html','나랑 닮은 전통 놀이는?','#5b8c2a'],['recap.html','2026 나의 한 해 결산 카드','#2d3a8c'],['saju.html','내 사주 풀어보기','#1c1714']];
+var M=[['bingo.html','2027 새해 다짐 빙고','#f0605d'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['newyear.html','2027 정미년 신년운세','#a4161a'],['tteok.html','나랑 닮은 떡은?','#9c4a4a'],['nori.html','나랑 닮은 전통 놀이는?','#5b8c2a'],['recap.html','2026 나의 한 해 결산 카드','#2d3a8c'],['saju.html','내 사주 풀어보기','#1c1714']];
 $('more').innerHTML=M.map(function(x){return '<a href="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</a>'}).join('');
 })();
 </script>
