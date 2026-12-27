@@ -2,6 +2,7 @@
 // 데이터는 사이트의 테스트 페이지에서 scripts/sync-tests.mjs로 가져와요.
 import TESTS from './tests.json';
 import './app.css';
+import { showBanner, clearBanner } from './ads.js';
 import { Share, Storage, Screen, Environment, graniteEvent } from '@apps-in-toss/web-framework';
 
 const APP = 'mongle-test'; // apps-in-toss.config.ts의 appName과 같아야 해요.
@@ -122,14 +123,17 @@ function result(t, k, pal) {
   <button class="btn main" id="share">${pal ? '친구에게 비교 결과 보내기' : '친구에게 결과 공유하기'}</button><p class="msg" id="msg" role="status"></p>` : ''}
   <button class="btn${lazy ? ' main' : ''}" id="again">다시 하기</button><button class="btn" id="list">다른 테스트 보기</button></section>
   ${r ? `<section class="info"><h3>여섯 가지 결과</h3>${Object.values(t.types).map((x) => `<p><b>${esc(x.n)}</b> · ${esc(x.l)}</p>`).join('')}</section>` : ''}
+  ${r ? '<div class="adslot" id="ad"></div>' : ''}
   ${t.trivia.length ? `<section class="info"><h3>상식 한 스푼</h3>${t.trivia.map((x) => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
   <p class="note">결과는 재미로 보는 것이고 심리학적 진단이 아니에요.</p></div>`;
   $('#again').onclick = () => reset(HOME, '#/t/' + t.id);
   $('#list').onclick = () => reset(HOME);
   if (r) $('#share').onclick = () => shareResult(t, k, pal);
+  if (r) showBanner($('#ad'));
 }
 
 function route() {
+  clearBanner();
   const m = here().match(/^#\/t\/([a-z0-9-]+)(?:\/(q|r|f)(?:\/([a-z0-9-]+)(?:\/vs\/([a-z0-9-]+))?)?)?$/);
   const t = m && byId(m[1]);
   if (!t) return home();

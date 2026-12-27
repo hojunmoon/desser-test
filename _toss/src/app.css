@@ -35,3 +35,5 @@ h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.02em}
 .note{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
 .vs{margin-top:14px;background:color-mix(in srgb,var(--bg) 14%,#fff);border-radius:16px;padding:12px;font-size:15px;color:var(--ink)}.vs b{display:block;font-size:17px;margin-bottom:2px}
 .card>p.msg{min-height:20px;margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.adslot{width:100%}
+.adslot.on{margin:14px 0}
