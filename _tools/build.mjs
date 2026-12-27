@@ -164,7 +164,7 @@ for (const p of posts) {
 }
 
 /* ───────── 홈 ───────── */
-const lead = (S.top.find((t) => t.until >= TODAY && post(t.slug)) || {}).slug, hero = post(lead) || posts[0];
+const lead = (S.top.find((t) => t.until >= TODAY && post(t.slug)) || {}).slug, hero = post(lead) || posts.find((p) => !S.top.some((t) => t.slug === p.slug)) || posts[0]; // 정해 둔 글이 모두 지났으면 때가 지난 글은 빼고 새 글로
 const list = posts.filter((p) => p !== hero), N = 3;
 const up = DATES.filter((x) => x.d >= TODAY).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 9);
 const HD = { title: '몽글테스트 - 요즘 필요한 생활 정보와 심심할 때 1분 테스트', desc: '제야의 종 시간, 2027년 달라지는 제도, 공휴일과 나이표처럼 요즘 많이 찾는 정보를 공식 발표로 확인해 정리해요. 읽다가 심심하면 1분 테스트와 두뇌 게임도 해 보세요.' };
