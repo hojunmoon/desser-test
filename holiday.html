@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 공휴일·연휴 총정리 · 대체공휴일과 연차 꿀조합 | 몽글테스트</title>
+<meta name="claude:search" content="2027년 대한민국 공휴일 24일과 대체공휴일, 3일 이상 연휴 10번, 연차를 붙여 길게 쉬는 조합을 날짜와 요일로 정리한 페이지입니다. 우주항공청이 발표한 2027년 월력요항을 기준으로 하고, 다음 공휴일까지 남은 날을 보여 주며 연휴 조합을 눌러 친구에게 보낼 수 있습니다.">
+<meta name="description" content="2027년 공휴일 24일과 대체공휴일 7일을 요일까지 한눈에. 설날 2월 6~9일, 추석 9월 14~16일, 3일 이상 연휴 10번, 추석 연차 2일로 9일 쉬는 꿀조합까지 정리했어요.">
+<link rel="canonical" href="https://mongletest.com/holiday.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="2027 공휴일·연휴 총정리 | 몽글테스트">
+<meta property="og:description" content="대체공휴일 7일, 3일 이상 연휴 10번. 연차 몇 개로 9일, 10일 쉬는 조합까지 한눈에">
+<meta property="og:url" content="https://mongletest.com/holiday.html">
+<meta property="og:image" content="https://mongletest.com/og/holiday.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=10">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="몽글테스트">
+<style>
+.gr{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:0 0 20px}
+.gr .stage{border-radius:28px 28px 0 0;background:var(--bg);padding:30px 20px 26px;text-align:center}
+.gr .kick{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.18);border-radius:99px;padding:4px 12px;margin-bottom:12px}
+.gr h1{color:#fff;font-size:clamp(30px,8.5vw,40px);line-height:1.18;margin:0}
+.gr .dd{margin:14px auto 0;color:#fff;font-weight:700;font-size:15px;background:rgba(0,0,0,.16);border-radius:14px;padding:10px 14px;max-width:320px}
+.gr .sub{margin:16px 18px 0;color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 18px 0}
+.stats div{background:var(--soft);border-radius:16px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-size:24px;color:var(--bg)}
+.stats small{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 18px 0}
+.chips a{padding:8px 13px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.gr h2{font-size:19px;margin:24px 18px 4px;scroll-margin-top:84px}
+.gr .note{margin:4px 18px 0;color:var(--mute);font-size:14px}
+.ht{width:calc(100% - 36px);margin:10px 18px 0;border-collapse:collapse;font-size:15px}
+.ht td{padding:9px 6px;border-bottom:1px solid var(--soft)}
+.ht td:first-child{font-weight:700;white-space:nowrap}
+.ht td:nth-child(2){width:30px;text-align:center;color:var(--mute)}
+.ht tr.we td:nth-child(2){color:#3a6fd8}
+.ht tr.we td:nth-child(2)+td{color:var(--mute)}
+.ht tr.past td{opacity:.45}
+.ht tr.nx td{background:color-mix(in srgb,var(--bg) 14%,var(--card))}
+.ll{list-style:none;margin:10px 18px 0;padding:0;display:grid;gap:6px}
+.ll li{display:grid;grid-template-columns:54px 1fr auto;gap:6px;align-items:center;background:var(--soft);border-radius:14px;padding:11px 12px;font-size:14px}
+.ll span{white-space:nowrap}
+.ll em{font-style:normal;font-weight:800;color:var(--bg)}
+.gl{list-style:none;margin:10px 12px 0;padding:0;display:grid;gap:8px}
+.gl button{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:0;border-radius:16px;padding:14px 50px 14px 16px;font:inherit;font-size:16px;line-height:1.5;cursor:pointer;position:relative;word-break:keep-all}
+.gl button b span{color:var(--bg)}
+.gl button small{display:block;margin-top:4px;color:var(--mute);font-size:14px}
+.gl button::after{content:"보내기";position:absolute;right:12px;top:15px;font-size:12px;font-weight:700;color:var(--dk)}
+.gl button.on{background:color-mix(in srgb,var(--bg) 18%,var(--card))}
+.gl button.on::after{content:"✓"}
+.dock{position:sticky;bottom:0;z-index:2;background:var(--card);border-radius:0 0 28px 28px;padding:6px 0 4px;margin-top:14px;box-shadow:0 -8px 16px -12px rgba(0,0,0,.25)}
+.gr .wide{display:block;width:calc(100% - 36px);margin:10px 18px 0;min-height:52px;border-radius:16px;font-weight:800;font-size:16px;background:var(--ink);color:var(--page);border:0;cursor:pointer}
+#toast{min-height:22px;margin:8px 18px 0;font-size:14px;color:var(--mute);text-align:center}
+</style>
+<script src="ga.js?v=2" async></script>
+</head>
+<body style="--bg:#e2513f;--dk:#9a2a1c">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+
+<section class="gr">
+ <div class="stage"><span class="kick">2027 달력</span><h1>2027 공휴일·<br>연휴 총정리</h1><p class="dd" id="dd">빨간 날 24일 · 3일 이상 연휴 10번</p></div>
+ <div class="stats"><div><b>24일</b><small>명절·국경일 등 공휴일</small></div><div><b>7일</b><small>대체공휴일</small></div><div><b>119일</b><small>주5일 근무 휴일</small></div></div>
+ <p class="sub">우주항공청이 발표한 2027년 월력요항을 기준으로 정리했어요. 2026년부터 공휴일이 된 노동절과 제헌절도 들어가 있어요. 연차 조합을 누르면 친구나 단톡방에 바로 보낼 수 있어요.</p>
+ <div class="chips"><a href="#list">공휴일 24일</a><a href="#long">3일 이상 연휴</a><a href="#combo">연차 꿀조합</a></div>
+ <h2 id="list">2027년 공휴일 24일</h2>
+ <p class="note">일요일 52일과는 따로 센 숫자예요. 일요일과 겹치는 설날(2/7), 현충일(6/6), 광복절(8/15), 개천절(10/3)도 함께 적었어요. 평일에 쉬는 날은 15일이에요.</p>
+ <table class="ht"><tbody>
+  <tr data-d="2027-01-01"><td>1월 1일</td><td>금</td><td>신정</td></tr>
+  <tr data-d="2027-02-06" class="we"><td>2월 6일</td><td>토</td><td>설날 연휴</td></tr>
+  <tr data-d="2027-02-07" class="we"><td>2월 7일</td><td>일</td><td>설날</td></tr>
+  <tr data-d="2027-02-08"><td>2월 8일</td><td>월</td><td>설날 연휴</td></tr>
+  <tr data-d="2027-02-09"><td>2월 9일</td><td>화</td><td>대체공휴일 (설날)</td></tr>
+  <tr data-d="2027-03-01"><td>3월 1일</td><td>월</td><td>3·1절</td></tr>
+  <tr data-d="2027-05-01" class="we"><td>5월 1일</td><td>토</td><td>노동절</td></tr>
+  <tr data-d="2027-05-03"><td>5월 3일</td><td>월</td><td>대체공휴일 (노동절)</td></tr>
+  <tr data-d="2027-05-05"><td>5월 5일</td><td>수</td><td>어린이날</td></tr>
+  <tr data-d="2027-05-13"><td>5월 13일</td><td>목</td><td>부처님오신날</td></tr>
+  <tr data-d="2027-06-06" class="we"><td>6월 6일</td><td>일</td><td>현충일</td></tr>
+  <tr data-d="2027-07-17" class="we"><td>7월 17일</td><td>토</td><td>제헌절</td></tr>
+  <tr data-d="2027-07-19"><td>7월 19일</td><td>월</td><td>대체공휴일 (제헌절)</td></tr>
+  <tr data-d="2027-08-15" class="we"><td>8월 15일</td><td>일</td><td>광복절</td></tr>
+  <tr data-d="2027-08-16"><td>8월 16일</td><td>월</td><td>대체공휴일 (광복절)</td></tr>
+  <tr data-d="2027-09-14"><td>9월 14일</td><td>화</td><td>추석 연휴</td></tr>
+  <tr data-d="2027-09-15"><td>9월 15일</td><td>수</td><td>추석</td></tr>
+  <tr data-d="2027-09-16"><td>9월 16일</td><td>목</td><td>추석 연휴</td></tr>
+  <tr data-d="2027-10-03" class="we"><td>10월 3일</td><td>일</td><td>개천절</td></tr>
+  <tr data-d="2027-10-04"><td>10월 4일</td><td>월</td><td>대체공휴일 (개천절)</td></tr>
+  <tr data-d="2027-10-09" class="we"><td>10월 9일</td><td>토</td><td>한글날</td></tr>
+  <tr data-d="2027-10-11"><td>10월 11일</td><td>월</td><td>대체공휴일 (한글날)</td></tr>
+  <tr data-d="2027-12-25" class="we"><td>12월 25일</td><td>토</td><td>기독탄신일 (성탄절)</td></tr>
+  <tr data-d="2027-12-27"><td>12월 27일</td><td>월</td><td>대체공휴일 (성탄절)</td></tr>
+ </tbody></table>
+ <h2 id="long">3일 이상 연휴 10번</h2>
+ <p class="note">토·일요일을 쉬는 주5일 근무 기준이에요.</p>
+ <ul class="ll">
+  <li><b>신정</b><span>1월 1일(금) ~ 1월 3일(일)</span><em>3일</em></li>
+  <li><b>설날</b><span>2월 6일(토) ~ 2월 9일(화)</span><em>4일</em></li>
+  <li><b>3·1절</b><span>2월 27일(토) ~ 3월 1일(월)</span><em>3일</em></li>
+  <li><b>노동절</b><span>5월 1일(토) ~ 5월 3일(월)</span><em>3일</em></li>
+  <li><b>제헌절</b><span>7월 17일(토) ~ 7월 19일(월)</span><em>3일</em></li>
+  <li><b>광복절</b><span>8월 14일(토) ~ 8월 16일(월)</span><em>3일</em></li>
+  <li><b>추석</b><span>9월 14일(화) ~ 9월 16일(목)</span><em>3일</em></li>
+  <li><b>개천절</b><span>10월 2일(토) ~ 10월 4일(월)</span><em>3일</em></li>
+  <li><b>한글날</b><span>10월 9일(토) ~ 10월 11일(월)</span><em>3일</em></li>
+  <li><b>성탄절</b><span>12월 25일(토) ~ 12월 27일(월)</span><em>3일</em></li>
+ </ul>
+ <h2 id="combo">연차 꿀조합</h2>
+ <p class="note">월력요항 날짜로 직접 계산한 조합이에요. 누르면 친구에게 보낼 문구가 만들어져요.</p>
+ <ul class="gl">
+  <li><button type="button" data-t="2027 설날: 2월 5일(금) 연차 1일 쓰면 2월 5일(금) ~ 2월 9일(화) 5일 연휴!"><b>설날 · 연차 1일 → <span>5일 연휴</span></b><small>연차: 2월 5일(금)<br>쉬는 날: 2월 5일(금) ~ 2월 9일(화)</small></button></li>
+  <li><button type="button" data-t="2027 3·1절: 2월 26일(금) 연차 1일 쓰면 2월 26일(금) ~ 3월 1일(월) 4일 연휴!"><b>3·1절 · 연차 1일 → <span>4일 연휴</span></b><small>연차: 2월 26일(금)<br>쉬는 날: 2월 26일(금) ~ 3월 1일(월)</small></button></li>
+  <li><button type="button" data-t="2027 5월 초: 5월 4일(화) 연차 1일 쓰면 5월 1일(토) ~ 5월 5일(수) 5일 연휴!"><b>5월 초 · 연차 1일 → <span>5일 연휴</span></b><small>연차: 5월 4일(화)<br>쉬는 날: 5월 1일(토) ~ 5월 5일(수)</small></button></li>
+  <li><button type="button" data-t="2027 5월 초 길게: 5월 4일(화), 6일(목), 7일(금) 연차 3일 쓰면 5월 1일(토) ~ 5월 9일(일) 9일 연휴!"><b>5월 초 길게 · 연차 3일 → <span>9일 연휴</span></b><small>연차: 5월 4일(화), 6일(목), 7일(금)<br>쉬는 날: 5월 1일(토) ~ 5월 9일(일)</small></button></li>
+  <li><button type="button" data-t="2027 부처님오신날: 5월 14일(금) 연차 1일 쓰면 5월 13일(목) ~ 5월 16일(일) 4일 연휴!"><b>부처님오신날 · 연차 1일 → <span>4일 연휴</span></b><small>연차: 5월 14일(금)<br>쉬는 날: 5월 13일(목) ~ 5월 16일(일)</small></button></li>
+  <li><button type="button" data-t="2027 제헌절: 7월 16일(금) 연차 1일 쓰면 7월 16일(금) ~ 7월 19일(월) 4일 연휴!"><b>제헌절 · 연차 1일 → <span>4일 연휴</span></b><small>연차: 7월 16일(금)<br>쉬는 날: 7월 16일(금) ~ 7월 19일(월)</small></button></li>
+  <li><button type="button" data-t="2027 광복절: 8월 13일(금) 연차 1일 쓰면 8월 13일(금) ~ 8월 16일(월) 4일 연휴!"><b>광복절 · 연차 1일 → <span>4일 연휴</span></b><small>연차: 8월 13일(금)<br>쉬는 날: 8월 13일(금) ~ 8월 16일(월)</small></button></li>
+  <li><button type="button" data-t="2027 추석: 9월 13일(월), 17일(금) 연차 2일 쓰면 9월 11일(토) ~ 9월 19일(일) 9일 연휴!"><b>추석 · 연차 2일 → <span>9일 연휴</span></b><small>연차: 9월 13일(월), 17일(금)<br>쉬는 날: 9월 11일(토) ~ 9월 19일(일)</small></button></li>
+  <li><button type="button" data-t="2027 개천절~한글날: 10월 5일(화) ~ 8일(금) 연차 4일 쓰면 10월 2일(토) ~ 10월 11일(월) 10일 연휴!"><b>개천절~한글날 · 연차 4일 → <span>10일 연휴</span></b><small>연차: 10월 5일(화) ~ 8일(금)<br>쉬는 날: 10월 2일(토) ~ 10월 11일(월)</small></button></li>
+  <li><button type="button" data-t="2027 성탄절: 12월 24일(금) 연차 1일 쓰면 12월 24일(금) ~ 12월 27일(월) 4일 연휴!"><b>성탄절 · 연차 1일 → <span>4일 연휴</span></b><small>연차: 12월 24일(금)<br>쉬는 날: 12월 24일(금) ~ 12월 27일(월)</small></button></li>
+ </ul>
+ <div class="dock"><button class="wide" id="shareBtn">2027 연휴 달력 단톡방에 공유하기</button>
+ <div id="toast" role="status"></div></div>
+</section>
+
+<section class="info">
+ <h2>2027년 휴일, 알아 두면 좋은 것</h2>
+ <p>2027년 관공서 공휴일은 일요일 52일에 국경일, 명절, 대체공휴일, 노동절, 제헌절 24일을 더한 76일이에요. 이 가운데 설날, 현충일, 광복절, 개천절 4일이 일요일과 겹쳐서 실제로 쉬는 공휴일은 72일이에요. 토요일까지 쉬는 주5일 근무라면 토요일과 겹치는 5일을 빼고 119일을 쉬어요.</p>
+ <div class="ad">광고 자리</div>
+ <h3>대체공휴일이 7일인 이유</h3>
+ <p>설날과 추석 연휴가 일요일이나 다른 공휴일과 겹치면, 그리고 국경일, 어린이날, 부처님오신날, 성탄절, 노동절이 토요일이나 일요일 또는 다른 공휴일과 겹치면 그다음 첫 평일이 대체공휴일이 돼요. 2027년에는 설날, 노동절, 제헌절, 광복절, 개천절, 한글날, 성탄절이 주말에 걸려서 대체공휴일이 일곱 번 생겼어요. 현충일은 일요일이지만 대체공휴일 대상이 아니에요.</p>
+ <h3>노동절과 제헌절</h3>
+ <p>5월 1일 노동절과 7월 17일 제헌절은 2026년부터 관공서 공휴일이 됐어요. 제헌절은 2008년에 공휴일에서 빠졌다가 다시 돌아왔어요. 다만 회사에 다닌다면 노동절 대체휴일(5월 3일)을 어떻게 쉬는지는 회사 규정에 따라 다를 수 있으니 미리 확인해 보세요.</p>
+ <p>이 페이지는 2026년 6월 29일 우주항공청이 발표한 2027년 월력요항을 바탕으로 만들었어요. 나중에 임시공휴일이 새로 정해지면 달라질 수 있어요.</p>
+ <h3>새해 맞이 같이 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<script src="share.js?v=1"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var URL_='https://mongletest.com/holiday.html';
+var say=function(m){$('toast').textContent=m};
+var send=function(t,ok){say('');shareText(t).then(function(){setTimeout(function(){if(!$('toast').textContent)say(ok)},10)},function(){say('복사가 안 됐어요. 주소를 길게 눌러 직접 복사해 주세요.')})};
+var bs=document.querySelectorAll('.gl button');
+for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){
+ for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');
+ send(this.getAttribute('data-t')+' 우리 이때 어디 갈까? 🗓️\n2027 공휴일·연휴 총정리 '+URL_,'복사했어요. 카톡이나 메시지에 붙여 넣어 주세요.');
+});
+$('shareBtn').addEventListener('click',function(){
+ send('2027 빨간 날 정리 🗓️ 대체공휴일 7일, 3일 이상 연휴 10번! 연차 2일로 추석 9일 쉬는 법까지\n'+URL_,'링크를 복사했어요. 카톡이나 메시지에 붙여 넣어 주세요.');
+});
+// 한국 시간 기준 오늘과 다음 공휴일
+var k=new Date(Date.now()+9*3600e3),today=k.toISOString().slice(0,10);
+var tr=document.querySelectorAll('.ht tr'),nx=null;
+for(var n=0;n<tr.length;n++){var d=tr[n].getAttribute('data-d');if(d<today)tr[n].classList.add('past');else if(!nx&&!tr[n].classList.contains('we'))nx=tr[n]}
+if(nx){nx.classList.add('nx');var c=nx.children,days=Math.round((Date.parse(nx.getAttribute('data-d'))-Date.parse(today))/864e5);
+ $('dd').textContent='다음 빨간 날: '+c[0].textContent+'('+c[1].textContent+') '+c[2].textContent+' · '+(days===0?'오늘!':'D-'+days)}
+var M=[['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['bingo.html','2027 새해 다짐 빙고','#f0605d'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['newyear.html','2027 정미년 신년운세','#a4161a'],['wintersport.html','나랑 닮은 겨울 스포츠는?','#3069c9'],['travel.html','나에게 어울리는 여행지는?','#14a6b8']];
+$('more').innerHTML=M.map(function(x){return '<a href="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</a>'}).join('');
+})();
+</script>
+</body>
+</html>
