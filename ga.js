@@ -23,3 +23,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+// 위쪽 메뉴 오른쪽 링크: 글을 읽다가 테스트나 게임으로 온 사람에게는 "읽던 글로", 그 밖에는 "심심할 때"(모음 페이지)를 보여 줘요.
+(function(){
+ function go(){
+  var n=document.querySelector('nav.top');if(!n||n.querySelectorAll('a').length!==1)return;
+  var f=null;try{f=JSON.parse(sessionStorage.getItem('mg_from')||'null')}catch(e){}
+  var ok=f&&/^\/[a-z0-9\/.-]+$/i.test(f.u||'')&&f.u!==location.pathname,a=document.createElement('a'),s=document.createElement('style');
+  s.textContent='.top a.mg-nav{margin-left:auto;font-size:14px;font-weight:700;min-height:44px}.top a.mg-nav::before{display:none}';document.head.appendChild(s);
+  a.className='tl mg-nav';a.href=ok?f.u:'/play.html';a.textContent=ok?'읽던 글로 ›':'심심할 때 ›';if(ok&&f.t)a.setAttribute('aria-label','읽던 글로 돌아가기: '+f.t);n.appendChild(a);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();

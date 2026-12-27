@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=10">
+<!--b:css--><link rel="stylesheet" href="/blog.css?v=40f32fc9"><!--/b:css-->
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
@@ -65,9 +66,9 @@
 </style>
 <script src="ga.js?v=2" async></script>
 </head>
-<body style="--bg:#e2513f;--dk:#9a2a1c">
-<main class="wrap">
-<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<body data-short="2027 공휴일·연휴 총정리" style="--bg:#e2513f;--dk:#9a2a1c">
+<!--b:top--><header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="글 주제"><a href="/post/#life">생활 정보</a><a href="/post/#season">시즌·행사</a><a href="/post/#date" aria-current="true">달력·나이</a></nav><a class="b-go" href="/play.html">심심할 때</a></div></header><!--/b:top-->
+<main class="wrap" style="padding-top:18px">
 
 <section class="gr">
  <div class="stage"><span class="kick">2027 달력</span><h1>2027 공휴일·<br>연휴 총정리</h1><p class="dd" id="dd">빨간 날 24일 · 3일 이상 연휴 10번</p></div>
@@ -134,6 +135,7 @@
  <div id="toast" role="status"></div></div>
 </section>
 
+<!--b:play--><aside class="pw" data-f="travel.html" style="--c:#14a6b8" aria-label="심심할 때 하는 1분 테스트"><span class="k">읽다가 잠깐, 1분 테스트</span><strong class="t">나에게 어울리는 여행지는?</strong><p class="q">여행 계획은 어떻게 세워?</p><ul><li><a href="/travel.html?a=0" rel="nofollow">분 단위로 꼼꼼하게</a></li><li><a href="/travel.html?a=1" rel="nofollow">큰 틀만 정한다</a></li><li><a href="/travel.html?a=2" rel="nofollow">그때그때 정한다</a></li><li><a href="/travel.html?a=3" rel="nofollow">가고 싶은 명소만 정해 둔다</a></li></ul><div class="f"><span>고르면 2번 질문으로 이어져요</span><button type="button" data-shuffle hidden>다른 테스트</button></div></aside><!--/b:play-->
 <section class="info">
  <h2>2027년 휴일, 알아 두면 좋은 것</h2>
  <p>2027년 관공서 공휴일은 일요일 52일에 국경일, 명절, 대체공휴일, 노동절, 제헌절 24일을 더한 76일이에요. 이 가운데 설날, 현충일, 광복절, 개천절 4일이 일요일과 겹쳐서 실제로 쉬는 공휴일은 72일이에요. 토요일까지 쉬는 주5일 근무라면 토요일과 겹치는 5일을 빼고 119일을 쉬어요.</p>
@@ -143,7 +145,7 @@
  <h3>노동절과 제헌절</h3>
  <p>5월 1일 노동절과 7월 17일 제헌절은 2026년부터 관공서 공휴일이 됐어요. 제헌절은 2008년에 공휴일에서 빠졌다가 다시 돌아왔어요. 다만 회사에 다닌다면 노동절 대체휴일(5월 3일)을 어떻게 쉬는지는 회사 규정에 따라 다를 수 있으니 미리 확인해 보세요.</p>
  <p>이 페이지는 2026년 6월 29일 우주항공청이 발표한 2027년 월력요항을 바탕으로 만들었어요. 나중에 임시공휴일이 새로 정해지면 달라질 수 있어요.</p>
- <h3>새해 맞이 같이 해 보세요</h3>
+ <h3>같이 보면 좋은 것</h3>
  <div class="more" id="more"></div>
 </section>
 <div class="ad">광고 자리</div>
@@ -170,9 +172,10 @@ var tr=document.querySelectorAll('.ht tr'),nx=null;
 for(var n=0;n<tr.length;n++){var d=tr[n].getAttribute('data-d');if(d<today)tr[n].classList.add('past');else if(!nx&&!tr[n].classList.contains('we'))nx=tr[n]}
 if(nx){nx.classList.add('nx');var c=nx.children,days=Math.round((Date.parse(nx.getAttribute('data-d'))-Date.parse(today))/864e5);
  $('dd').textContent='다음 빨간 날: '+c[0].textContent+'('+c[1].textContent+') '+c[2].textContent+' · '+(days===0?'오늘!':'D-'+days)}
-var M=[['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['bingo.html','2027 새해 다짐 빙고','#f0605d'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['newyear.html','2027 정미년 신년운세','#a4161a'],['wintersport.html','나랑 닮은 겨울 스포츠는?','#3069c9'],['travel.html','나에게 어울리는 여행지는?','#14a6b8']];
+var M=[['/post/2027-changes.html','2027년 달라지는 것','#3b6fd8'],['/post/2027-age.html','2027년 나이 계산기','#7a4fc4'],['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['newyear.html','2027 정미년 신년운세','#a4161a'],['travel.html','나에게 어울리는 여행지는?','#14a6b8']];
 $('more').innerHTML=M.map(function(x){return '<a href="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</a>'}).join('');
 })();
 </script>
+<!--b:js--><script src="/blog.js?v=5b17ba20" defer></script><!--/b:js-->
 </body>
 </html>

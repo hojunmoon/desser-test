@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=10">
+<!--b:css--><link rel="stylesheet" href="/blog.css?v=40f32fc9"><!--/b:css-->
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
@@ -46,9 +47,9 @@
 </style>
 <script src="ga.js?v=2" async></script>
 </head>
-<body style="--bg:#6a4c93;--dk:#4a2f70">
-<main class="wrap">
-<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<body data-short="2027 새해 인사말 모음" style="--bg:#6a4c93;--dk:#4a2f70">
+<!--b:top--><header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="글 주제"><a href="/post/#life">생활 정보</a><a href="/post/#season" aria-current="true">시즌·행사</a><a href="/post/#date">달력·나이</a></nav><a class="b-go" href="/play.html">심심할 때</a></div></header><!--/b:top-->
+<main class="wrap" style="padding-top:18px">
 
 <section class="gr">
  <div class="stage"><span class="kick">2027 새해 한정</span><h1>2027 새해<br>인사말 모음</h1><p class="dd" id="dd">받는 사람별 새해 문구 40개</p></div>
@@ -116,6 +117,7 @@
  <div id="toast" role="status"></div></div>
 </section>
 
+<!--b:play--><aside class="pw" data-f="chatroom.html" style="--c:#ff8a4c" aria-label="심심할 때 하는 1분 테스트"><span class="k">읽다가 잠깐, 1분 테스트</span><strong class="t">단톡방 속 나는 어떤 캐릭터?</strong><p class="q">연말 모임 날짜를 잡아야 할 때 나는?</p><ul><li><a href="/chatroom.html?a=0" rel="nofollow">날짜 투표를 만들어서 올린다</a></li><li><a href="/chatroom.html?a=1" rel="nofollow">&quot;다 좋아ㅋㅋ&quot; 하고 대세를 따른다</a></li><li><a href="/chatroom.html?a=2" rel="nofollow">투표만 조용히 누르고 나온다</a></li><li><a href="/chatroom.html?a=3" rel="nofollow">&quot;제발 모이자&quot; 짤부터 올린다</a></li></ul><div class="f"><span>고르면 2번 질문으로 이어져요</span><button type="button" data-shuffle hidden>다른 테스트</button></div></aside><!--/b:play-->
 <section class="info">
  <h2>새해 인사, 이렇게 보내면 더 좋아요</h2>
  <p>몽글테스트가 직접 쓴 2027년 새해 인사말이에요. 그대로 보내도 되고, 내 말투에 맞게 조금 고쳐 써도 좋아요.</p>
@@ -124,7 +126,7 @@
  <p>여러 사람에게 같은 문구를 한꺼번에 보내기보다, 이름을 부르고 그 사람과 있었던 일 한 가지를 덧붙여 보세요. "작년에 같이 간 바다 또 가자"처럼 짧은 한 줄만으로도 단체 문자가 아니라 나에게 쓴 인사로 느껴져요.</p>
  <p>윗사람이나 거래처에는 이모티콘을 줄이고 끝을 "-습니다", "-십시오"로 맺으면 깔끔해요. 친구에게는 반대로 둘만 아는 농담을 넣으면 더 반가워해요.</p>
  <p>2027년은 천간의 정(丁)과 지지의 미(未)가 만나는 정미년이에요. 정은 불을 뜻해 붉은색과 연결되고, 미는 양이라서 '붉은 양의 해'라고 불러요.</p>
- <h3>새해 맞이 같이 해 보세요</h3>
+ <h3>같이 보면 좋은 것</h3>
  <div class="more" id="more"></div>
 </section>
 <div class="ad">광고 자리</div>
@@ -143,9 +145,10 @@ $('shareBtn').addEventListener('click',function(){
  $('toast').textContent='';
  shareText('새해 인사 뭐라고 보낼지 고민될 때! 누르면 복사되는 2027 새해 인사말 모음 🐑\nhttps://mongletest.com/greeting.html').then(function(){setTimeout(function(){if(!$('toast').textContent)$('toast').textContent='링크를 복사했어요. 카톡이나 메시지에 붙여 넣어 주세요.'},10)},function(){$('toast').textContent='복사가 안 됐어요. 주소창의 링크를 직접 복사해 주세요.'});
 });
-var M=[['holiday.html','2027 공휴일·연휴 총정리','#e2513f'],['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['bingo.html','2027 새해 다짐 빙고','#f0605d'],['newyear.html','2027 정미년 신년운세','#a4161a'],['winterflower.html','나랑 닮은 겨울 꽃은?','#d64c63'],['tteok.html','나랑 닮은 떡은?','#9c4a4a'],['recap.html','2026 나의 한 해 결산 카드','#2d3a8c']];
+var M=[['/post/bell-2026.html','2026 제야의 종 시간·막차','#1f2f5c'],['sunrise.html','2027 새해 첫 해돋이 시간','#f08a4b'],['holiday.html','2027 공휴일·연휴 총정리','#e2513f'],['/post/2027-age.html','2027년 나이 계산기','#7a4fc4'],['bingo.html','2027 새해 다짐 빙고','#f0605d'],['chatroom.html','단톡방 속 나는 어떤 캐릭터?','#ff8a4c']];
 $('more').innerHTML=M.map(function(x){return '<a href="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</a>'}).join('');
 })();
 </script>
+<!--b:js--><script src="/blog.js?v=5b17ba20" defer></script><!--/b:js-->
 </body>
 </html>

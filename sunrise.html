@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=10">
+<!--b:css--><link rel="stylesheet" href="/blog.css?v=40f32fc9"><!--/b:css-->
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
@@ -50,9 +51,9 @@
 </style>
 <script src="ga.js?v=2" async></script>
 </head>
-<body style="--bg:#f08a4b;--dk:#a8471a">
-<main class="wrap">
-<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<body data-short="새해 첫 해돋이 시간" style="--bg:#f08a4b;--dk:#a8471a">
+<!--b:top--><header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="글 주제"><a href="/post/#life">생활 정보</a><a href="/post/#season" aria-current="true">시즌·행사</a><a href="/post/#date">달력·나이</a></nav><a class="b-go" href="/play.html">심심할 때</a></div></header><!--/b:top-->
+<main class="wrap" style="padding-top:18px">
 
 <section class="sr">
  <div class="stage"><span class="kick">2027 새해 한정</span><h1>새해 첫 해돋이<br>몇 시에 뜰까?</h1><p class="dd" id="dd">2027년 1월 1일 금요일</p></div>
@@ -101,6 +102,7 @@
  <div id="toast" role="status"></div></div>
 </section>
 
+<!--b:play--><aside class="pw" data-f="weather.html" style="--c:#4f7cac" aria-label="심심할 때 하는 1분 테스트"><span class="k">읽다가 잠깐, 1분 테스트</span><strong class="t">나랑 닮은 날씨는?</strong><p class="q">일기예보에 &quot;내일 하루 종일 비&quot;가 떴다면?</p><ul><li><a href="/weather.html?a=0" rel="nofollow">비 오는 날엔 파전이지! 같이 먹을 친구부터 모은다</a></li><li><a href="/weather.html?a=1" rel="nofollow">빗소리 들으며 혼자 보낼 하루가 은근히 기대된다</a></li><li><a href="/weather.html?a=2" rel="nofollow">비 오는 날 듣기 좋은 노래 목록부터 꺼낸다</a></li><li><a href="/weather.html?a=3" rel="nofollow">예보는 틀릴 수도 있지, 일단 원래 계획대로 나간다</a></li></ul><div class="f"><span>고르면 2번 질문으로 이어져요</span><button type="button" data-shuffle hidden>다른 테스트</button></div></aside><!--/b:play-->
 <section class="info">
  <h2>해돋이 시각 표는요</h2>
  <p>한국천문연구원이 발표하는 일출·일몰 시각과 같은 기준(해발 0m, 해의 윗부분이 지평선에 닿는 순간)으로 몽글테스트가 직접 계산한 값이에요. 같은 방법으로 계산한 2026년 1월 1일 해돋이 시각이 천문연구원 발표(서울, 부산, 대구, 광주, 대전, 강릉, 제주, 독도, 간절곶)와 분 단위까지 모두 같았어요. 그래도 1분 안팎의 차이는 날 수 있으니, 꼭 맞춰야 할 때는 천문연구원 발표를 함께 확인해 주세요.</p>
@@ -110,7 +112,7 @@
  <p>해가 뜨기 20~30분 전부터 하늘이 붉게 밝아 와요. 첫 해 사진을 찍고 싶다면 표의 시각보다 30분쯤 일찍 자리를 잡아 두세요.</p>
  <p>우리나라에서 가장 먼저 해가 뜨는 곳은 동쪽 끝 독도예요. 육지에서는 울산 간절곶과 포항 호미곶이 가장 이른 곳으로 꼽혀요. 간절곶은 정동진보다 조금 더 동쪽에 있고, 겨울 해는 남동쪽에서 떠서 남쪽에 있는 곳이 유리해요. 그래서 간절곶이 정동진보다 8분쯤 먼저 해를 맞아요.</p>
  <p>한겨울 해 뜨기 전 바닷가는 바람이 세고 많이 추워요. 목도리, 장갑, 핫팩을 꼭 챙기세요.</p>
- <h3>새해 맞이 같이 해 보세요</h3>
+ <h3>같이 보면 좋은 것</h3>
  <div class="more" id="more"></div>
 </section>
 <div class="ad">광고 자리</div>
@@ -132,9 +134,10 @@ $('shareBtn').addEventListener('click',function(){
  $('toast').textContent='';
  shareText(msg).then(function(){setTimeout(function(){if(!$('toast').textContent)$('toast').textContent='복사했어요. 카톡이나 메시지에 붙여 넣어 주세요.'},10)},function(){$('toast').textContent='복사가 안 됐어요. 주소창의 링크를 직접 복사해 주세요.'});
 });
-var M=[['holiday.html','2027 공휴일·연휴 총정리','#e2513f'],['bingo.html','2027 새해 다짐 빙고','#f0605d'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['newyear.html','2027 정미년 신년운세','#a4161a'],['tteok.html','나랑 닮은 떡은?','#9c4a4a'],['nori.html','나랑 닮은 전통 놀이는?','#5b8c2a'],['recap.html','2026 나의 한 해 결산 카드','#2d3a8c'],['saju.html','내 사주 풀어보기','#1c1714']];
+var M=[['/post/bell-2026.html','2026 제야의 종 시간·막차','#1f2f5c'],['holiday.html','2027 공휴일·연휴 총정리','#e2513f'],['greeting.html','2027 새해 인사말 모음','#6a4c93'],['/post/2027-changes.html','2027년 달라지는 것','#3b6fd8'],['newyear.html','2027 정미년 신년운세','#a4161a'],['bingo.html','2027 새해 다짐 빙고','#f0605d']];
 $('more').innerHTML=M.map(function(x){return '<a href="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</a>'}).join('');
 })();
 </script>
+<!--b:js--><script src="/blog.js?v=5b17ba20" defer></script><!--/b:js-->
 </body>
 </html>

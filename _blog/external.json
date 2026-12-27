@@ -1,0 +1,5 @@
+[
+ {"slug": "holiday", "f": "/holiday.html", "title": "2027 공휴일·연휴 총정리", "short": "2027 공휴일·연휴 총정리", "desc": "공휴일 24일과 대체공휴일 7일을 요일까지 한눈에. 추석에 연차 2일이면 9일을 쉬어요.", "cat": "date", "icon": "cal", "color": "#e2513f", "date": "2026-12-27", "updated": "2026-12-27", "rank": 4, "play": "travel.html"},
+ {"slug": "greeting", "f": "/greeting.html", "title": "2027 새해 인사말 모음", "short": "2027 새해 인사말 모음", "desc": "친구, 부모님, 직장 상사, 선생님께 보낼 문구 40개. 누르면 바로 복사돼요.", "cat": "season", "icon": "letter", "color": "#6a4c93", "date": "2026-12-26", "updated": "2026-12-26", "play": "chatroom.html"},
+ {"slug": "sunrise", "f": "/sunrise.html", "title": "2027 새해 첫 해돋이 시간, 지역별 일출 시각", "short": "새해 첫 해돋이 시간", "desc": "독도 7시 26분, 간절곶 7시 31분, 정동진 7시 39분, 서울 7시 47분. 12월 31일 해넘이 시각도 있어요.", "cat": "season", "icon": "sun", "color": "#f08a4b", "date": "2026-12-25", "updated": "2026-12-25", "play": "weather.html"}
+]

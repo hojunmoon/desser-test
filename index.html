@@ -3,380 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>몽글테스트 - 성격 검사, 사주, 1분 심리테스트 모음</title>
-<meta name="claude:search" content="귀여운 1분 심리테스트, 사주 풀이, MBTI 스타일 성격유형 검사, 에니어그램 검사를 모아 둔 사이트의 첫 화면입니다. 위쪽에 넘겨 볼 수 있는 큰 배너가 있고, 카테고리 탭으로 귀여운 테스트, 사주·운세, 성격 검사를 골라 볼 수 있습니다. 분홍 배경의 모바일용 포털 화면으로, 케이테스트 같은 테스트 모음 사이트와 비슷합니다.">
-<meta name="description" content="귀여운 1분 심리테스트부터 사주 풀이, 16가지 성격유형 검사, 에니어그램까지. 무료 성향 테스트 모음, 몽글테스트.">
+<title>몽글테스트 - 요즘 필요한 생활 정보와 심심할 때 1분 테스트</title>
+<meta name="description" content="제야의 종 시간, 2027년 달라지는 제도, 공휴일과 나이표처럼 요즘 많이 찾는 정보를 공식 발표로 확인해 정리해요. 읽다가 심심하면 1분 테스트와 두뇌 게임도 해 보세요.">
 <link rel="canonical" href="https://mongletest.com/">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="몽글테스트">
-<meta property="og:title" content="몽글테스트 - 성격 검사, 사주, 1분 심리테스트 모음">
-<meta property="og:description" content="귀여운 1분 심리테스트부터 사주 풀이, 16가지 성격유형 검사, 에니어그램까지. 무료 성향 테스트 모음, 몽글테스트.">
+<meta property="og:title" content="몽글테스트 - 요즘 필요한 생활 정보와 심심할 때 1분 테스트">
+<meta property="og:description" content="제야의 종 시간, 2027년 달라지는 제도, 공휴일과 나이표처럼 요즘 많이 찾는 정보를 공식 발표로 확인해 정리해요. 읽다가 심심하면 1분 테스트와 두뇌 게임도 해 보세요.">
 <meta property="og:url" content="https://mongletest.com/">
 <meta property="og:image" content="https://mongletest.com/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="몽글테스트 새 글" href="https://mongletest.com/rss.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="/style.css?v=10">
+<link rel="stylesheet" href="/blog.css?v=40f32fc9">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121215" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="몽글테스트">
-<script src="ga.js?v=2" async></script>
-<script src="avatar.js?v=1"></script>
-<script src="profile.js?v=1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"몽글테스트","url":"https://mongletest.com/","inLanguage":"ko"}</script>
+<script>if(/^#(cute|mind|fortune|game)$/.test(location.hash))location.replace('/play.html'+location.hash)</script>
+<script src="/ga.js?v=2" async></script>
 </head>
-<body>
-<style>
-#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--page);transition:opacity .45s,transform .45s}
-#intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
-#intro .in{text-align:center;padding:20px}
-#intro .bl{display:flex;justify-content:center;gap:10px;margin-bottom:18px;height:56px}
-#intro .bl svg{width:64px;height:50px;opacity:0;animation:drop .5s cubic-bezier(.3,1.6,.5,1) forwards}
-#intro h1{font:900 clamp(52px,15vw,92px)/1.1 "Pretendard Variable",Pretendard,sans-serif;margin:0;display:flex;justify-content:center;letter-spacing:.01em}
-#intro h1 span{display:inline-block;opacity:0;transform:translateY(30px) scale(.6);animation:pop .55s cubic-bezier(.3,1.7,.5,1) forwards}
-#intro h1 span.c{color:#ff5c8a}
-#intro p{color:var(--mute);margin:12px 0 0;opacity:0;animation:fade .6s forwards}
-#intro button{margin-top:34px;min-height:58px;padding:0 46px;border-radius:99px;background:var(--ink);color:var(--page);font:700 19px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.12em;opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-#intro button.on{opacity:1;transform:none;pointer-events:auto;animation:beat 1.6s .5s infinite}
-#intro button:hover{box-shadow:0 14px 34px rgba(255,111,156,.45)}
-#intro .sk{position:absolute;bottom:24px;left:0;right:0;text-align:center}
-#intro .sk a{color:var(--mute);font-size:13px}
-@keyframes pop{to{opacity:1;transform:none}}
-@keyframes drop{0%{opacity:0;transform:translateY(-40px)}100%{opacity:1;transform:none}}
-@keyframes fade{to{opacity:1}}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@media (prefers-reduced-motion:reduce){#intro h1 span,#intro .bl svg,#intro p{animation:none;opacity:1;transform:none}#intro button{transition:none}}
-</style>
-<script>
-{
-let skip=false;try{skip=sessionStorage.getItem('intro')==='1'}catch(e){}
-if(!skip){
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,W='몽글테스트',d=rm?0:.22;
- const f=c=>`<svg viewBox="0 0 180 140"><rect x="25" y="25" width="130" height="95" rx="40" fill="${c}" stroke="#2b1a17" stroke-width="6"/><circle cx="68" cy="68" r="7" fill="#2b1a17"/><circle cx="112" cy="68" r="7" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
- const el=document.createElement('div');el.id='intro';el.setAttribute('role','dialog');el.setAttribute('aria-label','몽글테스트 시작 화면');
- const end=W.length*d+.3;
- el.innerHTML=`<div class="in"><div class="bl">${['#9be7c4','#ffe3ec','#ffd23f'].map((c,i)=>f(c).replace('<svg',`<svg style="animation-delay:${end+.15*i}s"`)).join('')}</div><h1 aria-label="${W}">${[...W].map((ch,i)=>`<span class="${i>=2?'c':''}" style="animation-delay:${i*d}s">${ch}</span>`).join('')}</h1><p style="animation-delay:${end}s">성격 검사 · 사주 · 1분 테스트</p><button id="go" type="button">START</button></div><div class="sk"><a href="#" id="sk">바로 들어가기</a></div>`;
- document.body.prepend(el);document.documentElement.style.overflow='hidden';
- const btn=el.querySelector('#go');setTimeout(()=>{btn.classList.add('on')},(end+.6)*1000*(rm?0:1));
- const enter=e=>{if(e)e.preventDefault();try{sessionStorage.setItem('intro','1')}catch(x){}el.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>el.remove(),rm?0:460)};
- btn.onclick=enter;el.querySelector('#sk').onclick=enter;
-}
-}
-</script>
-<main class="wrap">
-<style>
-.top .tl{font-size:14px;font-weight:600;color:var(--mute);gap:0}
-.hx{display:grid;gap:18px;padding:18px 0 6px}
-.pill{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card));border-radius:99px;padding:5px 12px;margin:0 0 14px}
-.hx h1{font-size:clamp(32px,9vw,54px);line-height:1.12;letter-spacing:-.04em}
-.hx h1 em{font-style:normal;color:var(--brand)}
-.lead{margin:12px 0 0;color:var(--mute);font-size:16px}
-.stats{display:flex;gap:10px;margin-top:20px}
-.stats div{flex:1;background:var(--card);border-radius:16px;padding:12px 10px;text-align:center;box-shadow:var(--sh)}
-.stats b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.stats span{font-size:12px;color:var(--mute)}
-.hx-art{display:none}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
-.sec h2{font-size:22px}
-.sec small{font-size:13px;color:var(--mute);font-weight:600}
-.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dg a{position:relative;overflow:hidden;border-radius:22px;padding:16px;min-height:150px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);transition:transform .15s}
-.dg a:hover{transform:translateY(-3px)}
-.dg .dt{font-size:12px;font-weight:700;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 9px;align-self:flex-start}
-.dg h3{font-size:20px;margin-top:10px}
-.dg p{margin:2px 0 0;font-size:13px;opacity:.9}
-.dg svg{position:absolute;right:-10px;bottom:-14px;width:78px;height:62px;opacity:.95;transform:rotate(-8deg)}
-.cb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cb a{position:relative;overflow:hidden;min-height:176px;padding:18px;border-radius:24px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);transition:transform .15s}
-.cb a:hover{transform:translateY(-3px)}
-.cb a:nth-child(1),.cb a:nth-child(4){grid-column:span 2}
-.cb .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.cb .ic{display:flex;gap:6px;flex-wrap:wrap}
-.cb .ic span{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
-.cb .ic svg{width:40px;height:32px}
-.cb small{flex:none;font-size:12px;font-weight:700;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px}
-.cb h2{font-size:clamp(22px,6.4vw,28px);margin:14px 0 4px}
-.cb p{margin:0;font-size:13px;opacity:.9}
-.cb .ar{position:absolute;right:16px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800}
-.cb a:nth-child(2) p,.cb a:nth-child(3) p{display:none}
-.cb a:nth-child(2) .ic span:nth-child(n+3),.cb a:nth-child(3) .ic span:nth-child(n+3){display:none}
-.cb a:nth-child(2) .ic span,.cb a:nth-child(3) .ic span{width:40px;height:40px}
-.dg p{max-width:72%}
-.bn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}
-.bn::-webkit-scrollbar{display:none}
-.bn a{flex:0 0 84%;scroll-snap-align:center;border-radius:24px;min-height:180px;padding:22px 20px;color:#fff;text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:8px;box-shadow:var(--sh)}
-.bn small{display:inline-block;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
-.bn h2{font-size:clamp(22px,6.4vw,28px);margin-bottom:6px}
-.bn p{margin:0;font-size:14px;opacity:.92}
-.bn svg{width:96px;height:76px}
-.bnav{display:flex;justify-content:center;align-items:center;gap:10px}
-.bnav button{min-height:38px;min-width:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:18px}
-.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}.dots i.on{background:var(--ink);width:18px}
-.ch2{display:flex;align-items:center;gap:10px;margin-top:6px}
-.back{text-decoration:none;min-height:42px;padding:0 14px 0 10px;border-radius:99px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:4px}
-.chero{position:relative;overflow:hidden;margin-top:14px;border-radius:28px;padding:28px 22px;color:#fff;box-shadow:var(--sh)}
-.chero::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);right:-60px;top:-80px}
-.chero h2{font-size:clamp(30px,8vw,40px);margin:0 0 6px}
-.chero p{margin:0;opacity:.92}
-.others{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.others a{border-radius:99px;padding:10px 16px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
-.grid{display:grid;gap:10px}
-.grid a{display:grid;grid-template-columns:72px minmax(0,1fr) 20px;gap:14px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:20px;padding:12px;box-shadow:var(--sh);transition:transform .12s}
-.grid a::after{content:"›";color:var(--mute);font-size:22px;font-weight:600}
-.grid a:hover{transform:translateY(-2px)}
-.thumb{height:72px;border-radius:16px;display:grid;place-items:center}
-.thumb svg{width:58px;height:46px}
-.grid h3{font-size:17px;margin-bottom:3px;letter-spacing:-.02em}
-.grid p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
-.badge{display:inline-block;font-size:11px;font-weight:800;background:var(--brand);color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.02em}
-.mc{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:14px;align-items:center;margin-top:14px;background:var(--card);border-radius:22px;padding:12px 14px;color:var(--ink);text-decoration:none;box-shadow:var(--sh)}
-.mc svg{display:block;border-radius:16px}
-.mc b{font-size:17px}.mc p{margin:2px 0 0;font-size:13px;color:var(--mute)}
-.ar2{color:var(--mute);font-size:22px;font-weight:600}
-.instold{display:grid;grid-template-columns:44px minmax(0,1fr) auto 32px;gap:12px;align-items:center;margin-top:16px;background:var(--ink);color:var(--page);border-radius:20px;padding:12px 10px 12px 14px}
-.vc[hidden],.inst[hidden]{display:none}
-.inst img{border-radius:12px;display:block}
-.inst b{font-size:15px}.inst p{margin:1px 0 0;font-size:12px;opacity:.75}
-.inst button{min-height:38px;border-radius:99px;padding:0 16px;background:var(--brand);color:#fff;font-weight:800;font-size:14px}
-.inst .x{background:none;color:var(--page);opacity:.6;font-size:22px;padding:0;min-height:32px}
-.top .tr{display:flex;align-items:center;gap:12px}
-.appb{min-height:34px;padding:0 12px;border-radius:99px;background:var(--ink);color:var(--page);font-weight:800;font-size:13px}
-.appcta{display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:12px;align-items:center;width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--ink);color:var(--page);text-align:left;min-height:64px}
-.appcta img{border-radius:11px;display:block}
-.appcta b{display:block;font-size:16px}.appcta small{font-size:12px;opacity:.72}
-.appcta i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
-.am{position:fixed;inset:0;z-index:60;background:rgba(10,10,16,.5);display:grid;align-items:end;justify-items:center}
-.am[hidden]{display:none}
-.amb{width:100%;max-width:520px;background:var(--card);border-radius:26px 26px 0 0;padding:22px 20px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.amh{display:grid;grid-template-columns:52px minmax(0,1fr) 36px;gap:12px;align-items:center}
-.amh img{border-radius:14px;display:block}.amh h2{font-size:20px}.amh p{margin:2px 0 0;font-size:13px;color:var(--mute)}
-.amx{min-height:36px;background:var(--soft);color:var(--ink);border-radius:50%;font-size:20px;padding:0}
-.amt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:18px 0 6px}
-.amt button{min-height:38px;border-radius:9px;background:none;color:var(--mute);font-weight:700;font-size:13px}
-.amt button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.ams{list-style:none;counter-reset:s;padding:0;margin:14px 0 0;display:grid;gap:10px}
-.ams li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.5}
-.ams li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
-.ams kbd{font:inherit;font-weight:800;background:var(--soft);border-radius:6px;padding:1px 7px}
-.amgo{width:100%;margin-top:18px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;min-height:54px}
-@media (min-width:760px){.am{align-items:center}.amb{border-radius:26px}}
-.ft{display:grid;gap:6px;justify-items:center}
-.ft b{color:var(--ink);font-size:15px}
-@media (min-width:760px){
- .wrap{max-width:1120px;padding:0 28px 32px}
- .top{margin:0 -28px 8px;padding:0 28px}
- .hx{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:40px;padding:34px 0 10px}
- .stats{max-width:460px}
- .hx-art{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px;background:var(--card);border-radius:32px;box-shadow:var(--sh)}
- .hx-art span{aspect-ratio:1;border-radius:22px;display:grid;place-items:center}
- .hx-art span svg{width:78%;height:78%}
- .hx-art span:nth-child(odd){transform:rotate(-4deg)}.hx-art span:nth-child(even){transform:rotate(3deg)}
- .sec{margin:44px 0 16px}.sec h2{font-size:26px}
- .dg{gap:16px}.dg a{min-height:170px;padding:22px}.dg h3{font-size:24px}.dg svg{width:120px;height:96px}
- .cb{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
- .cb a{min-height:200px;padding:24px}
- .cb a:nth-child(1){grid-column:1;grid-row:1/3}
- .cb a:nth-child(2){grid-column:2}.cb a:nth-child(3){grid-column:3}
- .cb a:nth-child(4){grid-column:2/4}
- .cb a:nth-child(1) h2{font-size:36px}.cb a:nth-child(1) .ic span{width:64px;height:64px}.cb a:nth-child(1) .ic svg{width:54px;height:44px}
- .cb a:nth-child(2) p,.cb a:nth-child(3) p{display:block}
- .cb a:nth-child(2) .ic span:nth-child(n+3),.cb a:nth-child(3) .ic span:nth-child(n+3){display:grid}
- .cb a:nth-child(2) .ic span,.cb a:nth-child(3) .ic span{width:46px;height:46px}
- .dg p{max-width:none}
- .bn{margin:0;padding:4px 0 16px}
- .bn a{flex:0 0 calc(50% - 6px);min-height:200px;padding:26px 28px;grid-template-columns:minmax(0,1fr) 130px}
- .bn svg{width:130px;height:104px}
- .bnav{justify-content:flex-end}
- .grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
- .grid a{padding:14px}
- .chero{padding:40px}
- main>.info{padding:34px 38px;columns:2;column-gap:44px}
- main>.info h2{column-span:all}
- main>.info h3{break-after:avoid}
-}
-@media (min-width:1100px){.bn a{flex-basis:calc(33.333% - 8px)}}
-</style>
-<nav class="top"><a href="index.html">몽글테스트</a><span class="tr"><button type="button" class="appb" data-app>앱 설치</button><a class="tl" href="card.html" id="myc">내 카드</a></span></nav>
-<div id="home">
-<section class="hx">
- <div><p class="pill">무료 · 로그인 없이 · 1분부터</p><h1>오늘, 나를 알아보는<br><em>가장 가벼운 방법</em></h1><p class="lead">귀여운 1분 테스트부터 성격 검사, 사주, 매일 바뀌는 두뇌 게임까지 한곳에 모았어요.</p>
- <div class="stats"><div><b id="nT">—</b><span>콘텐츠</span></div><div><b>매일 0시</b><span>새 문제</span></div><div><b>0원</b><span>전부 무료</span></div></div>
- <p class="vc" id="vc" hidden><i aria-hidden="true"></i><span>오늘 <b data-t>0</b>명 방문 · 누적 <b data-a>0</b>번 이용</span></p>
- <button type="button" class="appcta" data-app><img src="icons/icon-192.png" alt="" width="40" height="40"><span><b>몽글테스트 앱 받기</b><small>무료 · 10초면 홈 화면에 설치</small></span><i aria-hidden="true">↓</i></button></div>
- <div class="hx-art" id="art" aria-hidden="true"></div>
-</section>
-
-<div class="sec"><h2>오늘의 대결</h2><small id="today"></small></div>
-<div class="dg">
- <a href="word.html" style="background:#5b3fd6"><span class="dt">매일 랭킹</span><div><h3>오늘의 단어</h3><p>유사도로 비밀 단어 맞히기</p></div><span id="dgw"></span></a>
- <a href="sudoku.html" style="background:#1f8a8a"><span class="dt">매일 랭킹</span><div><h3>스도쿠 대결</h3><p>모두 같은 문제, 누가 빠를까</p></div><span id="dgs"></span></a>
+<body class="blog">
+<header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="글 주제"><a href="/post/#life">생활 정보</a><a href="/post/#season">시즌·행사</a><a href="/post/#date">달력·나이</a></nav><a class="b-go" href="/play.html">심심할 때</a></div></header>
+<main class="b-wrap">
+<h1 class="b-tag">필요한 건 짧게 확인하고,<br>심심하면 한 판 하고 가세요</h1>
+<ul class="b-up" aria-label="다가오는 날"><li data-d="2026-12-31"><a href="/post/bell-2026.html"><b></b><span>제야의 종 타종</span><small>12월 31일 목</small></a></li><li data-d="2027-01-01"><a href="/sunrise.html"><b></b><span>새해 첫 해돋이</span><small>1월 1일 금</small></a></li><li data-d="2027-01-15"><a href="/post/year-end-tax-2026.html"><b></b><span>연말정산 간소화 열림</span><small>1월 15일 금</small></a></li><li data-d="2027-02-06"><a href="/holiday.html"><b></b><span>설 연휴 시작</span><small>2월 6일 토</small></a></li><li data-d="2027-02-27"><a href="/holiday.html"><b></b><span>3·1절 연휴 시작</span><small>2월 27일 토</small></a></li><li data-d="2027-05-01"><a href="/holiday.html"><b></b><span>노동절 연휴 시작</span><small>5월 1일 토</small></a></li><li data-d="2027-06-10"><a href="/post/2027-changes.html"><b></b><span>연차 쪼개 쓰기 시행</span><small>6월 10일 목</small></a></li><li data-d="2027-07-17"><a href="/holiday.html"><b></b><span>제헌절 연휴 시작</span><small>7월 17일 토</small></a></li><li data-d="2027-08-14"><a href="/holiday.html"><b></b><span>광복절 연휴 시작</span><small>8월 14일 토</small></a></li></ul>
+<div class="b-cols">
+<div class="b-m1">
+<a class="b-hero" href="/post/bell-2026.html" style="--c:#1f2f5c"><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="8" y="4" width="84" height="9" rx="3" fill="#c97b4a" stroke="#2b1a17" stroke-width="3"/><path d="M50 13v6" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M50 18c-13 0-18 9-19 22l-3 23c-.5 4 2 6 6 6h32c4 0 6.5-2 6-6l-3-23c-1-13-6-22-19-22z" fill="#f2c14e" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M33 34h34M29 56h42" stroke="#2b1a17" stroke-width="2.5"/><circle cx="50" cy="45" r="5.5" fill="#fff3c9" stroke="#2b1a17" stroke-width="2.5"/><path d="M41 24q-3 3-4 7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/><path d="M19 34q-6 9 0 18M11 29q-9 14 0 28M81 34q6 9 0 18M89 29q9 14 0 28" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span class="k">지금 필요한 글</span><h2>2026 제야의 종 타종행사 시간, 교통통제, 지하철 막차</h2><p>12월 31일 밤 11시 15분 보신각에서 시작해요. 종각역은 밤 11시부터 서지 않고, 종로 일대는 저녁 6시부터 차가 못 다녀요. 지하철과 버스는 새벽 2시까지예요.</p></a>
+<div class="b-hd"><h2>새로 올라온 글</h2><a href="/post/">전체 보기</a></div>
+<div class="b-chips" role="group" aria-label="주제 고르기" hidden><button type="button" data-cat="" aria-pressed="true">전체</button><button type="button" data-cat="life" aria-pressed="false">생활 정보</button><button type="button" data-cat="season" aria-pressed="false">시즌·행사</button><button type="button" data-cat="date" aria-pressed="false">달력·나이</button></div>
+<ul class="b-list"><li data-cat="life"><a class="b-item" href="/post/2027-changes.html"><div><span class="k">생활 정보</span><h3>2027년 달라지는 것: 최저임금, 국민연금, 월세 공제, 아동수당</h3><p>최저임금 10,700원, 국민연금 10%, 프리랜서 원천징수 2.2%, 월세 공제 한도 1,400만 원, 2027년생부터 받는 아동기본수당까지. 무엇이 언제부터 바뀌는지 표로 정리했어요.</p><time datetime="2026-12-27">2026년 12월 27일</time></div><span class="b-th" style="--c:#3b6fd8"><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="20" y="12" width="52" height="60" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M20 20a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v10H20z" fill="#ff5c8a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M33 6v12M59 6v12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M30 42h22M30 52h30M30 62h16" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="58" r="15" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><path d="M74 66V51M67.5 56.5L74 50l6.5 6.5" stroke="#2b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></a></li><li data-cat="date"><a class="b-item" href="/post/2027-age.html"><div><span class="k">달력·나이</span><h3>2027년 나이 계산기와 나이표: 만 나이, 띠, 출생연도별</h3><p>생년월일을 고르면 만 나이와 세는나이, 띠가 바로 나와요. 2027년부터 술과 담배를 살 수 있는 출생연도, 초등학교 입학, 건강검진 대상인지도 함께 확인하세요.</p><time datetime="2026-12-27">2026년 12월 27일</time></div><span class="b-th" style="--c:#7a4fc4"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M36 12v14M50 12v14M64 12v14" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M36 14v12M50 14v12M64 14v12" stroke="#2b1a17" stroke-width="2"/><path d="M36 3q5 5 0 9q-5-4 0-9zM50 3q5 5 0 9q-5-4 0-9zM64 3q5 5 0 9q-5-4 0-9z" fill="#ffd23f" stroke="#2b1a17" stroke-width="2" stroke-linejoin="round"/><path d="M22 34a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v16H22z" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M22 38q7 9 14 0q7 9 14 0q7 9 14 0q7 9 14 0V34a8 8 0 0 0-8-8H30a8 8 0 0 0-8 8z" fill="#fff6e8" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M12 50h76v14a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#9be3c4" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="59" r="2.5" fill="#2b1a17"/><circle cx="58" cy="59" r="2.5" fill="#2b1a17"/><path d="M46 63q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span></a></li><li data-cat="life"><a class="b-item" href="/post/year-end-tax-2026.html"><div><span class="k">생활 정보</span><h3>2026년 연말정산: 12월 31일까지 할 일과 1월 간소화 일정</h3><p>간소화 서비스는 1월 15일에 열려요. 그 전에 12월 31일까지 챙기면 돌려받는 것과, 초등 저학년 학원비처럼 이번부터 달라진 공제를 국세청 안내로 정리했어요.</p><time datetime="2026-12-27">2026년 12월 27일</time></div><span class="b-th" style="--c:#2f8a6b"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M22 6h44v62l-7.3-6-7.3 6-7.4-6-7.3 6-7.3-6-7.4 6z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M31 20h26M31 30h26M31 40h14" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="52" r="17" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><path d="M62 46l4 13 4-11 4 11 4-13M60 52h20" stroke="#2b1a17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></a></li></ul>
 </div>
-<a class="mc" href="card.html"><span id="mcav"></span><div><b id="mct">내 몽글 카드 만들기</b><p id="mcp">캐릭터를 꾸미면 랭킹에 함께 올라가요</p></div><span class="ar2">›</span></a>
-<div class="sec"><h2>카테고리</h2><small>눌러서 들어가 보세요</small></div>
-<div class="cb" id="cb"></div>
-<div class="sec"><h2>지금 많이 하는 것</h2></div>
-<div class="bn" id="bn"></div>
-<div class="bnav"><button id="bp" aria-label="이전 배너">‹</button><div class="dots" id="dots"></div><button id="bx" aria-label="다음 배너">›</button></div>
+<aside class="b-side" aria-label="심심할 때">
+<aside class="pw" data-f="wintersport.html" style="--c:#3069c9" aria-label="심심할 때 하는 1분 테스트"><span class="k">심심할 때, 1분 테스트</span><strong class="t">나랑 닮은 겨울 스포츠는?</strong><p class="q">친구들과 스키장 당일치기가 잡혔다면?</p><ul><li><a href="/wintersport.html?a=0" rel="nofollow">지난번보다 한 단계 높은 코스를 이번 목표로 정한다</a></li><li><a href="/wintersport.html?a=1" rel="nofollow">출발 시간부터 점심 먹을 곳까지 다 같이 동선을 짠다</a></li><li><a href="/wintersport.html?a=2" rel="nofollow">장비보다 눈밭에서 뒹굴며 사진 찍을 생각에 신난다</a></li><li><a href="/wintersport.html?a=3" rel="nofollow">산장 카페 창가에서 마실 따뜻한 코코아가 제일 기대된다</a></li></ul><div class="f"><span>고르면 2번 질문으로 이어져요</span><button type="button" data-shuffle hidden>다른 테스트</button></div></aside>
+<ul class="b-mini"><li><a href="/word.html"><span class="ic" style="--c:#5b3fd6"><svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" text-anchor="middle"><rect x="10" y="20" width="24" height="30" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="20" width="24" height="30" rx="6" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><rect x="66" y="20" width="24" height="30" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><text x="22" y="42" font-size="17" fill="#2b1a17">몽</text><text x="50" y="42" font-size="17" fill="#2b1a17">?</text><text x="78" y="42" font-size="17" fill="#2b1a17">글</text><path d="M18 64h64" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M18 64h40" stroke="#5b3fd6" stroke-width="5" stroke-linecap="round"/></svg></span><span><b>오늘의 단어</b><small>유사도 힌트로 비밀 단어 맞히기</small></span><i aria-hidden="true">›</i></a></li><li><a href="/sudoku.html"><span class="ic" style="--c:#1f8a8a"><svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><rect x="20" y="4" width="60" height="72" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M40 4v72M60 4v72M20 28h60M20 52h60" stroke="#2b1a17" stroke-width="2"/><text x="30" y="21" fill="#2b1a17">5</text><text x="70" y="45" fill="#2b1a17">3</text><text x="50" y="69" fill="#1f8a8a">9</text><text x="50" y="21" fill="#1f8a8a">7</text><text x="30" y="69" fill="#2b1a17">1</text></svg></span><span><b>오늘의 스도쿠 대결</b><small>모두 같은 문제, 누가 빠를까</small></span><i aria-hidden="true">›</i></a></li><li><a href="/card.html"><span class="ic" id="mcav" style="--c:var(--soft)"></span><span><b id="mct">내 몽글 카드</b><small id="mcp">해 본 결과를 모으고 캐릭터를 꾸며요</small></span><i aria-hidden="true">›</i></a></li><li><button type="button" data-app><span class="ic"><img src="/icons/icon-192.png" alt="" width="48" height="48"></span><span><b>앱처럼 설치하기</b><small>무료, 홈 화면에서 바로 열려요</small></span><i aria-hidden="true">›</i></button></li></ul>
+</aside>
+<div class="b-m2">
+<ul class="b-list"><li data-cat="date"><a class="b-item" href="/holiday.html"><div><span class="k">달력·나이</span><h3>2027 공휴일·연휴 총정리</h3><p>공휴일 24일과 대체공휴일 7일을 요일까지 한눈에. 추석에 연차 2일이면 9일을 쉬어요.</p><time datetime="2026-12-27">2026년 12월 27일</time></div><span class="b-th" style="--c:#e2513f"><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="16" y="12" width="68" height="60" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M16 20a8 8 0 0 1 8-8h52a8 8 0 0 1 8 8v9H16z" fill="#2b2f3a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M34 6v12M66 6v12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><g fill="#d9dbe3"><rect x="24" y="36" width="9" height="8" rx="2"/><rect x="38" y="36" width="9" height="8" rx="2"/><rect x="24" y="50" width="9" height="8" rx="2"/></g><g fill="#ff5a4d"><rect x="52" y="36" width="9" height="8" rx="2"/><rect x="66" y="36" width="9" height="8" rx="2"/><rect x="38" y="50" width="9" height="8" rx="2"/><rect x="52" y="50" width="9" height="8" rx="2"/><rect x="66" y="50" width="9" height="8" rx="2"/></g><path d="M26 65h22" stroke="#d9dbe3" stroke-width="4" stroke-linecap="round"/></svg></span></a></li><li data-cat="season"><a class="b-item" href="/greeting.html"><div><span class="k">시즌·행사</span><h3>2027 새해 인사말 모음</h3><p>친구, 부모님, 직장 상사, 선생님께 보낼 문구 40개. 누르면 바로 복사돼요.</p><time datetime="2026-12-26">2026년 12월 26일</time></div><span class="b-th" style="--c:#6a4c93"><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="12" y="18" width="76" height="52" rx="8" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><path d="M14 23l36 27 36-27" fill="none" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 40c-16-11-15-26-5-27 3 0 5 2 5 4 0-2 2-4 5-4 10 1 11 16-5 27z" fill="#ff5c8a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/></svg></span></a></li><li data-cat="season"><a class="b-item" href="/sunrise.html"><div><span class="k">시즌·행사</span><h3>2027 새해 첫 해돋이 시간, 지역별 일출 시각</h3><p>독도 7시 26분, 간절곶 7시 31분, 정동진 7시 39분, 서울 7시 47분. 12월 31일 해넘이 시각도 있어요.</p><time datetime="2026-12-25">2026년 12월 25일</time></div><span class="b-th" style="--c:#f08a4b"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 7v9M21 18l6 7M79 18l-6 7M8 44h9M83 44h9" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M23 62a27 27 0 0 1 54 0z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="49" r="2.5" fill="#2b1a17"/><circle cx="59" cy="49" r="2.5" fill="#2b1a17"/><path d="M45 54q5 4 10 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="10" y="61" width="80" height="13" rx="6.5" fill="#8fd0ff" stroke="#2b1a17" stroke-width="3"/></svg></span></a></li></ul>
+<p class="b-none" hidden>이 주제의 글은 곧 올라와요.</p>
+<div class="b-hd"><h2>심심할 때 하는 것</h2><a href="/play.html">29개 모두 보기</a></div>
+<ul class="b-tiles"><li data-min="1" data-f="animal.html"><a href="/animal.html"><span class="pic" style="--c:#3d9bff"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M22 30 L26 6 L42 20 Q50 18 58 20 L74 6 L78 30 Q84 66 50 72 Q16 66 22 30Z" fill="#f5c26b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="42" r="4" fill="#2b1a17"/><circle cx="62" cy="42" r="4" fill="#2b1a17"/><path d="M46 52 L50 55 L54 52 M50 55 Q46 61 42 58 M50 55 Q54 61 58 58" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 48h18M12 56h16M72 48h18M72 56h16" stroke="#2b1a17" stroke-width="2" stroke-linecap="round"/></svg></span><b>나랑 닮은 동물은?</b><small>1분</small></a></li><li data-min="1" data-f="love.html"><a href="/love.html"><span class="pic" style="--c:#ff5a5f"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 72 C14 50 14 14 34 12 C44 11 49 19 50 23 C51 19 56 11 66 12 C86 14 86 50 50 72Z" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M32 26 Q30 34 36 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd23f"/></svg></span><b>연애할 때 나는 어떤 유형?</b><small>1분</small></a></li><li data-min="5" data-f="mbti-quick.html"><a href="/mbti-quick.html"><span class="pic" style="--c:#7b6cf0"><svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="14" y="4" width="34" height="34" rx="8" fill="#ffc857"/><rect x="52" y="4" width="34" height="34" rx="8" fill="#fff"/><rect x="14" y="42" width="34" height="34" rx="8" fill="#fff"/><rect x="52" y="42" width="34" height="34" rx="8" fill="#ff8fb1"/><text x="31" y="29" fill="#2b1a17">E</text><text x="69" y="29" fill="#2b1a17">N</text><text x="31" y="67" fill="#2b1a17">F</text><text x="69" y="67" fill="#2b1a17">P</text></svg></span><b>성격유형 약식 검사</b><small>5분쯤</small></a></li><li data-min="1" data-f="newyear.html"><a href="/newyear.html"><span class="pic" style="--c:#a4161a"><svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="52" cy="46" rx="30" ry="22" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="34" cy="34" r="9" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="28" r="10" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="68" cy="32" r="9" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="26" cy="50" rx="11" ry="12" fill="#3b2a22" stroke="#2b1a17" stroke-width="3"/><circle cx="23" cy="48" r="2" fill="#fff"/><path d="M40 66v8M64 66v8" stroke="#2b1a17" stroke-width="4" stroke-linecap="round"/><text x="78" y="20" font-family="Noto Serif KR,serif" font-weight="900" font-size="16" fill="#d4a24c">未</text></svg></span><b>2027 정미년 신년운세</b><small>1분</small></a></li></ul>
 </div>
-<div id="catv" hidden></div>
-<div class="am" id="am" hidden role="dialog" aria-modal="true" aria-labelledby="amt"><div class="amb">
- <div class="amh"><img src="icons/icon-192.png" alt="" width="52" height="52"><div><h2 id="amt">몽글테스트 앱 설치</h2><p>앱스토어 없이 바로 홈 화면에 깔려요</p></div><button type="button" class="amx" id="amx" aria-label="닫기">×</button></div>
- <div class="amt" id="amtabs"><button type="button" data-p="and">갤럭시·안드로이드</button><button type="button" data-p="ios">아이폰</button><button type="button" data-p="pc">PC</button></div>
- <ol class="ams" id="ams"></ol>
- <button type="button" class="amgo" id="amgo" hidden>지금 설치하기</button>
-</div></div>
-<div class="ad">광고 자리</div>
-<section class="info">
- <h2>몽글테스트는요</h2>
- <p>짧은 질문 몇 개로 나를 재미있게 알아보는 테스트 모음이에요. 1분이면 끝나는 귀여운 테스트부터 16가지 성격유형 검사, 에니어그램, 사주 풀이까지 회원가입 없이 무료로 할 수 있어요.</p>
- <p>모든 결과는 재미와 자기 이해를 위한 것이며, 전문적인 심리 검사나 진단을 대신하지 않아요. 새로운 테스트는 계속 추가되고 있어요.</p>
- <h3>이렇게 즐겨 보세요</h3>
- <p>친구, 연인, 가족과 같은 테스트를 하고 결과 링크를 나눠 보세요. 서로의 결과를 나란히 놓고 보면 대화거리가 생겨요.</p>
+</div>
+<div class="ad"></div>
+<section class="b-about"><h2>몽글테스트는요</h2>
+<p>요즘 많이 찾는 생활 정보를 짧게 정리해요. 날짜, 금액, 제도처럼 틀리면 곤란한 내용은 정부와 기관의 발표를 확인하고, 글 끝에 출처와 확인한 날짜를 적어 둬요. 틀린 곳을 발견하면 <a href="/contact.html">쪽지</a>로 알려 주세요. 확인해서 고칠게요.</p>
+<p>읽다가 심심하면 1분 테스트와 두뇌 게임을 해 보세요. 회원가입 없이 모두 무료예요. 테스트 결과는 재미로 보는 것이고 심리학적 진단이 아니에요.</p>
+<p class="vc" id="vc" hidden style="justify-content:flex-start"><i aria-hidden="true"></i><span>오늘 <b data-t>0</b>명 방문 · 누적 <b data-a>0</b>번 이용</span></p>
 </section>
-<div class="ad">광고 자리</div>
 </main>
-<footer class="ft"><b>몽글테스트</b><span>성격 검사 · 사주 · 1분 테스트 · 두뇌 게임</span><span><a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></span></footer>
-<script>
-{
-const C=[
- {id:'cute',n:'귀여운 1분 테스트',d:'가볍게 하고 친구랑 비교해 보세요'},
- {id:'mind',n:'성격 검사',d:'조금 더 진지하게 나를 알아보는 검사'},
- {id:'fortune',n:'사주·운세',d:'태어난 날로 보는 전통 풀이'},
- {id:'game',n:'두뇌 게임',d:'매일 같은 문제로 겨루는 랭킹전'}
-];
-const L=[
- {f:'tree.html',i:'tree',n:'크리스마스 메모 트리',d:'트리를 꾸미고 친구들에게 메모 받기 · 25일에 열려요',c:'#1d2a4d',k:'#3fa46a',nw:1},
- {f:'recap.html',i:'recap',n:'2026 나의 한 해 결산 카드',d:'질문 8개로 만드는 올해의 키워드 카드 · 스토리용 이미지',c:'#2d3a8c',k:'#ffd23f',nw:1},
- {f:'dessert.html',i:'mac',n:'나랑 닮은 디저트는?',d:'마카롱? 붕어빵? 나와 닮은 디저트 찾기',c:'#ff6f9c',k:'#9be7c4'},
- {f:'animal.html',i:'cat',n:'나랑 닮은 동물은?',d:'여우, 강아지, 고양이 중 나는?',c:'#3d9bff',k:'#f5c26b'},
- {f:'love.html',i:'heart',n:'연애할 때 나는 어떤 유형?',d:'직진형부터 츤데레형까지 연애 스타일 테스트',c:'#ff5a5f',k:'#ffb3c7'},
- {f:'travel.html',i:'bag',n:'나에게 어울리는 여행지는?',d:'제주, 도쿄, 파리… 나와 맞는 여행지',c:'#14a6b8',k:'#ffc145'},
- {f:'namefit.html',i:'hearts',n:'이름 궁합',d:'공책에 적던 그 계산법, 획수로 보는 궁합',c:'#ff7aa2',k:'#ffb3c7',nw:1},
- {f:'mbti-quick.html',i:'tiles',n:'성격유형 약식 검사',d:'28문항 · 5분 · 16가지 유형 중 나는?',c:'#7b6cf0',k:'#ffc857',cat:'mind',nw:1},
- {f:'mbti.html',i:'clip',n:'성격유형 정밀 검사',d:'80문항 · 약 20분 · 일, 연애, 스트레스까지 자세히',c:'#3f51b5',k:'#9b8ee0',cat:'mind',nw:1},
- {f:'enneagram.html',i:'ennea',n:'에니어그램 검사',d:'45문항 · 약 7분 · 나를 움직이는 마음 찾기',c:'#2a9d8f',k:'#a8dadc',cat:'mind',nw:1},
- {f:'newyear.html',i:'sheep',n:'2027 정미년 신년운세',d:'띠별 운세와 생년월일로 보는 나의 2027년',c:'#a4161a',k:'#d4a24c',cat:'fortune',nw:1},
- {f:'saju.html',i:'seal',n:'내 사주 풀어보기',d:'십신·대운·신살까지 보는 상세 사주',c:'#1c1714',k:'#f2c14e',cat:'fortune',nw:1},
- {f:'word.html',i:'abc',n:'오늘의 단어',d:'유사도 힌트로 비밀 단어 맞히기 · 매일 랭킹',c:'#5b3fd6',k:'#fff',cat:'game',nw:1},
- {f:'sudoku.html',i:'grid',n:'오늘의 스도쿠 대결',d:'쉬움 · 중간 · 어려움 · 매일 랭킹',c:'#1f8a8a',k:'#fff',cat:'game',nw:1},
- {f:'ornament.html',i:'orn',n:'나랑 닮은 트리 장식은?',d:'꼭대기 별? 진저브레드 쿠키? 나와 닮은 장식 찾기',c:'#2f9e5b',k:'#ffd23f',nw:1},
- {f:'chatroom.html',i:'chat',n:'단톡방 속 나는 어떤 캐릭터?',d:'공지 정리왕? 새벽 감성러? 단톡방 속 내 모습 찾기',c:'#ff8a4c',k:'#ffd23f',nw:1},
- {f:'winteritem.html',i:'mitt',n:'나랑 닮은 겨울 아이템은?',d:'핫팩? 수면양말? 나와 닮은 겨울템 찾기',c:'#b5714a',k:'#9be3c4',nw:1},
- {f:'stationery.html',i:'pencil',n:'나랑 닮은 문방구 아이템은?',d:'포스트잇? 몽당연필? 새해 다이어리 전에 해 보는 문구 테스트',c:'#c2577a',k:'#ffe066',nw:1},
-{f:'bunsik.html',i:'bowl',n:'나랑 닮은 분식 메뉴는?',d:'떡볶이? 순대? 어묵? 나와 닮은 분식 찾기',c:'#e8573a',k:'#ffd84d',nw:1},
- {f:'weather.html',i:'wthr',n:'나랑 닮은 날씨는?',d:'맑은 햇살? 첫눈? 노을? 나와 닮은 날씨 찾기',c:'#4f7cac',k:'#ffd84d',nw:1},
- {f:'fruit.html',i:'gyul',n:'나랑 닮은 과일은?',d:'귤? 딸기? 키위? 나와 닮은 과일 찾기',c:'#ef8a17',k:'#9ccc4a'},
- {f:'winterdrink.html',i:'mug',n:'나랑 닮은 겨울 음료는?',d:'유자차? 핫초코? 생강차? 나와 닮은 따뜻한 한 잔 찾기',c:'#8d5b9c',k:'#ffd23f',nw:1},
- {f:'instrument.html',i:'tamb',n:'나랑 닮은 악기는?',d:'피아노? 탬버린? 첼로? 나와 닮은 악기 찾기',c:'#2a8c82',k:'#ffd84d',nw:1},
- {f:'planet.html',i:'planet',n:'나랑 닮은 행성은?',d:'수성? 토성? 천왕성? 나와 닮은 행성 찾기',c:'#4b3fa0',k:'#f5dc8f',nw:1},
- {f:'nori.html',i:'kite',n:'나랑 닮은 전통 놀이는?',d:'윷놀이? 연날리기? 널뛰기? 나와 닮은 새해 놀이 찾기',c:'#5b8c2a',k:'#f2c14e',nw:1},
- {f:'bingo.html',n:'2027 새해 다짐 빙고',d:'다짐 9개로 만드는 빙고판 · 이룬 칸에 도장 찍기',c:'#f0605d',k:'#ffd23f',nw:1},
- {f:'tteok.html',i:'tteok',n:'나랑 닮은 떡은?',d:'인절미? 꿀떡? 가래떡? 떡국 먹기 전에 나와 닮은 떡 찾기',c:'#9c4a4a',k:'#f2cf7a',nw:1},
- {f:'sunrise.html',i:'sun',n:'2027 새해 첫 해돋이 시간',d:'독도 7:26, 정동진 7:39, 서울 7:47 · 지역별 일출과 마지막 해넘이',c:'#f08a4b',k:'#ffd23f',nw:1},
- {f:'winterflower.html',i:'flower',n:'나랑 닮은 겨울 꽃은?',d:'동백꽃? 매화? 복수초? 추위 속에 피는 나와 닮은 꽃 찾기',c:'#d64c63',k:'#ffe680',nw:1},
- {f:'greeting.html',n:'2027 새해 인사말 모음',d:'친구·부모님·직장·선생님께 · 누르면 복사되는 새해 문구 40개',c:'#6a4c93',k:'#ffd23f',nw:1},
- {f:'wintersport.html',i:'ski',n:'나랑 닮은 겨울 스포츠는?',d:'스키? 컬링? 빙어낚시? 나와 닮은 겨울 종목 찾기',c:'#3069c9',k:'#ffd166',nw:1},
- {f:'holiday.html',n:'2027 공휴일·연휴 총정리',d:'대체공휴일 7일 · 3일 이상 연휴 10번 · 연차 2일로 추석 9일 쉬기',c:'#e2513f',k:'#ffd166',nw:1}
-];
-const BN=[
- {f:'tree.html',i:'tree',t:'크리스마스 한정',n:'내 트리에 메모를 달아 줘!',d:'친구들이 단 메모는 12월 25일에 열려요',c:'#1d2a4d',k:'#3fa46a'},
- {f:'newyear.html',i:'sheep',t:'2027 신년운세',n:'붉은 양의 해, 나의 2027년',d:'띠별 운세 · 생년월일 풀이',c:'#a4161a',k:'#d4a24c'},
- {f:'saju.html',i:'seal',t:'NEW',n:'내 사주 풀어보기',d:'십신 · 대운 · 신살까지 상세 풀이',c:'#1c1714',k:'#f2c14e'},
- {f:'wintersport.html',i:'ski',t:'NEW',n:'나랑 닮은 겨울 스포츠는?',d:'스키, 스노보드, 컬링… 나와 닮은 겨울 종목 찾기',c:'#3069c9',k:'#ffd166'},
- {f:'recap.html',i:'recap',t:'연말 한정',n:'2026 나의 한 해 결산 카드',d:'올해의 키워드 · 올해의 순간 · 내년의 나',c:'#2d3a8c',k:'#ffd23f'},
- {f:'enneagram.html',i:'ennea',t:'NEW',n:'에니어그램 검사',d:'아홉 가지 유형 중 나를 움직이는 마음은?',c:'#2a9d8f',k:'#a8dadc'},
- {f:'sudoku.html',i:'grid',t:'매일 랭킹전',n:'오늘의 스도쿠 대결',d:'모두 같은 문제, 누가 제일 빠를까?',c:'#1f8a8a',k:'#fff'}
-];
-// 날짜에 맞춰 스스로 바뀌는 부분 (한국 시간 0시 기준). 첫 배너: 12/25까지 트리, 12/26~1/1 해돋이, 1/2부터 새해 빙고. 트리 페이지는 12/26부터 목록 맨 뒤로 가요.
-{const on=d=>Date.now()>=Date.parse(d+'T00:00:00+09:00');
- if(on('2026-12-26')){
-  BN[0]=on('2027-01-02')?{f:'bingo.html',t:'새해 다짐',n:'2027 새해 다짐 빙고',d:'다짐 9개로 만드는 빙고판 · 이룬 칸에 도장 찍기',c:'#f0605d',k:'#ffd23f'}
-   :{f:'sunrise.html',i:'sun',t:'새해 첫 해',n:'2027 새해 첫 해돋이 시간',d:'독도 7:26 · 정동진 7:39 · 서울 7:47, 우리 동네는?',c:'#3a3f7a',k:'#ffd23f'};
-  const i=L.findIndex(x=>x.f==='tree.html');
-  if(i>-1){const x=L.splice(i,1)[0];x.d='크리스마스에 열린 친구들의 메모 읽기 · 1월 31일까지 보관해요';L.push(x)}
- }}
-const I={
- ski:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M4 72Q30 52 54 60T96 56V78H4z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M30 8l28 44M44 6l26 42" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M22 66L60 8a5 5 0 0 1 8 5L32 70z" fill="#ff8a65" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M40 70L72 10a5 5 0 0 1 8 4L50 72z" fill="#ffd166" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="8" r="4" fill="#7bd389" stroke="#2b1a17" stroke-width="2.5"/><circle cx="44" cy="6" r="4" fill="#7bd389" stroke="#2b1a17" stroke-width="2.5"/></svg>`,
- flower:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 50 Q48 66 52 76" stroke="#2b1a17" stroke-width="3" fill="none"/><ellipse cx="64" cy="66" rx="10" ry="5" transform="rotate(-25 64 66)" fill="#3fa34d" stroke="#2b1a17" stroke-width="3"/><g fill="#f2788a" stroke="#2b1a17" stroke-width="3"><circle cx="50" cy="16" r="13"/><circle cx="70" cy="31" r="13"/><circle cx="62" cy="53" r="13"/><circle cx="38" cy="53" r="13"/><circle cx="30" cy="31" r="13"/></g><circle cx="50" cy="36" r="14" fill="#ffe680" stroke="#2b1a17" stroke-width="3"/><circle cx="45" cy="34" r="2.2" fill="#2b1a17"/><circle cx="55" cy="34" r="2.2" fill="#2b1a17"/><path d="M46 40 Q50 44 54 40" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
- sun:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 7v9M21 18l6 7M79 18l-6 7M8 44h9M83 44h9" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M23 62a27 27 0 0 1 54 0z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="49" r="2.5" fill="#2b1a17"/><circle cx="59" cy="49" r="2.5" fill="#2b1a17"/><path d="M45 54q5 4 10 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="10" y="61" width="80" height="13" rx="6.5" fill="#8fd0ff" stroke="#2b1a17" stroke-width="3"/></svg>`,
- tteok:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="64" rx="44" ry="12" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="10" y="26" width="38" height="34" rx="10" fill="#f2cf7a" stroke="#2b1a17" stroke-width="3"/><circle cx="68" cy="42" r="19" fill="#ffb3c8" stroke="#2b1a17" stroke-width="3"/><circle cx="22" cy="41" r="2.5" fill="#2b1a17"/><circle cx="36" cy="41" r="2.5" fill="#2b1a17"/><path d="M25 47q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="61" cy="40" r="2.5" fill="#2b1a17"/><circle cx="75" cy="40" r="2.5" fill="#2b1a17"/><path d="M64 46q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60 26q8-5 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
- kite:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 58q-8 10-26 18" stroke="#2b1a17" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="6" width="44" height="52" rx="3" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="29.5" y="7.5" width="41" height="9" fill="#e63946"/><path d="M28 17h44" stroke="#2b1a17" stroke-width="3"/><path d="M30 8l40 48M70 8L30 56" stroke="#2b1a17" stroke-width="2"/><circle cx="50" cy="35" r="9" fill="#5b8c2a" stroke="#2b1a17" stroke-width="3"/></svg>`,
- planet:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/><circle cx="86" cy="66" r="3" fill="#fff"/><g transform="rotate(-18 50 42)"><path d="M8 42a42 12 0 0 1 84 0" fill="none" stroke="#2b1a17" stroke-width="3"/></g><circle cx="50" cy="42" r="24" fill="#f5dc8f" stroke="#2b1a17" stroke-width="3"/><path d="M30 34q20 6 40 0M28 46q22 6 44 0" stroke="#d9a94a" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-18 50 42)"><path d="M8 42a42 12 0 0 0 84 0" fill="none" stroke="#9fe3e6" stroke-width="7"/><path d="M8 42a42 12 0 0 0 84 0" fill="none" stroke="#2b1a17" stroke-width="3"/></g></svg>`,
- tamb:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="30" fill="#ffd84d" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="40" r="21" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><rect x="14" y="33" width="10" height="14" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><rect x="76" y="33" width="10" height="14" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><rect x="43" y="4" width="14" height="10" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><rect x="43" y="66" width="14" height="10" rx="3" fill="#e0e4ea" stroke="#2b1a17" stroke-width="3"/><path d="M44 36q6 8 12 0" stroke="#2b1a17" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="43" cy="30" r="2.5" fill="#2b1a17"/><circle cx="57" cy="30" r="2.5" fill="#2b1a17"/><path d="M8 14l4 4M90 12l-4 5M92 66l-5-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
- mug:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M40 20q-6-6 0-12M52 20q-6-6 0-12M64 20q-6-6 0-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M72 36h4a10 10 0 0 1 0 20h-6" fill="none" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M28 26h46v30a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><ellipse cx="51" cy="26" rx="23" ry="4" fill="#a0694a" stroke="#2b1a17" stroke-width="3"/><circle cx="44" cy="44" r="2.5" fill="#2b1a17"/><circle cx="58" cy="44" r="2.5" fill="#2b1a17"/><path d="M47 50q4 4 8 0" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="38" cy="50" r="3" fill="#ff9ab8" opacity=".7"/><circle cx="64" cy="50" r="3" fill="#ff9ab8" opacity=".7"/></svg>`,
- gyul:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="46" r="28" fill="#ffa22b" stroke="#2b1a17" stroke-width="3"/><path d="M50 18v-8" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M50 12q14-10 26 0q-12 12-26 0z" fill="#6cbf3c" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="20" r="3" fill="#2b1a17"/><ellipse cx="38" cy="36" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 38 36)"/><circle cx="62" cy="56" r="1.6" fill="#c46a0a"/><circle cx="68" cy="48" r="1.6" fill="#c46a0a"/><circle cx="58" cy="64" r="1.6" fill="#c46a0a"/></svg>`,
- wthr:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M40 4v8M16 14l6 6M64 14l-6 6M8 36h8" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="38" r="16" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><path d="M30 72a12 12 0 0 1 0-24a16 16 0 0 1 30-6a14 14 0 0 1 24 10a10 10 0 0 1-2 20z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/></svg>`,
- bowl:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M72 6L56 30" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M12 36A38 34 0 0 0 88 36Z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M24 52h52" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="36" rx="38" ry="10" fill="#e8573a" stroke="#2b1a17" stroke-width="3"/><rect x="24" y="27" width="22" height="9" rx="4.5" fill="#fff3e0" stroke="#2b1a17" stroke-width="3" transform="rotate(-12 35 31)"/><rect x="48" y="29" width="22" height="9" rx="4.5" fill="#fff3e0" stroke="#2b1a17" stroke-width="3" transform="rotate(10 59 33)"/><rect x="38" y="34" width="20" height="8" rx="4" fill="#fff3e0" stroke="#2b1a17" stroke-width="3"/></svg>`,
- pencil:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M18 62l8-20 44-30 10 14-44 30z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M26 42l10 14-18 6z" fill="#f5d7b0" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M18 62l3-7 4 5z" fill="#2b1a17"/><path d="M62 18l10 14" stroke="#2b1a17" stroke-width="3"/><path d="M70 12l6-4 10 14-6 4z" fill="#ff8fc7" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="44" width="28" height="24" rx="2" fill="#ffe066" stroke="#2b1a17" stroke-width="3" transform="rotate(8 72 56)"/><path d="M64 54h16M63 61h12" stroke="#2b1a17" stroke-width="2.5" stroke-linecap="round" transform="rotate(8 72 56)"/></svg>`,
- mitt:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M34 54V26a16 16 0 0 1 32 0v28z" fill="#9be3c4" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M34 40q-10-2-12 8t8 10l4-2" fill="#9be3c4" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><rect x="30" y="54" width="40" height="18" rx="5" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><path d="M40 56v14M50 56v14M60 56v14" stroke="#ff6f7d" stroke-width="3"/><path d="M44 24l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#fff"/><path d="M80 14v14M73 21h14M75 16l10 10M85 16l-10 10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
- recap:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="800" text-anchor="middle"><rect x="22" y="10" width="56" height="66" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M22 18a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v12H22z" fill="#ff5c8a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M36 4v12M64 4v12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><text x="50" y="58" font-size="19" fill="#2b1a17">2026</text><path d="M36 66h28" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M84 30l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#ffd23f" stroke="#2b1a17" stroke-width="2" stroke-linejoin="round"/></svg>`,
- chat:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 10h56a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H40l-14 12v-12H14A10 10 0 0 1 4 44V20a10 10 0 0 1 10-10z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="32" r="4.5" fill="#ff8a4c"/><circle cx="42" cy="32" r="4.5" fill="#ffd23f"/><circle cx="58" cy="32" r="4.5" fill="#b9a4f0"/><path d="M66 42h20a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-2v8l-10-8h-8a8 8 0 0 1-8-8v-10a8 8 0 0 1 8-8z" fill="#ffd23f" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M67 55h18" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/></svg>`,
- orn:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 4v8" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><rect x="42" y="11" width="16" height="10" rx="2" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="47" r="27" fill="#e94b5a" stroke="#2b1a17" stroke-width="3"/><path d="M24 42q13 8 26 0t26 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M25 54q12.5 7 25 0t25 0" fill="none" stroke="#3fa46a" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="32" rx="6" ry="3.5" fill="#fff" opacity=".6"/></svg>`,
- tree:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="45" y="64" width="10" height="12" rx="2" fill="#9a6236" stroke="#2b1a17" stroke-width="3"/><path d="M50 22L76 66H24z" fill="#2b7a4b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 14L70 48H30z" fill="#3fa46a" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M50 2l3.5 7 7.5 1-5.5 5 1.5 7.5L50 19l-7 3.5 1.5-7.5-5.5-5 7.5-1z" fill="#ffd23f" stroke="#2b1a17" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="38" r="4.5" fill="#e94b5a" stroke="#2b1a17" stroke-width="2"/><circle cx="58" cy="52" r="4.5" fill="#ffd23f" stroke="#2b1a17" stroke-width="2"/><circle cx="38" cy="58" r="4.5" fill="#7fd3ff" stroke="#2b1a17" stroke-width="2"/><rect x="62" y="58" width="14" height="14" rx="3" fill="#ff5c8a" stroke="#2b1a17" stroke-width="2.5"/></svg>`,
- mac:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="26" rx="34" ry="15" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="34" width="64" height="11" rx="5.5" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="50" cy="54" rx="34" ry="14" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3"/><path d="M22 40h56" stroke="#9be7c4" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
- cat:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M22 30 L26 6 L42 20 Q50 18 58 20 L74 6 L78 30 Q84 66 50 72 Q16 66 22 30Z" fill="#f5c26b" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="42" r="4" fill="#2b1a17"/><circle cx="62" cy="42" r="4" fill="#2b1a17"/><path d="M46 52 L50 55 L54 52 M50 55 Q46 61 42 58 M50 55 Q54 61 58 58" stroke="#2b1a17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 48h18M12 56h16M72 48h18M72 56h16" stroke="#2b1a17" stroke-width="2" stroke-linecap="round"/></svg>`,
- heart:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 72 C14 50 14 14 34 12 C44 11 49 19 50 23 C51 19 56 11 66 12 C86 14 86 50 50 72Z" fill="#ffb3c7" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M32 26 Q30 34 36 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd23f"/></svg>`,
- bag:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="40" y="6" width="20" height="12" rx="4" fill="none" stroke="#2b1a17" stroke-width="3"/><rect x="18" y="16" width="64" height="56" rx="10" fill="#ffc145" stroke="#2b1a17" stroke-width="3"/><path d="M36 16v56M64 16v56" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="38" r="8" fill="#ff6f9c"/><rect x="40" y="52" width="20" height="10" rx="3" fill="#7ad3c0"/></svg>`,
- tiles:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="14" y="4" width="34" height="34" rx="8" fill="#ffc857"/><rect x="52" y="4" width="34" height="34" rx="8" fill="#fff"/><rect x="14" y="42" width="34" height="34" rx="8" fill="#fff"/><rect x="52" y="42" width="34" height="34" rx="8" fill="#ff8fb1"/><text x="31" y="29" fill="#2b1a17">E</text><text x="69" y="29" fill="#2b1a17">N</text><text x="31" y="67" fill="#2b1a17">F</text><text x="69" y="67" fill="#2b1a17">P</text></svg>`,
- clip:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="24" y="8" width="52" height="68" rx="8" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="3" width="24" height="12" rx="4" fill="#9b8ee0" stroke="#2b1a17" stroke-width="3"/><path d="M33 30l4 4 7-8M33 46l4 4 7-8M33 62l4 4 7-8" stroke="#3f51b5" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 31h18M50 47h18M50 63h12" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/></svg>`,
- ennea:`<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="34" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M50 6 L79.4 57 L20.6 57Z" stroke="#2a9d8f" stroke-width="2.5" fill="none"/><path d="M71.9 14 L61.6 72 L82.4 52.4 L17.6 27.6 L38.4 72 L28.1 14Z" stroke="#e76f51" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>`,
- grid:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><rect x="20" y="4" width="60" height="72" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><path d="M40 4v72M60 4v72M20 28h60M20 52h60" stroke="#2b1a17" stroke-width="2"/><text x="30" y="21" fill="#2b1a17">5</text><text x="70" y="45" fill="#2b1a17">3</text><text x="50" y="69" fill="#1f8a8a">9</text><text x="50" y="21" fill="#1f8a8a">7</text><text x="30" y="69" fill="#2b1a17">1</text></svg>`,
- hearts:`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M36 66C10 48 8 26 22 20c8-3 14 2 14 8 0-6 6-11 14-8 14 6 12 28-14 46Z" fill="#fff" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M66 62C44 47 42 29 54 24c7-3 12 2 12 7 0-5 5-10 12-7 12 5 10 23-12 38Z" fill="#ff4d7e" stroke="#2b1a17" stroke-width="3" stroke-linejoin="round"/><text x="50" y="14" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" font-size="13" fill="#2b1a17">87%</text></svg>`,
- abc:`<svg viewBox="0 0 100 80" aria-hidden="true" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="700" text-anchor="middle"><rect x="10" y="20" width="24" height="30" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><rect x="38" y="20" width="24" height="30" rx="6" fill="#ffd23f" stroke="#2b1a17" stroke-width="3"/><rect x="66" y="20" width="24" height="30" rx="6" fill="#fff" stroke="#2b1a17" stroke-width="3"/><text x="22" y="42" font-size="17" fill="#2b1a17">몽</text><text x="50" y="42" font-size="17" fill="#2b1a17">?</text><text x="78" y="42" font-size="17" fill="#2b1a17">글</text><path d="M18 64h64" stroke="#2b1a17" stroke-width="3" stroke-linecap="round"/><path d="M18 64h40" stroke="#5b3fd6" stroke-width="5" stroke-linecap="round"/></svg>`,
- sheep:`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="52" cy="46" rx="30" ry="22" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="34" cy="34" r="9" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="50" cy="28" r="10" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><circle cx="68" cy="32" r="9" fill="#fff6e8" stroke="#2b1a17" stroke-width="3"/><ellipse cx="26" cy="50" rx="11" ry="12" fill="#3b2a22" stroke="#2b1a17" stroke-width="3"/><circle cx="23" cy="48" r="2" fill="#fff"/><path d="M40 66v8M64 66v8" stroke="#2b1a17" stroke-width="4" stroke-linecap="round"/><text x="78" y="20" font-family="Noto Serif KR,serif" font-weight="900" font-size="16" fill="#d4a24c">未</text></svg>`,
- seal:`<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="22" y="6" width="56" height="68" rx="6" fill="#b8322a"/><rect x="28" y="12" width="44" height="56" rx="3" fill="none" stroke="#f7efe2" stroke-width="2"/><text x="50" y="52" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="34" fill="#f7efe2">命</text></svg>`
-};
-const $=id=>document.getElementById(id);
-const face=k=>`<svg viewBox="0 0 180 140" aria-hidden="true"><rect x="25" y="25" width="130" height="95" rx="40" fill="${k}" stroke="rgba(0,0,0,.35)" stroke-width="5"/><circle cx="68" cy="68" r="7" fill="#2b1a17"/><circle cx="112" cy="68" r="7" fill="#2b1a17"/><path d="M78 84 Q90 96 102 84" stroke="#2b1a17" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="54" cy="84" r="8" fill="#ff6f9c" opacity=".5"/><circle cx="126" cy="84" r="8" fill="#ff6f9c" opacity=".5"/></svg>`;
-$('bn').innerHTML=BN.map(b=>`<a href="${b.f}" style="background:${b.c}"><div><small>${b.t}</small><h2>${b.n}</h2><p>${b.d}</p></div>${I[b.i]||face(b.k)}</a>`).join('');
-$('dots').innerHTML=BN.map(()=>'<i></i>').join('');
-const bn=$('bn'),sl=[...bn.children];let cur=0;
-const go=i=>{cur=(i+sl.length)%sl.length;bn.scrollTo({left:sl[cur].offsetLeft-bn.offsetLeft-(innerWidth<760?16:0),behavior:'smooth'})};
-const mark=()=>{const i=Math.round(bn.scrollLeft/(sl[0].offsetWidth+12));if(bn.scrollLeft+bn.clientWidth>=bn.scrollWidth-4){cur=sl.length-1;[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===cur));return}cur=Math.max(0,Math.min(sl.length-1,i));[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===cur))};
-bn.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
-$('bp').onclick=()=>go(cur-1);$('bx').onclick=()=>go(cur+1);
-let auto=setInterval(()=>go(cur+1),5000);bn.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(auto);
-const card=x=>`<a href="${x.f}"><div class="thumb" style="background:${x.c}">${I[x.i]||face(x.k)}</div><div><h3>${x.n}${x.nw?'<span class="badge">NEW</span>':''}</h3><p>${x.d}</p></div></a>`;
-const CI={cute:{c:'#ff5c8a',ic:['tree','mac','cat','heart'],t:'1분 컷'},mind:{c:'#3f51b5',ic:['tiles','clip','ennea'],t:'진지하게'},fortune:{c:'#1c1714',ic:['sheep','seal'],t:'전통 풀이'},game:{c:'#1f8a8a',ic:['abc','grid'],t:'매일 랭킹'}};
-const items=id=>L.filter(x=>(x.cat||'cute')===id);
-$('cb').innerHTML=C.map(c=>{const ci=CI[c.id]||{c:'#555',ic:[],t:''},it=items(c.id),ic=ci.ic.slice(0,4);return `<a href="#${c.id}" style="background:${ci.c}"><div class="tp"><div class="ic">${ic.map(k=>`<span>${I[k]||''}</span>`).join('')}</div><small>${it.length}개</small></div><div><h2>${c.n}</h2><p>${c.d}</p></div><span class="ar" aria-hidden="true">›</span></a>`}).join('');
-$('nT').textContent=L.length+'개';
-{const k=new Date(Date.now()+9*3600e3);$('today').textContent=`${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 문제`;}
-$('dgw').innerHTML=I.abc||'';
-{const P=(typeof MP!=='undefined')?MP.get():{},c=P.a||'1072';$('mcav').innerHTML=AV.svg(c,64);if(P.n){$('mct').textContent=P.n+'의 몽글 카드';$('mcp').textContent='결과 '+Object.keys(P.r||{}).length+'개 모음 · 눌러서 꾸미기'}}$('dgs').innerHTML=I.grid||'';
-$('art').innerHTML=[['#ff5c8a','mac'],['#3f51b5','tiles'],['#1c1714','seal'],['#ffb547','bag'],['#2a9d8f','ennea'],['#5b3fd6','abc']].map(([c,k])=>`<span style="background:${c}">${I[k]||''}</span>`).join('');
-const route=()=>{const h=location.hash.slice(1),c=C.find(x=>x.id===h);
- if(!c){$('home').hidden=false;$('catv').hidden=true;return}
- const ci=CI[c.id]||{c:'#555'};
- $('catv').innerHTML=`<div class="ch2"><a class="back" href="#" id="bk">‹ 처음으로</a></div><section class="chero" style="background:${ci.c}"><h2>${c.n}</h2><p>${c.d} · ${items(c.id).length}개</p></section><div class="grid" style="margin-top:16px">${items(c.id).map(card).join('')}</div><div class="others">${C.filter(o=>o.id!==c.id).map(o=>`<a href="#${o.id}" style="background:${(CI[o.id]||{}).c||'#555'}">${o.n} ›</a>`).join('')}</div>`;
- $('home').hidden=true;$('catv').hidden=false;window.scrollTo(0,0);
- $('bk').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname);route()}};
-addEventListener('hashchange',route);route();
-{let dp=null;const $i=id=>document.getElementById(id);
- const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),and=/Android/i.test(ua);
- const S={and:['크롬에서 mongletest.com을 열어요','오른쪽 위 <kbd>⋮</kbd> 메뉴를 눌러요','<kbd>앱 설치</kbd> 또는 <kbd>홈 화면에 추가</kbd> → <kbd>설치</kbd>를 눌러요','홈 화면의 몽글이 아이콘으로 바로 열려요'],
-  ios:['<b>사파리</b>로 mongletest.com을 열어요 (카톡 안에서 열었다면 오른쪽 아래 <kbd>⋯</kbd> → 사파리로 열기)','아래쪽 가운데 <kbd>공유 □↑</kbd> 버튼을 눌러요','목록을 조금 내려 <kbd>홈 화면에 추가</kbd>를 눌러요','오른쪽 위 <kbd>추가</kbd>를 누르면 끝!'],
-  pc:['크롬이나 엣지로 mongletest.com을 열어요','주소창 오른쪽 끝의 <kbd>설치 아이콘(⊕)</kbd>을 눌러요','안 보이면 <kbd>⋮</kbd> 메뉴 → <kbd>전송, 저장 및 공유</kbd> → <kbd>페이지를 앱으로 설치</kbd>를 눌러요','바탕화면과 시작 메뉴에서 앱처럼 열 수 있어요']};
- const tab=p=>{[...$i('amtabs').children].forEach(b=>b.classList.toggle('on',b.dataset.p===p));$i('ams').innerHTML=S[p].map(t=>`<li><span>${t}</span></li>`).join('');$i('amgo').hidden=!dp};
- const open=async()=>{if(dp&&!ios){dp.prompt();const r=await dp.userChoice;dp=null;if(r&&r.outcome==='accepted')return}tab(ios?'ios':and?'and':'pc');$i('am').hidden=false};
- const close=()=>{$i('am').hidden=true};
- document.querySelectorAll('[data-app]').forEach(b=>{if(standalone)b.hidden=true;b.onclick=open});
- $i('amtabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.p)};
- $i('amx').onclick=close;$i('am').onclick=e=>{if(e.target===$i('am'))close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- $i('amgo').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;close()};
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$i('amgo').hidden=false});
- addEventListener('appinstalled',()=>{document.querySelectorAll('[data-app]').forEach(b=>b.hidden=true);close()});
-}
-
-}
-</script>
+<footer class="b-foot"><div><b>몽글테스트</b><a href="/post/#life">생활 정보</a><a href="/post/#season">시즌·행사</a><a href="/post/#date">달력·나이</a><a href="/play.html">심심할 때</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>
+<script src="/avatar.js?v=1" defer></script>
+<script src="/blog.js?v=5b17ba20" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "name": "몽글테스트",
   "short_name": "몽글테스트",
-  "description": "성격 검사, 사주, 1분 테스트, 매일 두뇌 게임",
+  "description": "요즘 필요한 생활 정보와 심심할 때 하는 1분 테스트, 두뇌 게임",
   "start_url": "/?app=1",
   "scope": "/",
   "display": "standalone",

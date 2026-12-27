@@ -14,7 +14,7 @@
  function safe(el){
   var p=el.previousElementSibling,n=el.nextElementSibling;
   if(!p||!TEXT.test(p.tagName)||p.querySelector('button,input,select'))return false;
-  if(n&&(n.tagName==='BUTTON'||/(^| )(more|acts|dlist)( |$)/.test(n.className)))return false;
+  if(n&&(n.tagName==='BUTTON'||/(^| )(more|acts|dlist|pw|b-act|b-tiles|b-tool)( |$)/.test(n.className)))return false;
   return true;
  }
  function run(){

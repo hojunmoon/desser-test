@@ -110,7 +110,9 @@ const nextUp=()=>{let r={};try{r=MP.get().r||{}}catch(e){}
  const q=TESTS.filter(x=>!(x.f in DEEP)),did=q.filter(x=>r[x.f]).length,pick=l=>l[Math.floor(Math.random()*l.length)];
  if(!nx){const other=q.filter(x=>x.f!==PG),left=other.filter(x=>!r[x.f]),deep=TESTS.filter(x=>x.f in DEEP&&!(DEEP[x.f]&&r[DEEP[x.f]]));
   const a=pick(left.length?left:other);nx=[a,deep[0]||pick(other.filter(x=>x!==a))]}
- $('rNext').innerHTML=`<b style="display:block;font-size:17px;font-weight:800">하나 더 해 볼까요?</b>${did?`<span style="display:block;font-size:13px;color:var(--mute);margin-top:3px">${did<q.length?`1분 테스트 ${q.length}개 중 ${did}개 해 봤어요`:`1분 테스트 ${q.length}개를 모두 해 봤어요!`}</span>`:''}<div class="more" style="grid-template-columns:1fr 1fr;text-align:left">${nx.map(x=>`<a href="${x.f}" style="background:${x.c}">${x.n}</a>`).join('')}</div>`};
+ $('rNext').innerHTML=`<b style="display:block;font-size:17px;font-weight:800">하나 더 해 볼까요?</b>${did?`<span style="display:block;font-size:13px;color:var(--mute);margin-top:3px">${did<q.length?`1분 테스트 ${q.length}개 중 ${did}개 해 봤어요`:`1분 테스트 ${q.length}개를 모두 해 봤어요!`}</span>`:''}<div class="more" style="grid-template-columns:1fr 1fr;text-align:left">${nx.map(x=>`<a href="${x.f}" style="background:${x.c}">${x.n}</a>`).join('')}</div><p id="rRead" style="margin:14px 0 0;text-align:left;font-size:15px"></p>`;
+ // 읽을거리: posts.json에서 방금 읽던 글이 아닌 맨 앞 글 하나 (읽던 글로 돌아가는 링크는 ga.js가 위쪽 메뉴에 보여 줘요)
+ if(window.fetch)fetch('/posts.json').then(x=>x.json()).then(l=>{let u='';try{u=(JSON.parse(sessionStorage.getItem('mg_from')||'{}')||{}).u||''}catch(e){}const p=(l||[]).find(x=>x.f!==u),el=$('rRead');if(!p||!el||!/^\/[a-z0-9/.-]+$/i.test(p.f))return;const a=document.createElement('a');a.href=p.f;a.textContent=p.n;a.style.cssText='color:var(--ink);font-weight:700;text-underline-offset:4px';el.textContent='읽을거리 ';el.appendChild(a)}).catch(()=>{})};
 const view=(k,me)=>{const fr=pal&&k===pal&&!me;vs=me&&pal?[pal,me]:null;
  $('rTag').textContent=fr?`친구의 결과 · ${D.tag}`:D.tag;
  $('rCmp').hidden=!vs;if(vs)$('rCmp').innerHTML=`<b>친구는 ${T[pal].n}, 나는 ${T[me].n}</b><br>${cmp(pal,me)}`;
@@ -140,6 +142,6 @@ $('saveBtn').onclick=async()=>{if(!img)return;const cur=img;$('toast').textConte
  const fr=new FileReader();fr.onload=()=>{if(img!==cur)return;$('rImg').src=fr.result;$('rImg').hidden=false;$('rImg').style.display='block'};fr.readAsDataURL(blob);
  $('toast').textContent='이미지를 만들었어요. 저장이 안 됐으면 아래 이미지를 길게 누르거나 캡처해 주세요.'};
 if(dl)dl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();result(a.dataset.k)};
-const h=location.hash.slice(1);if(T[h]){const mine=myKey();if(/[?&]f=1/.test(location.search)||!mine)pal=h;result(h)}else{const lm=h.match(/^lazy-([0-3])$/);if(lm)lazy(+lm[1])}
+const h=location.hash.slice(1);if(T[h]){const mine=myKey();if(/[?&]f=1/.test(location.search)||!mine)pal=h;result(h)}else{const lm=h.match(/^lazy-([0-3])$/),am=location.search.match(/[?&]a=([0-3])(?:&|$)/);if(lm)lazy(+lm[1]);else if(am){/* 글 속에서 1번 질문을 풀고 넘어온 경우: 2번부터 이어서 */sel=[+am[1]];ans=[Q[0][1][sel[0]][1]];i=1;draw();show('quiz')}}
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k])result(k)});
 }

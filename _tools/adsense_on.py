@@ -18,10 +18,10 @@ PLACE = '<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 �
 BLOCK_RE = re.compile(r'<!-- adsense -->.*?<!-- /adsense -->\n?', re.S)
 
 
-def block(client):
+def block(client, prefix=''):
     return ('<!-- adsense -->\n'
             f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>\n'
-            '<script src="ads.js?v=1" defer></script>\n'
+            f'<script src="{prefix}ads.js?v=1" defer></script>\n'
             '<!-- /adsense -->\n')
 
 
@@ -37,16 +37,19 @@ def main():
     if CLIENT.replace('ca-', '') not in ads_txt:
         sys.exit('ads.txt의 게시자 ID와 이 도구의 CLIENT가 달라요. 확인해 주세요.')
     changed = []
-    for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+    # post/ 글과 index.html, play.html 은 _tools/build.mjs 가 만들어요. 광고가 켜져 있으면 build.mjs 도 같은 코드를 넣어요.
+    for path in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'post', '*.html'))):
+        made = os.path.basename(os.path.dirname(path)) == 'post' or os.path.basename(path) in ('index.html', 'play.html')
+        code = block(CLIENT, '/' if made else '')
         s = open(path, encoding='utf-8').read()
         t = BLOCK_RE.sub('', s)
         if not a.off:
             if PLACE in t:
-                t = t.replace(PLACE, PLACE + '\n' + block(CLIENT).rstrip('\n'), 1)
+                t = t.replace(PLACE, PLACE + '\n' + code.rstrip('\n'), 1)
             elif '</head>' in t:
-                t = t.replace('</head>', block(CLIENT) + '</head>', 1)
+                t = t.replace('</head>', code + '</head>', 1)
         if t != s:
-            changed.append(os.path.basename(path))
+            changed.append(os.path.relpath(path, ROOT))
             if not a.dry_run:
                 open(path, 'w', encoding='utf-8').write(t)
     js = os.path.join(ROOT, 'ads.js')
