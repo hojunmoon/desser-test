@@ -95,7 +95,7 @@ ${PLACE}${adBlock ? '\n' + adBlock : ''}
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>\n`).join('')}${extra}<script src="/ga.js?v=2" async></script>
 </head>`;
 const top = (cur) => `<header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="글 주제">${S.cats.map((c) => `<a href="/post/#${c.id}"${cur === c.id ? ' aria-current="true"' : ''}>${c.n}</a>`).join('')}</nav><a class="b-go" href="/play.html"${cur === 'play' ? ' aria-current="page"' : ''}>심심할 때</a></div></header>`;
-const foot = `<footer class="b-foot"><div><b>몽글테스트</b>${S.cats.map((c) => `<a href="/post/#${c.id}">${c.n}</a>`).join('')}<a href="/play.html">심심할 때</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>`;
+const foot = `<footer class="b-foot"><div><b>몽글테스트</b>${S.cats.map((c) => `<a href="/post/#${c.id}">${c.n}</a>`).join('')}<a href="/play.html">심심할 때</a><a href="/about.html">몽글테스트 소개</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>`;
 const item = (p, h = 'h3') => `<a class="b-item" href="${p.f}"><div><span class="k">${catOf[p.cat].n}</span><${h}>${esc(p.title)}</${h}><p>${esc(p.desc)}</p><time datetime="${p.updated}">${kdate(p.updated)}</time></div><span class="b-th" style="--c:${p.color}">${icon(p.icon)}</span></a>`;
 const li = (p) => `<li data-cat="${p.cat}">${item(p)}</li>`;
 const widget = (f, k = '읽다가 잠깐, 1분 테스트') => {
@@ -221,6 +221,22 @@ ${JS}
 </html>
 `;
 
+/* ───────── 사이트 소개 (_blog/about.html) ───────── */
+{
+  const a = read('_blog/about.html').trim();
+  out['about.html'] = `${head({ title: '몽글테스트 소개와 글 쓰는 원칙 | 몽글테스트', desc: '몽글테스트가 어떤 곳인지, 날짜와 금액을 어떻게 확인하고 글을 쓰는지, AI 도구 사용, 다루지 않는 주제, 광고 원칙, 틀린 곳 알려 주는 방법을 적었어요.', path: '/about.html', img: 'home', ld: [crumbs([['몽글테스트', '/'], ['소개', '/about.html']])] })}
+<body class="blog">
+${top('about')}
+<main class="b-wrap" style="padding-top:26px"><article class="b-body" style="max-width:720px">
+${a}
+</article></main>
+${foot}
+${JS}
+</body>
+</html>
+`;
+}
+
 /* ───────── 심심할 때 ───────── */
 const G = [
   ['game', '오늘의 두뇌 게임', '매일 0시에 새 문제가 나오고, 같은 문제로 순위를 겨뤄요'],
@@ -267,6 +283,7 @@ const sm = new Map([...read('sitemap.xml').matchAll(/<loc>https:\/\/mongletest\.
 const newest = posts.reduce((a, p) => (p.updated > a ? p.updated : a), '2026-12-27');
 sm.set('', newest); sm.set('post/', newest);
 for (const t of PLAY) if (!sm.has(t.f)) sm.set(t.f, t.add);
+sm.set('about.html', sm.get('about.html') || TODAY);
 sm.set('play.html', PLAY.reduce((a, t) => (t.add > a ? t.add : a), '2026-12-27'));
 for (const p of posts) sm.set(p.f.slice(1), p.updated);
 for (const k of [...sm.keys()]) if (/^post\/.+/.test(k) && !posts.some((p) => p.f === '/' + k)) sm.delete(k);
