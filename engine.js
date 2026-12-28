@@ -18,6 +18,7 @@ const TESTS=[
  {f:'tteok.html',n:'나랑 닮은 떡은?',c:'#9c4a4a'},
  {f:'winterflower.html',n:'나랑 닮은 겨울 꽃은?',c:'#d64c63'},
  {f:'wintersport.html',n:'나랑 닮은 겨울 스포츠는?',c:'#3069c9'},
+ {f:'clock.html',n:'나랑 닮은 시계는?',c:'#b8862b'},
  {f:'sunrise.html',n:'2027 새해 첫 해돋이 시간',c:'#f08a4b'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'bingo.html',n:'2027 새해 다짐 빙고',c:'#f0605d'},

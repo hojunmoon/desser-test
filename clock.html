@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나랑 닮은 시계 테스트 | 몽글테스트</title>
+<meta name="claude:search" content="열 개의 질문으로 나와 닮은 시계를 알려 주는 성향 테스트 페이지입니다. 알람시계, 모래시계, 뻐꾸기시계, 손목시계, 해시계, 스톱워치 여섯 결과가 있고 결과 링크를 공유할 수 있습니다. 황동색 배경의 모바일용 화면입니다.">
+<meta name="description" content="10개의 질문으로 알아보는 나와 닮은 시계. 알람시계, 모래시계, 뻐꾸기시계, 손목시계, 해시계, 스톱워치 중 나는 어떤 시계일까?">
+<link rel="canonical" href="https://mongletest.com/clock.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="나랑 닮은 시계 테스트 | 몽글테스트">
+<meta property="og:description" content="10개의 질문으로 알아보는 나와 닮은 시계. 알람시계, 모래시계, 뻐꾸기시계, 손목시계, 해시계, 스톱워치 중 나는 어떤 시계일까?">
+<meta property="og:url" content="https://mongletest.com/clock.html">
+<meta property="og:image" content="https://mongletest.com/og/clock.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=10">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="몽글테스트">
+<script src="ga.js?v=2" async></script>
+</head>
+<body style="--bg:#b8862b;--dk:#6e4e12">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<div id="app"></div>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>이 테스트는요</h2>
+ <p>약속, 주말 아침, 할 일이 쌓인 날처럼 시간을 쓰는 습관을 묻는 질문 10개로 여섯 시계 가운데 나와 가장 닮은 하나를 찾아 드려요. 한 해가 끝나고 새해 카운트다운을 기다리는 지금 해 보기 좋아요. 결과는 재미를 위한 것이고 심리학적 진단이 아니에요.</p>
+ <h3>여섯 가지 시계 유형</h3>
+ <div class="dlist" id="dList"></div>
+ <h3>시계 상식 한 스푼</h3>
+ <p><b>해시계</b>: 조선 세종 때인 1434년, 오목한 솥 모양의 해시계 앙부일구를 만들어 사람들이 오가는 길가에 두고 누구나 시각을 볼 수 있게 했어요.</p>
+ <p><b>물시계</b>: 같은 해 장영실 등이 만든 자격루는 정해진 시각이 되면 종, 북, 징이 저절로 울리는 자동 물시계였어요.</p>
+ <p><b>표준시</b>: 우리나라 표준시는 동경 135도를 기준으로 해요. 서울은 동경 127도 근처라서 해가 가장 높이 뜨는 때가 평균적으로 낮 12시 30분 무렵이에요.</p>
+ <p><b>진자시계</b>: 1656년 네덜란드의 하위헌스가 진자시계를 만들면서 시계가 훨씬 정확해졌어요.</p>
+ <p><b>뻐꾸기시계</b>: 독일 남서부의 슈바르츠발트, 우리말로 '검은 숲' 지역이 뻐꾸기시계로 유명해요.</p>
+ <h3>다른 테스트도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<script src="share.js?v=1"></script>
+<script>
+window.TEST={title:'나랑 닮은\n시계는?',tag:'나랑 닮은 시계는',good:'찰떡 궁합',bad:'조금 다른 결',shareText:'나랑 닮은 시계는',
+types:{
+ al:{n:'알람시계',c:'#ff8f70',s:'#a23b1c',l:'모두를 깨우는 약속 지킴이',t:['약속 칼같이','계획러','든든한 리더'],d:'당신은 정한 시간을 꼭 지키는 사람이에요. 모임 날짜를 먼저 잡고, 늦을 것 같은 친구에게 미리 연락해 두는 것도 당신이에요. 가끔 너무 일찍 울려서 잔소리처럼 들릴 때도 있지만, 결국 다들 당신 덕분에 늦지 않아요. 가끔은 알람을 끄고 늦잠 자는 하루도 허락해 주세요.',g:'손목시계',b:'해시계'},
+ sand:{n:'모래시계',c:'#f2cf8a',s:'#8a6420',l:'한 번 시작하면 끝까지 가는 몰입러',t:['집중력','내 속도대로','조용한 끈기'],d:'당신은 한 가지에 빠지면 주변 소리가 잘 안 들리는 사람이에요. 서두르지 않고 모래가 떨어지듯 조금씩, 그래도 멈추지 않고 해내요. 말수는 많지 않아도 해 놓은 결과로 이야기해요. 모래가 다 떨어지면 한 번 뒤집어 쉬어 가는 것도 잊지 마세요.',g:'해시계',b:'뻐꾸기시계'},
+ cuckoo:{n:'뻐꾸기시계',c:'#9bd48a',s:'#2f6b22',l:'때맞춰 튀어나오는 분위기 메이커',t:['타이밍 장인','분위기 메이커','깜짝 등장'],d:'당신은 조용하다가도 딱 필요한 순간에 툭 튀어나와 모두를 웃게 만드는 사람이에요. 생일 축하나 깜짝 이벤트를 챙기는 건 늘 당신 몫이에요. 정각마다 울리는 뻐꾸기처럼 존재감이 확실해요. 혼자 조용히 쉬고 싶은 날도 있다는 걸 친구들이 알아주면 좋겠어요.',g:'스톱워치',b:'모래시계'},
+ wrist:{n:'손목시계',c:'#9fb7e8',s:'#2d4a8a',l:'늘 곁에 있는 믿음직한 실용파',t:['한결같음','실속파','은근한 센스'],d:'당신은 화려하진 않아도 없으면 허전한 사람이에요. 필요한 걸 미리 챙겨 두고, 친구가 물어보면 바로 답을 줘요. 유행보다 오래 쓸 수 있는 것을 고르는 편이에요. 묵묵히 곁을 지키는 당신 덕분에 주변 사람들이 마음을 놓아요.',g:'알람시계',b:'스톱워치'},
+ sun:{n:'해시계',c:'#ffd96b',s:'#8a6a00',l:'자연의 흐름을 따르는 느긋한 낭만파',t:['느긋함','계절 감성','마이 페이스'],d:'당신은 시계보다 하늘을 보고 시간을 느끼는 사람이에요. 해가 좋은 날엔 산책을 나가고, 흐린 날엔 쉬어 가도 괜찮다고 생각해요. 바쁜 사람들 틈에서 여유를 나눠 주는 존재예요. 다만 약속 시간만큼은 휴대폰 시계도 한 번씩 봐 주세요.',g:'모래시계',b:'알람시계'},
+ stop:{n:'스톱워치',c:'#7fd6e0',s:'#1d6c75',l:'누르면 바로 달리는 실행파',t:['추진력','승부욕','기록 갱신'],d:'당신은 생각이 떠오르면 일단 시작부터 하는 사람이에요. 기록을 재고 어제보다 나아지는 걸 보며 힘을 얻어요. 게임이든 운동이든 승부가 붙으면 눈빛이 달라져요. 너무 달리다 지치지 않게, 멈춤 버튼을 누르는 연습도 해 보세요.',g:'뻐꾸기시계',b:'해시계'}
+},
+q:[
+ ['12월 31일 밤 11시 59분, 나는?',[['카운트다운 숫자를 제일 크게 외친다','cuckoo'],['미리 맞춰 둔 알람이 울리기만 기다린다','al'],['이미 꿈나라, 새해는 아침에 맞는다','sun'],['하던 일 마무리하느라 새해가 온 줄도 모른다','sand']]],
+ ['친구와의 약속 시간이 다가오면?',[['10분 일찍 도착해서 기다린다','al'],['이동 시간을 계산해서 딱 맞춰 도착한다','wrist'],['뛰어서 아슬아슬하게 세이프','stop'],['조금 늦어도 괜찮겠지 하며 천천히 간다','sun']]],
+ ['토요일 아침, 알람 없이 눈을 떴다면?',[['어제 세운 계획표부터 본다','al'],['창밖 날씨를 보고 오늘 할 일을 정한다','sun'],['눈 뜨자마자 운동하러 나간다','stop'],['어제 보던 책이나 드라마를 이어서 본다','sand']]],
+ ['단톡방에서 나는?',[['친구 생일이면 0시 정각에 축하 메시지','cuckoo'],['필요한 정보만 깔끔하게 정리해 올린다','wrist'],['한참 조용하다가 몰아서 읽는다','sand'],['투표를 열어 날짜부터 잡는다','al']]],
+ ['새로 산 보드게임 상자를 열었을 때?',[['규칙 설명서를 끝까지 읽는다','sand'],['일단 해 보면서 배우자고 한다','stop'],['분위기를 띄우며 벌칙부터 정한다','cuckoo'],['누가 이기든 즐거우면 됐다','sun']]],
+ ['물건을 고를 때 가장 중요한 건?',[['오래 쓸 수 있는지','wrist'],['보는 순간 마음이 끌리는지','sun'],['친구들이 보고 깜짝 놀랄 만한지','cuckoo'],['빨리 받아 볼 수 있는지','stop']]],
+ ['해야 할 일이 잔뜩 쌓였을 때?',[['시간표를 짜서 하나씩 지운다','al'],['가장 큰 것 하나에 푹 빠져 끝낸다','sand'],['타이머를 맞추고 빠르게 해치운다','stop'],['늘 하던 순서대로 차근차근 한다','wrist']]],
+ ['친구가 고민을 털어놓으면?',[['끝까지 조용히 들어 준다','sand'],['해결 방법을 같이 찾아 준다','wrist'],['농담 한마디로 분위기부터 바꿔 준다','cuckoo'],['바람 쐬러 산책 가자고 한다','sun']]],
+ ['여행 가서 꼭 하는 일은?',[['일정표대로 빠짐없이 돌기','al'],['그 동네 골목을 발길 닿는 대로 걷기','sun'],['단체 사진 찍자고 모두 불러 모으기','cuckoo'],['쓸모 있는 기념품 하나 고르기','wrist']]],
+ ['새해 첫날, 친구가 써 준 내 한 줄 소개는?',[['시작하면 끝을 본다','sand'],['급하지만 빠르다','stop'],['어디서든 튀어나와 웃긴다','cuckoo'],['한결같아서 믿음직하다','wrist']]]
+]};
+</script>
+<script src="profile.js?v=1"></script>
+<script src="engine.js?v=9"></script>
+</body>
+</html>
