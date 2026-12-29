@@ -151,6 +151,9 @@ body.blog{background:var(--paper)}
 .b-tool label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .b-tool .r{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
 .b-tool select{width:100%;min-height:52px;font:inherit;font-weight:700;border:1.5px solid var(--hair);border-radius:14px;background:var(--paper);color:var(--ink);padding:0 10px}
+.b-tool input{width:100%;min-height:52px;font:inherit;font-weight:700;border:1.5px solid var(--hair);border-radius:14px;background:var(--paper);color:var(--ink);padding:0 12px;box-sizing:border-box;min-width:0}
+.b-tool .r.r2{grid-template-columns:1.4fr 1fr}
+.b-tool label.sm{margin:14px 0 8px;font-size:14px}.b-tool label.sm span{display:block;font-weight:500;color:var(--mute);font-size:13px}
 .b-tool output{display:block;margin-top:14px}
 .b-tool .big{display:block;font-size:clamp(30px,8.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
 .b-tool .sub{display:grid;gap:0;margin:12px 0 0}

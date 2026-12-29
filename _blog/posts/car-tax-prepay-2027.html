@@ -1,0 +1,108 @@
+<!--
+title: 자동차세 연납 2027: 1월 신청 기간과 할인액 계산기
+h1: 자동차세 연납, 2027년 1월에 한 번에 내면 얼마 아낄까?
+short: 자동차세 연납 계산기
+desc: 자동차세를 1월에 1년 치 한 번에 내면 2026년 기준으로 약 4.58%를 덜 내요. 2027년 1월 내는 기간, 내는 곳, 내 차 할인액 계산기, 차를 팔면 돌려받는 법을 정리했어요.
+cat: life
+og: 자동차세 연납|1월에 내면|얼마 아낄까?
+icon: car
+color: #2f7d5b
+date: 2026-12-29
+updated: 2026-12-29
+checked: 2026-12-29
+rank: 1
+play: vehicle.html
+more: year-end-tax-2026, 2027-changes, holiday
+tiles: travel.html, clock.html, word.html, sudoku.html
+share: 자동차세 1월에 한 번에 내면 얼마 덜 내는지 계산해 봐. 내는 기간이랑 차 팔 때 돌려받는 법도 있어
+-->
+<section class="b-ans"><h2>먼저 보는 답</h2><dl>
+<div><dt>얼마나 아끼나</dt><dd>1년 치 자동차세의 약 4.58%<small>2026년 공제율 5%를 2월~12월(334일)에만 적용해서 그래요</small></dd></div>
+<div><dt>언제 내나</dt><dd>1월 16일(토)부터 1월 말까지<small>2027년 1월 31일은 일요일이라 마감이 2월 1일(월)로 미뤄질 가능성이 커요. 정확한 날짜는 1월 중순 시·군·구 안내로 확인하세요</small></dd></div>
+<div><dt>어디서</dt><dd>서울은 ETAX·STAX 앱, 다른 지역은 위택스<small>구청 세무과에 전화로 신청하고 가상계좌로 내는 방법도 있어요</small></dd></div>
+<div><dt>2027년 공제율</dt><dd>아직 공식 발표 전이에요<small>12월 29일까지 찾은 정부·지자체 안내는 2026년(5%)까지만 적혀 있어요</small></dd></div>
+</dl></section>
+{{toc}}
+
+<h2 id="calc" data-t="할인액 계산기">내 차는 얼마 아낄까: 계산기</h2>
+<p>작년에 6월과 12월에 받은 자동차세 고지서 두 장의 '자동차세' 금액을 더해서 넣어 보세요. 1월에 오는 연납 신고서의 연세액이 있다면 그 금액을 넣는 게 가장 정확해요.</p>
+<section class="b-tool" aria-label="자동차세 연납 할인액 계산기">
+<label for="ct">1년 치 자동차세 (원)</label>
+<div class="r r2"><input id="ct" type="text" inputmode="numeric" placeholder="예: 399600" autocomplete="off"><select id="cm" aria-label="내는 달"><option value="334">1월에 낼 때</option><option value="275">3월에 낼 때</option><option value="184">6월에 낼 때</option><option value="92">9월에 낼 때</option></select></div>
+<label for="cr" class="sm">공제율 (%) <span>2026년은 5%. 2027년 발표가 다르면 바꿔 넣으세요</span></label>
+<div class="r r2"><input id="cr" type="text" inputmode="decimal" value="5" autocomplete="off"></div>
+<output id="co" aria-live="polite"></output>
+</section>
+<p>계산은 서울시가 안내한 식을 그대로 썼어요. <b>연세액 × (낸 달 다음 달 1일부터 12월 31일까지 일수 ÷ 365) × 공제율</b>이고, 10원 아래는 버렸어요. 지역마다 끝자리가 몇십 원 다를 수 있어요.</p>
+
+<h2 id="month" data-t="달마다 할인율">1월에 내야 가장 많이 아껴요</h2>
+<p>연납은 1월 말고 3월, 6월, 9월에도 할 수 있어요. 다만 공제는 연말까지 남은 기간에만 붙어서 늦게 낼수록 줄어요. 2026년 공제율 5%로 계산하면 이래요.</p>
+<div class="b-tw"><table><thead><tr><th>내는 달</th><th>공제받는 기간</th><th>일수</th><th>1년 치 대비 할인</th></tr></thead><tbody>
+<tr><th>1월</th><td>2월 1일 ~ 12월 31일</td><td class="n">334일</td><td class="n"><b>약 4.58%</b></td></tr>
+<tr><th>3월</th><td>4월 1일 ~ 12월 31일</td><td class="n">275일</td><td class="n">약 3.77%</td></tr>
+<tr><th>6월</th><td>7월 1일 ~ 12월 31일</td><td class="n">184일</td><td class="n">약 2.52%</td></tr>
+<tr><th>9월</th><td>10월 1일 ~ 12월 31일</td><td class="n">92일</td><td class="n">약 1.26%</td></tr>
+</tbody></table></div>
+<p>그래서 '5% 할인'이라고 들었는데 실제로는 4.58%만 줄어드는 거예요. 여수시 2026년 지방세 안내 책자도 1월은 약 4.5%, 3월 약 3.7%, 6월 약 2.5%, 9월 약 1.2%로 적고 있어서 이 계산과 맞아요.</p>
+{{ad}}
+
+<h2 id="example" data-t="차 크기별 예">차 크기별로 보면</h2>
+<p>서울시가 2025년에 든 예시예요. 새로 등록한 비영업용 승용차 기준이고 지방교육세는 뺀 금액이에요. 2027년도 2025년처럼 윤년이 아니라서 공제율이 5%라면 같은 숫자가 나와요.</p>
+<div class="b-tw"><table><thead><tr><th>차</th><th>1년 치</th><th>아끼는 돈</th><th>1월에 낼 돈</th></tr></thead><tbody>
+<tr><th>대형 3,342cc</th><td class="n">668,400원</td><td class="n">30,580원</td><td class="n">637,820원</td></tr>
+<tr><th>중형 1,998cc</th><td class="n">399,600원</td><td class="n">18,280원</td><td class="n">381,320원</td></tr>
+<tr><th>준중형 1,598cc</th><td class="n">223,720원</td><td class="n">10,230원</td><td class="n">213,490원</td></tr>
+<tr><th>전기차</th><td class="n">100,000원</td><td class="n">4,570원</td><td class="n">95,430원</td></tr>
+</tbody></table></div>
+<p>몽글테스트가 위 계산식으로 다시 계산해 봐도 네 줄 모두 서울시 숫자와 같았어요. 중형차라면 6월과 12월에 나눠 낼 때보다 1만 8천 원 정도 덜 내는 셈이에요.</p>
+
+{{play}}
+
+<h2 id="how" data-t="내는 곳">어디서, 어떻게 내나요</h2>
+<ul>
+<li><b>서울</b>: 서울시 ETAX(etax.seoul.go.kr)에서 '자동차세 연납'을 고르거나, STAX 앱에서 세금납부 → 자동차세연납 신고납부로 들어가요. STAX 앱은 회원가입이나 공동인증서 없이도 쓸 수 있다고 서울시가 안내했어요</li>
+<li><b>서울 밖</b>: 위택스(wetax.go.kr) 누리집이나 스마트 위택스 앱에서 신고하고 바로 낼 수 있어요</li>
+<li><b>전화</b>: 차가 등록된 구청·시청 세무 부서에 전화로 신청하면 문자로 가상계좌를 받아 이체할 수 있어요. 번호를 모르면 서울은 다산콜 120에 물어보면 돼요</li>
+<li><b>내는 방법</b>: 계좌이체, 카드, 간편결제(STAX)</li>
+</ul>
+<div class="b-note"><b>작년에 연납했어도 저절로 빠져나가지 않아요.</b> 전년도에 연납한 사람에게는 따로 신청하지 않아도 1월에 연납 신고납부서가 와요. 하지만 서울시는 2026년 안내에서 연납에는 자동이체가 적용되지 않는다고 밝혔어요. 신고서를 받았다면 기간 안에 직접 내야 할인을 받아요.</div>
+
+<h2 id="sell" data-t="차를 팔거나 이사하면">중간에 차를 팔거나 이사하면</h2>
+<ul>
+<li><b>차를 팔거나 폐차하면</b>: 실제로 가지고 있던 기간을 뺀 나머지 기간의 세금을 돌려받아요. 서울은 ETAX·STAX나 구청 세무 부서 전화로 신청해요</li>
+<li><b>다른 시·도로 이사하면</b>: 새 주소지에서 자동차세를 또 낼 필요가 없어요</li>
+</ul>
+<p>그래서 올해 안에 차를 바꿀 계획이 있어도 1월에 내서 손해 볼 일은 크지 않아요. 돌려받는 금액은 지자체가 날짜로 나눠 계산해요.</p>
+{{ad}}
+
+<h2 id="rate" data-t="2027년 공제율">2027년 공제율은 아직 확인 중이에요</h2>
+<p>연납 공제율은 2022년까지 10%였다가 2023년 7%, 2024년부터 5%로 내려왔어요. 원래는 3%까지 단계적으로 줄일 계획이었지만, 지방세법 시행령을 고쳐 2025년에도 5%를 유지했고 2026년에도 5%였어요.</p>
+<p>2027년 1월에 적용할 공제율은 12월 29일까지 찾아본 정부·지자체 안내에서 확인하지 못했어요. 그래서 이 글의 숫자는 모두 2026년 공제율 5%로 계산했어요. 1월 중순에 시·군·구가 연납 안내를 내면 이 글도 그 숫자로 고칠게요. 계산기의 공제율 칸을 바꾸면 다른 비율로도 바로 계산할 수 있어요.</p>
+<p>1월에는 연말정산도 시작돼요. 할 일과 날짜는 <a href="/post/year-end-tax-2026.html">연말정산 할 일과 일정</a>에, 새해에 바뀌는 제도는 <a href="/post/2027-changes.html">2027년 달라지는 것</a>에 정리해 뒀어요.</p>
+
+<section class="b-src"><h2>확인한 곳 (2026년 12월 29일)</h2><ul>
+<li><a href="https://news.seoul.go.kr/gov/archives/574407" rel="noopener">서울시 세무과: 2026년 1월 연납 안내, 2월 2일까지 납부, 자동이체 미적용, 양도·폐차 환급 (2026년 1월 16일)</a></li>
+<li><a href="https://mediahub.seoul.go.kr/archives/2013200" rel="noopener">내 손안에 서울: 공제 계산식, 차 크기별 예시, 신청 방법, 이사할 때 (2025년 1월 14일)</a></li>
+<li><a href="https://news.seoul.go.kr/gov/archives/564402" rel="noopener">서울시 세무과: 2025년 연납 안내, 같은 예시 표 (2025년 2월 6일)</a></li>
+<li><a href="https://news.seoul.go.kr/gov/archives/573721" rel="noopener">서울시 세무과: 공제율 변화 10% → 7% → 5% (2025년 12월 15일)</a></li>
+<li><a href="https://www.yeosu.go.kr/contents/7316/tax_2026.pdf" rel="noopener">여수시: 2026 알아두면 유익한 지방세 안내 (달마다 공제율)</a></li>
+<li><a href="https://taxtimes.co.kr/news/article.html?no=268020" rel="noopener">세정일보: 5% 유지 시행령 개정, 원래 3%까지 축소 계획, 달마다 16일~말일 (2025년 1월 14일)</a></li>
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148958272" rel="noopener">정책브리핑 정책기자단: 스마트 위택스로 내 본 후기, 2026년 5% 유지 (2026년 2월 2일)</a></li>
+</ul><p>할인액은 몽글테스트가 위 계산식으로 직접 계산했어요. 계산기에 넣은 금액은 이 화면에서만 쓰고 저장하거나 보내지 않아요. 실제로 낼 금액은 연납 신고서나 위택스·ETAX 화면의 금액이 기준이에요.</p></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=$('ct'),M=$('cm'),R=$('cr'),O=$('co'),L={334:'2월 1일',275:'4월 1일',184:'7월 1일',92:'10월 1일'};
+function num(v){return +String(v).replace(/[^0-9.]/g,'')||0}
+function won(n){return n.toLocaleString('ko-KR')+'원'}
+function row(a,b){return'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>'}
+function go(){var t=Math.floor(num(T.value)),d=+M.value,r=num(R.value);
+ if(!t){O.innerHTML='';return}
+ if(r>10){O.textContent='공제율은 10% 이하로 넣어 주세요.';return}
+ var c=Math.floor(t*r/100*d/365/10)*10,h='<span class="big">'+won(c)+' 아껴요</span><dl class="sub">';
+ h+=row('공제받는 기간',L[d]+'~12월 31일 ('+d+'일)');
+ if(d===334)h+=row('1월에 낼 돈',won(t-c))+row('6월·12월에 나눠 내면',won(t));
+ h+=row('1년 치 대비','약 '+(r*d/365).toFixed(2)+'%');
+ O.innerHTML=h+'</dl>'}
+T.oninput=R.oninput=M.onchange=go;go();
+})();
+</script>
