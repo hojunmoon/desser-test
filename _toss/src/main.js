@@ -113,15 +113,25 @@ function friend(t, k) {
 
 const LAZY = (n) => ({ n: '앗, 같은 번호만 눌렀어요', l: `질문 ${n}개에 모두 같은 자리 답을 고르셨어요`, t: ['손가락 운동', '다시 한번', '진짜 내 모습'], d: '이대로면 결과가 내가 아니라 버튼 위치를 닮게 돼요. 질문을 읽고 진짜 내 모습에 가까운 답을 골라 주세요.', c: '#ffd9d9', s: '#2b1a17' });
 
+// 결과 아래 '하나 더 해 볼까요?': 목록에서 지금 테스트 다음에 있는, 아직 안 해 본 테스트 하나.
+// 광고 칸과 붙지 않도록 '여섯 가지 결과' 글보다 위에 둬요.
+function nextOf(t) {
+  const i = TESTS.indexOf(t);
+  for (let k = 1; k < TESTS.length; k++) { const x = TESTS[(i + k) % TESTS.length]; if (!mine[x.id]) return x; }
+  return null;
+}
+
 function result(t, k, pal) {
   const r = t.types[k], lazy = k === 'lazy';
   if (!r && !lazy) return start(t);
   if (!t.types[pal]) pal = null;
+  const nx = r ? nextOf(t) : null;
   $app.innerHTML = `<div class="wrap"><section class="card"><div class="rtag">${esc(t.tag)}</div>${bigFace(r || LAZY(0))}${summary(r || LAZY(t.q.length))}
   ${pal && r ? `<div class="vs"><b>친구는 ${esc(t.types[pal].n)}, 나는 ${esc(r.n)}</b>${esc(cmp(t, pal, k))}</div>` : ''}
   ${r ? `<div class="pair"><div>${esc(t.good)}<b>${esc(r.g)}</b></div><div>${esc(t.bad)}<b>${esc(r.b)}</b></div></div>
   <button class="btn main" id="share">${pal ? '친구에게 비교 결과 보내기' : '친구에게 결과 공유하기'}</button><p class="msg" id="msg" role="status"></p>` : ''}
   <button class="btn${lazy ? ' main' : ''}" id="again">다시 하기</button><button class="btn" id="list">다른 테스트 보기</button></section>
+  ${nx ? `<section class="next"><h3>하나 더 해 볼까요?</h3><button class="item" data-id="${nx.id}"><span class="th" style="background:${nx.bg}">${face(Object.values(nx.types)[0])}</span><span><b>${esc(nx.name)}</b><small>질문 10개 · 결과 6가지</small></span></button></section>` : ''}
   ${r ? `<section class="info"><h3>여섯 가지 결과</h3>${Object.values(t.types).map((x) => `<p><b>${esc(x.n)}</b> · ${esc(x.l)}</p>`).join('')}</section>` : ''}
   ${r ? '<div class="adslot" id="ad"></div>' : ''}
   ${t.trivia.length ? `<section class="info"><h3>상식 한 스푼</h3>${t.trivia.map((x) => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
@@ -129,6 +139,7 @@ function result(t, k, pal) {
   $('#again').onclick = () => reset(HOME, '#/t/' + t.id);
   $('#list').onclick = () => reset(HOME);
   if (r) $('#share').onclick = () => shareResult(t, k, pal);
+  if (nx) $('.next .item').onclick = () => reset(HOME, '#/t/' + nx.id);
   if (r) showBanner($('#ad'));
 }
 

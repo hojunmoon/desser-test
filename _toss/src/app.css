@@ -37,3 +37,4 @@ h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.02em}
 .card>p.msg{min-height:20px;margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}
 .adslot{width:100%}
 .adslot.on{margin:14px 0}
+.next{margin-top:14px}.next h3{font-size:15px;font-weight:700;color:var(--mute);margin:0 0 8px 4px}
