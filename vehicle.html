@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나랑 닮은 탈것 테스트 | 몽글테스트</title>
+<meta name="claude:search" content="열 개의 질문으로 나와 닮은 탈것을 알려 주는 성향 테스트 페이지입니다. 자전거, 기차, 열기구, 캠핑카, 오리배, 경차 여섯 결과가 있고 결과 링크를 공유할 수 있습니다. 푸른 보랏빛 배경의 모바일용 화면입니다.">
+<meta name="description" content="10개의 질문으로 알아보는 나와 닮은 탈것. 자전거, 기차, 열기구, 캠핑카, 오리배, 경차 중 나는 어떤 탈것일까?">
+<link rel="canonical" href="https://mongletest.com/vehicle.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몽글테스트">
+<meta property="og:title" content="나랑 닮은 탈것 테스트 | 몽글테스트">
+<meta property="og:description" content="10개의 질문으로 알아보는 나와 닮은 탈것. 자전거, 기차, 열기구, 캠핑카, 오리배, 경차 중 나는 어떤 탈것일까?">
+<meta property="og:url" content="https://mongletest.com/vehicle.html">
+<meta property="og:image" content="https://mongletest.com/og/vehicle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=10">
+<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="몽글테스트">
+<script src="ga.js?v=2" async></script>
+</head>
+<body style="--bg:#6c7fd8;--dk:#2f3f8f">
+<main class="wrap">
+<nav class="top"><a href="index.html">몽글테스트</a></nav>
+<div id="app"></div>
+<div class="ad">광고 자리</div>
+<section class="info">
+ <h2>이 테스트는요</h2>
+ <p>여행 떠나는 법, 길이 막힐 때, 가방 속 물건처럼 움직이고 머무는 습관을 묻는 질문 10개로 여섯 탈것 가운데 나와 가장 닮은 하나를 찾아 드려요. 새해 여행 계획을 세우는 요즘 친구들과 같이 해 보기 좋아요. 결과는 재미를 위한 것이고 심리학적 진단이 아니에요.</p>
+ <h3>여섯 가지 탈것 유형</h3>
+ <div class="dlist" id="dList"></div>
+ <h3>탈것 상식 한 스푼</h3>
+ <p><b>열기구</b>: 1783년 프랑스 몽골피에 형제가 만든 열기구가 처음으로 사람을 태우고 하늘을 날았어요.</p>
+ <p><b>기차</b>: 우리나라 첫 철도는 1899년에 노량진과 제물포 사이를 달린 경인선이에요.</p>
+ <p><b>자전거</b>: 도로교통법에서 자전거는 '차'에 들어가요. 그래서 자전거도로가 없는 곳에서는 차도 오른쪽 가장자리로 다녀야 해요.</p>
+ <p><b>경차</b>: 우리나라에서 경차는 배기량 1,000cc 미만이면서 길이 3.6m, 너비 1.6m, 높이 2m 이하인 차를 말해요.</p>
+ <h3>다른 테스트도 해 보세요</h3>
+ <div class="more" id="more"></div>
+</section>
+<div class="ad">광고 자리</div>
+</main>
+<footer>몽글테스트 · <a href="privacy.html">개인정보 처리방침</a> · <a href="contact.html">제작자에게 쪽지</a></footer>
+<script src="share.js?v=1"></script>
+<script>
+window.TEST={title:'나랑 닮은\n탈것은?',tag:'나랑 닮은 탈것은',good:'찰떡 궁합',bad:'조금 다른 결',shareText:'나랑 닮은 탈것은',
+types:{
+ bike:{n:'자전거',c:'#9be08a',s:'#2f6b22',l:'페달을 밟은 만큼 나아가는 꾸준파',t:['꾸준함','내 힘으로','건강한 루틴'],d:'당신은 남의 힘을 빌리기보다 내 다리로 한 바퀴씩 굴려 가는 사람이에요. 빠르진 않아도 멈추지 않아서, 돌아보면 어느새 멀리 와 있어요. 매일 조금씩 쌓는 습관이 당신의 가장 큰 무기예요. 오르막에서는 잠깐 내려서 끌고 가도 괜찮다는 것만 기억해 주세요.',g:'캠핑카',b:'열기구'},
+ train:{n:'기차',c:'#ff8f70',s:'#a23b1c',l:'모두를 싣고 제시간에 도착하는 든든한 리더',t:['계획러','정시 도착','책임감'],d:'당신은 시간표를 짜고 그대로 해내는 사람이에요. 모임이 생기면 날짜와 장소부터 정리하고, 사람들을 한 칸 한 칸 챙겨서 목적지까지 데려가요. 다들 당신이 있으면 일이 제때 굴러간다고 믿어요. 가끔은 계획에 없던 간이역에 내려 보는 것도 재미있을 거예요.',g:'경차',b:'오리배'},
+ balloon:{n:'열기구',c:'#ffd96b',s:'#8a6a00',l:'바람 따라 둥실 떠오르는 몽상가',t:['상상력','큰 그림','느긋한 낭만'],d:'당신은 높이 떠서 멀리 내다보는 사람이에요. 남들이 눈앞의 길을 볼 때 당신은 구름 너머의 풍경을 상상해요. 계획표보다 그날의 바람과 기분을 따르는 편이라 가는 길이 늘 새로워요. 땅에 내려올 때를 위해 작은 메모 하나쯤은 챙겨 두면 좋아요.',g:'오리배',b:'기차'},
+ camper:{n:'캠핑카',c:'#9fd0f0',s:'#1d5f8a',l:'어디서든 집을 차리는 아늑한 모험가',t:['준비성','아지트 장인','다정한 호스트'],d:'당신은 새로운 곳도 좋아하지만, 어디를 가든 내 공간을 아늑하게 꾸밀 줄 아는 사람이에요. 가방 안에는 남들이 찾는 물건이 다 들어 있어서 친구들이 자주 손을 벌려요. 당신 곁에 있으면 낯선 곳도 금방 편해져요. 짐이 너무 무거워지지 않게 가끔은 덜어 내는 연습도 해 보세요.',g:'자전거',b:'경차'},
+ duck:{n:'오리배',c:'#f7b0d0',s:'#9c2f63',l:'같이 밟으면 웃음이 터지는 분위기 메이커',t:['분위기 메이커','같이 하면 신남','유쾌함'],d:'당신은 혼자보다 여럿이 함께할 때 빛나는 사람이에요. 조금 느리고 엉뚱한 길로 가도 같이 웃을 수 있으면 그걸로 충분하다고 생각해요. 심심한 하루도 당신이 끼면 사진 찍을 일이 생겨요. 웃음 뒤에 혼자 쉬고 싶은 날이 오면 솔직하게 말해도 괜찮아요.',g:'열기구',b:'경차'},
+ mini:{n:'경차',c:'#c3b4f5',s:'#4a3a9a',l:'좁은 골목도 쏙 빠져나가는 실속파',t:['가성비 장인','순발력','알뜰한 센스'],d:'당신은 작은 것으로 큰 효과를 내는 법을 아는 사람이에요. 막힌 길에서는 샛길을, 비싼 곳 옆에서는 숨은 맛집을 귀신같이 찾아내요. 필요한 것만 챙겨서 가볍게 움직이니 어디든 빨리 닿아요. 가끔은 계산기를 내려놓고 마음 가는 대로 써 보는 날도 만들어 주세요.',g:'기차',b:'캠핑카'}
+},
+q:[
+ ['새해 첫 여행, 어떻게 떠날까?',[['첫차 시간표부터 확인한다','train'],['짐을 싣고 마음에 드는 곳에서 하룻밤','camper'],['동네 한 바퀴, 내 발로 페달을 밟는다','bike'],['친구들 모아서 일단 출발, 웃기면 됐다','duck']]],
+ ['가는 길이 꽉 막혔다면?',[['막히지 않는 샛길을 귀신같이 찾는다','mini'],['창밖 구름 모양을 구경하며 멍때린다','balloon'],['간식을 꺼내고 신나는 노래를 튼다','camper'],['다음엔 30분 일찍 출발하자고 메모한다','train']]],
+ ['놀이공원에 가면 제일 먼저 타는 건?',[['하늘 높이 올라가는 대관람차','balloon'],['다 같이 흠뻑 젖는 급류 타기','duck'],['줄이 짧은 것부터 하나씩','mini'],['미리 짜 둔 동선 순서대로','train']]],
+ ['갑자기 하루가 통째로 비었다면?',[['가까운 강변까지 자전거로 달린다','bike'],['하늘 보며 이런저런 상상에 빠진다','balloon'],['이불, 간식, 영화로 방을 아지트로 만든다','camper'],['"뭐 해? 나와!" 하고 연락을 돌린다','duck']]],
+ ['마트에 장 보러 가면?',[['필요한 것만 사고 할인 쿠폰까지 챙긴다','mini'],['미리 써 둔 목록 순서대로 담는다','train'],['혹시 몰라 이것저것 넉넉하게 담는다','camper'],['장바구니 메고 걸어서 갈 수 있는 곳으로 간다','bike']]],
+ ['모임 장소를 정해야 한다면?',[['모두 오기 편한 역 근처로 잡는다','train'],['주차 쉽고 가격 괜찮은 곳을 찾는다','mini'],['노을이 예쁘다는 옥상 카페를 제안한다','balloon'],['같이 만들거나 체험하는 곳으로 하자고 한다','duck']]],
+ ['새로운 걸 배우기 시작하면?',[['매일 조금씩, 빠지지 않고 한다','bike'],['진도표대로 차근차근 따라간다','train'],['잘하게 된 내 모습부터 상상해 본다','balloon'],['같이 배울 친구부터 구한다','duck']]],
+ ['내 가방 속에 꼭 있는 건?',[['보조배터리, 물티슈, 반창고까지 다 있다','camper'],['지갑과 휴대폰, 딱 그것만','mini'],['물병과 편한 신발 같은 활동템','bike'],['언제 쓸지 모를 예쁜 엽서와 메모지','balloon']]],
+ ['여행지에 비가 쏟아진다면?',[['숙소에서 아늑하게 보드게임 판을 연다','camper'],['우비 입고 첨벙첨벙 더 신나게 논다','duck'],['준비해 둔 실내 일정으로 바로 바꾼다','train'],['근처에 숨은 맛집을 재빨리 찾는다','mini']]],
+ ['내 하루의 속도를 한마디로 하면?',[['느려도 멈추지 않는다','bike'],['둥실둥실 마음 가는 대로','balloon'],['작아도 빠르고 알차다','mini'],['어디서 멈추든 거기가 내 집','camper']]]
+]};
+</script>
+<script src="profile.js?v=1"></script>
+<script src="engine.js?v=9"></script>
+</body>
+</html>
