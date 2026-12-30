@@ -19,7 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="몽글테스트 새 글" href="https://mongletest.com/rss.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css?v=10">
-<link rel="stylesheet" href="/blog.css?v=6bebe9b4">
+<link rel="stylesheet" href="/blog.css?v=1557b226">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -53,7 +53,7 @@
 <p>1주일에 일하기로 정한 시간을 넣어 보세요. 근로계약서에 적힌 시간이 기준이에요. 주 15시간이 넘으면 주휴수당을 넣어서 계산해요.</p>
 <section class="b-tool" aria-label="2027 최저임금 월급 계산기">
 <label for="wh">1주일에 일하는 시간</label>
-<div class="r r2"><input id="wh" type="text" inputmode="decimal" placeholder="예: 20" autocomplete="off"><select id="wp" aria-label="시급"><option value="10700">2027년 시급 10,700원</option><option value="9630">수습 90% 9,630원</option><option value="10320">2026년 시급 10,320원</option></select></div>
+<div class="r r2" style="grid-template-columns:1fr 1.25fr"><input id="wh" type="text" inputmode="decimal" placeholder="예: 20" autocomplete="off"><select id="wp" aria-label="시급"><option value="10700">시급 10,700원</option><option value="9630">수습 9,630원</option><option value="10320">2026년 10,320원</option></select></div>
 <output id="wo" aria-live="polite"></output>
 </section>
 <p>월급은 고용노동부와 같은 방법으로 계산했어요. <b>(1주 일하는 시간 + 주휴 시간) × 365 ÷ 7 ÷ 12</b>로 한 달 평균 시간을 구하고 1시간 단위로 반올림한 뒤 시급을 곱해요. 주 40시간이면 (40+8)×365÷7÷12 ≒ 208.6이라서 209시간이 돼요. 달마다 날짜 수가 달라서 실제로 받는 돈은 몇만 원 오르내릴 수 있어요.</p>
@@ -114,7 +114,7 @@
 <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1694/1-2-3-7/parsed/content.view.html" rel="noopener">찾기쉬운 생활법령정보: 최저임금 효력, 수습 감액 조건, 산입하지 않는 임금, 209시간 계산식</a></li>
 <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/2042/3-1-1-1/parsed/content.view.html" rel="noopener">찾기쉬운 생활법령정보: 주휴일과 주휴수당</a></li>
 <li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307833_1118.html" rel="noopener">고용노동부(복지로 게시): 단시간 근로자도 주휴수당을 받을 수 있나요? (2025년 2월 11일)</a></li>
-</ul><p>월급표와 계산기 숫자는 몽글테스트가 위 계산식으로 직접 계산했어요. 세금과 4대보험을 떼기 전 금액이고, 계산기에 넣은 숫자는 이 화면에서만 쓰고 저장하거나 보내지 않아요.</p></section>
+</ul><p>월급표와 계산기 숫자는 몽글테스트가 위 계산식으로 직접 계산했어요. 세금과 4대보험을 떼기 전 금액이고, 계산기에 넣은 숫자는 이 화면에서만 쓰고 저장하거나 보내지 않아요. '결과 보내기'를 누르면 계산 결과 한 줄과 이 글 주소만 공유창에 넘겨요.</p></section>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},H=$('wh'),P=$('wp'),O=$('wo');
@@ -130,6 +130,7 @@ function go(){var h=+String(H.value).replace(/[^0-9.]/g,'')||0,p=+P.value;
  t+=row('한 달 기준 시간',m+'시간');
  if(p===10700)t+=row('2026년보다',won(m*380)+' 더');
  if(x>0)t+=row('40시간 넘는 '+x+'시간','연장근로라 이 계산에는 넣지 않았어요');
+ O.setAttribute('data-say','시급 '+won(p)+'으로 주 '+h+'시간 일하면 '+(j?'주휴수당 포함 ':'')+'한 달 약 '+won(m*p));
  O.innerHTML=t+'</dl>'}
 H.oninput=P.onchange=go;go();
 })();
@@ -142,6 +143,6 @@ H.oninput=P.onchange=go;go();
 </main>
 <footer class="b-foot"><div><b>몽글테스트</b><a href="/post/#life">생활 정보</a><a href="/post/#season">시즌·행사</a><a href="/post/#date">달력·나이</a><a href="/play.html">심심할 때</a><a href="/about.html">몽글테스트 소개</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>
 <script src="/share.js?v=1"></script>
-<script src="/blog.js?v=5b17ba20" defer></script>
+<script src="/blog.js?v=68952cdf" defer></script>
 </body>
 </html>

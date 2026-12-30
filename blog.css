@@ -238,3 +238,4 @@ body.blog{background:var(--paper)}
 .b-dt details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
 .b-dt .b-tw{margin:0 0 14px}
 @media (max-width:379px){.b-tw table{font-size:14.5px}.b-tw th,.b-tw td{padding-right:9px}}
+.b-tsh{margin-top:14px}.b-tsh button{width:100%;min-height:48px;font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--hair);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}.b-tsh p{margin:8px 0 0;font-size:13px;color:var(--mute);min-height:0}.b-tsh p:empty{display:none}

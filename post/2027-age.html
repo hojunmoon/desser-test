@@ -19,7 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="몽글테스트 새 글" href="https://mongletest.com/rss.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css?v=10">
-<link rel="stylesheet" href="/blog.css?v=6bebe9b4">
+<link rel="stylesheet" href="/blog.css?v=1557b226">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -224,6 +224,7 @@ function go(){days();var y=+Y.value,m=+M.value,d=+D.value,h='';
  h+=row('세는나이','2027년에 '+(2027-y+1)+'살')+row('띠',Z[y%12]+'띠'+(m<3?' (1~2월생은 <a href="#tti">띠 확인</a>)':''));
  var t=[];if(2027-y===19)t.push('1월 1일부터 술·담배를 살 수 있고, 병역판정검사를 받는 나이예요(남성)');if(y===2020)t.push('3월에 초등학교에 입학해요');if(y===1967)t.push('환갑이에요');if(y%2&&2027-y>=20)t.push('국가건강검진을 받는 해예요');if(y===2009)t.push('첫 국민연금 보험료를 지원받는 첫해예요');
  if(t.length)h+=row('2027년에',t.join('<br>'));
+ O.setAttribute('data-say','생일만 고르면 2027년 만 나이, 세는나이, 띠를 바로 알려 줘');
  O.innerHTML=h+'</dl>'}
 days();Y.onchange=M.onchange=D.onchange=go;
 })();
@@ -236,6 +237,6 @@ days();Y.onchange=M.onchange=D.onchange=go;
 </main>
 <footer class="b-foot"><div><b>몽글테스트</b><a href="/post/#life">생활 정보</a><a href="/post/#season">시즌·행사</a><a href="/post/#date">달력·나이</a><a href="/play.html">심심할 때</a><a href="/about.html">몽글테스트 소개</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>
 <script src="/share.js?v=1"></script>
-<script src="/blog.js?v=5b17ba20" defer></script>
+<script src="/blog.js?v=68952cdf" defer></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="몽글테스트 새 글" href="https://mongletest.com/rss.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css?v=10">
-<link rel="stylesheet" href="/blog.css?v=6bebe9b4">
+<link rel="stylesheet" href="/blog.css?v=1557b226">
 <!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -113,7 +113,7 @@
 <li><a href="https://www.yeosu.go.kr/contents/7316/tax_2026.pdf" rel="noopener">여수시: 2026 알아두면 유익한 지방세 안내 (달마다 공제율)</a></li>
 <li><a href="https://taxtimes.co.kr/news/article.html?no=268020" rel="noopener">세정일보: 5% 유지 시행령 개정, 원래 3%까지 축소 계획, 달마다 16일~말일 (2025년 1월 14일)</a></li>
 <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148958272" rel="noopener">정책브리핑 정책기자단: 스마트 위택스로 내 본 후기, 2026년 5% 유지 (2026년 2월 2일)</a></li>
-</ul><p>할인액은 몽글테스트가 위 계산식으로 직접 계산했어요. 계산기에 넣은 금액은 이 화면에서만 쓰고 저장하거나 보내지 않아요. 실제로 낼 금액은 연납 신고서나 위택스·ETAX 화면의 금액이 기준이에요.</p></section>
+</ul><p>할인액은 몽글테스트가 위 계산식으로 직접 계산했어요. 계산기에 넣은 금액은 이 화면에서만 쓰고 저장하거나 보내지 않아요. '결과 보내기'를 누르면 계산 결과 한 줄과 이 글 주소만 공유창에 넘겨요. 실제로 낼 금액은 연납 신고서나 위택스·ETAX 화면의 금액이 기준이에요.</p></section>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},T=$('ct'),M=$('cm'),R=$('cr'),O=$('co'),L={334:'2월 1일',275:'4월 1일',184:'7월 1일',92:'10월 1일'};
@@ -127,6 +127,7 @@ function go(){var t=Math.floor(num(T.value)),d=+M.value,r=num(R.value);
  h+=row('공제받는 기간',L[d]+'~12월 31일 ('+d+'일)');
  if(d===334)h+=row('1월에 낼 돈',won(t-c))+row('6월·12월에 나눠 내면',won(t));
  h+=row('1년 치 대비','약 '+(r*d/365).toFixed(2)+'%');
+ O.setAttribute('data-say','자동차세 1년 치 '+won(t)+'을 '+M.options[M.selectedIndex].text.replace(' 낼 때','')+' 한 번에 내면 '+won(c)+' 아껴요');
  O.innerHTML=h+'</dl>'}
 T.oninput=R.oninput=M.onchange=go;go();
 })();
@@ -139,6 +140,6 @@ T.oninput=R.oninput=M.onchange=go;go();
 </main>
 <footer class="b-foot"><div><b>몽글테스트</b><a href="/post/#life">생활 정보</a><a href="/post/#season">시즌·행사</a><a href="/post/#date">달력·나이</a><a href="/play.html">심심할 때</a><a href="/about.html">몽글테스트 소개</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>
 <script src="/share.js?v=1"></script>
-<script src="/blog.js?v=5b17ba20" defer></script>
+<script src="/blog.js?v=68952cdf" defer></script>
 </body>
 </html>

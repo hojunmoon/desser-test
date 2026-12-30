@@ -199,6 +199,7 @@ function go(){days();var y=+Y.value,m=+M.value,d=+D.value,h='';
  h+=row('세는나이','2027년에 '+(2027-y+1)+'살')+row('띠',Z[y%12]+'띠'+(m<3?' (1~2월생은 <a href="#tti">띠 확인</a>)':''));
  var t=[];if(2027-y===19)t.push('1월 1일부터 술·담배를 살 수 있고, 병역판정검사를 받는 나이예요(남성)');if(y===2020)t.push('3월에 초등학교에 입학해요');if(y===1967)t.push('환갑이에요');if(y%2&&2027-y>=20)t.push('국가건강검진을 받는 해예요');if(y===2009)t.push('첫 국민연금 보험료를 지원받는 첫해예요');
  if(t.length)h+=row('2027년에',t.join('<br>'));
+ O.setAttribute('data-say','생일만 고르면 2027년 만 나이, 세는나이, 띠를 바로 알려 줘');
  O.innerHTML=h+'</dl>'}
 days();Y.onchange=M.onchange=D.onchange=go;
 })();

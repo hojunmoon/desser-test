@@ -64,4 +64,12 @@ addEventListener('DOMContentLoaded',function(){var m=$('#mcav');if(!m||typeof AV
   show(ios?'ios':and?'and':'pc');if(box.showModal)box.showModal();else box.setAttribute('open','')}
  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
  bs.forEach(function(b){b.onclick=function(){if(dp&&!ios){var q=dp;dp=null;q.prompt();return}open()}})})();
+// 계산기 결과 보내기: 계산 결과가 나오면 문장과 글 주소를 공유창(또는 복사)으로 넘겨요. 결과는 저장하거나 서버로 보내지 않아요
+$$('.b-tool').forEach(function(tool){var o=$('output',tool);if(!o||typeof shareText!=='function')return
+var w=document.createElement('div'),b=document.createElement('button'),s=document.createElement('p')
+w.className='b-tsh';w.hidden=true;b.type='button';b.textContent='이 계산 결과 친구에게 보내기';s.setAttribute('role','status');w.appendChild(b);w.appendChild(s);tool.appendChild(w)
+function sync(){var big=$('.big',o);w.hidden=!big;if(!big)s.textContent=''}
+if(window.MutationObserver)new MutationObserver(sync).observe(o,{childList:true,subtree:true,characterData:true});sync()
+b.onclick=function(){var big=$('.big',o);if(!big)return;var say=o.getAttribute('data-say')||((tool.getAttribute('aria-label')||document.title)+'로 계산해 보니 '+big.textContent.trim())
+s.textContent='';shareText(say+'. 너도 계산해 봐\nhttps://mongletest.com'+location.pathname).then(function(){setTimeout(function(){if(!s.textContent)s.textContent='문구를 복사했어요. 카톡이나 메시지에 붙여 넣어 주세요.'},10)},function(){s.textContent='복사가 막혀 있어요. 주소창의 링크를 직접 복사해 주세요.'})}})
 })();
