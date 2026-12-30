@@ -239,3 +239,12 @@ body.blog{background:var(--paper)}
 .b-dt .b-tw{margin:0 0 14px}
 @media (max-width:379px){.b-tw table{font-size:14.5px}.b-tw th,.b-tw td{padding-right:9px}}
 .b-tsh{margin-top:14px}.b-tsh button{width:100%;min-height:48px;font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--hair);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}.b-tsh p{margin:8px 0 0;font-size:13px;color:var(--mute);min-height:0}.b-tsh p:empty{display:none}
+/* 읽는 사람이 주로 40~60대: 글 본문과 작은 글씨를 크게 (2026-12-30) */
+.b-body{font-size:18.5px;line-height:1.8}.b-body h2{font-size:clamp(24px,6.4vw,29px)}.b-body h3{font-size:20.5px}
+.b-ans dt{font-size:16px}.b-ans dd{font-size:18px}.b-ans dd small{font-size:16px}.b-body .b-ans h2{font-size:17px}
+.b-body .b-toc a{font-size:16.5px}.b-tw table{font-size:16.5px}.b-tw thead th,.b-tw caption{font-size:15px}
+.b-time li,.b-note{font-size:17.5px}.b-src{font-size:15.5px}.b-meta,.b-crumb{font-size:15px}
+.b-tool label{font-size:17px}.b-tool label.sm,.b-tool label.sm span{font-size:15px}.b-tool .sub div{font-size:17px}.b-tsh button{font-size:17px}.b-tsh p{font-size:15px}
+.pw .k,.pw .f{font-size:15px}.pw .q{font-size:18px}.pw li a{font-size:17px}
+.b-item p{font-size:16.5px}.b-item .k,.b-item time,.b-tiles small{font-size:14.5px}
+@media(max-width:420px){.b-tw table{font-size:15.5px;letter-spacing:-.03em}.b-tw thead th{font-size:14px}.b-tw th,.b-tw td{padding-left:3px;padding-right:3px}.b-tw tr>:first-child{padding-left:0}.b-tw tr>:last-child{padding-right:0}}
