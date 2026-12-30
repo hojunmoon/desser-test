@@ -63,6 +63,9 @@ for (const t of PLAY) {
 const adBlock = (read('dessert.html').match(/<!-- adsense -->[\s\S]*?<!-- \/adsense -->/) || [''])[0].replace('src="ads.js', 'src="/ads.js');
 const PLACE = '<!-- 애드센스 승인 후 구글이 준 코드를 여기에 붙여 넣으세요 -->';
 const CSS = `<link rel="stylesheet" href="/${ver('blog.css')}">`, JS = `<script src="/${ver('blog.js')}" defer></script>`;
+// 검색 엔진 소유 확인 코드: site.json의 verify에 넣으면 홈 head에만 들어가요. 확인 뒤에도 지우지 않기.
+const VN = { google: 'google-site-verification', naver: 'naver-site-verification' };
+const verify = Object.entries(S.verify || {}).filter(([k, v]) => VN[k] && v).map(([k, v]) => `\n<meta name="${VN[k]}" content="${esc(v)}">`).join('');
 const head = ({ title, desc, path, img, type = 'website', ld = [], extra = '' }) => `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -71,7 +74,7 @@ const head = ({ title, desc, path, img, type = 'website', ld = [], extra = '' })
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="max-image-preview:large">${path === '/' ? verify : ''}
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="몽글테스트">
 <meta property="og:title" content="${esc(title)}">
@@ -167,8 +170,8 @@ for (const p of posts) {
 const lead = (S.top.find((t) => t.until >= TODAY && post(t.slug)) || {}).slug, hero = post(lead) || posts.find((p) => !S.top.some((t) => t.slug === p.slug)) || posts[0]; // 정해 둔 글이 모두 지났으면 때가 지난 글은 빼고 새 글로
 const list = posts.filter((p) => p !== hero), N = 3;
 const up = DATES.filter((x) => x.d >= TODAY).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 9);
-const HD = { title: '몽글테스트 - 요즘 필요한 생활 정보와 심심할 때 1분 테스트', desc: '제야의 종 시간, 2027년 달라지는 제도, 공휴일과 나이표처럼 요즘 많이 찾는 정보를 공식 발표로 확인해 정리해요. 읽다가 심심하면 1분 테스트와 두뇌 게임도 해 보세요.' };
-out['index.html'] = `${head({ ...HD, path: '/', img: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: '몽글테스트', url: SITE + '/', inLanguage: 'ko' }], extra: `<script>if(/^#(cute|mind|fortune|game)$/.test(location.hash))location.replace('/play.html'+location.hash)</script>\n` })}
+const HD = { title: '몽글테스트 - 생활 정보 블로그와 1분 심리테스트 모음', desc: '제야의 종 시간, 2027년 달라지는 제도, 공휴일과 나이표처럼 요즘 많이 찾는 정보를 공식 발표로 확인해 정리해요. 읽다가 심심하면 1분 테스트와 두뇌 게임도 해 보세요.' };
+out['index.html'] = `${head({ ...HD, path: '/', img: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: '몽글테스트', alternateName: ['몽글 테스트', 'mongletest'], url: SITE + '/', inLanguage: 'ko' }], extra: `<script>if(/^#(cute|mind|fortune|game)$/.test(location.hash))location.replace('/play.html'+location.hash)</script>\n` })}
 <body class="blog">
 ${top('home')}
 <main class="b-wrap">
@@ -248,7 +251,7 @@ const G = [
 const FLAG = ['animal.html', 'love.html', 'dessert.html', 'travel.html'];
 const order = (id) => { const l = PLAY.filter((t) => t.cat === id); if (id !== 'cute') return l; return [...FLAG.map(play), ...l.filter((t) => !FLAG.includes(t.f)).sort((a, b) => (a.add < b.add ? 1 : -1))]; };
 for (const t of PLAY) if (!G.some((g) => g[0] === t.cat)) bad(`play.json: cat 이 이상해요 (${t.f}: ${t.cat})`);
-out['play.html'] = `${head({ title: '심심할 때 하는 1분 테스트와 두뇌 게임 모음 | 몽글테스트', desc: `심심할 때 바로 할 수 있는 무료 테스트와 게임 ${PLAY.length}개. 1분 심리테스트, 매일 바뀌는 단어 맞히기와 스도쿠, 성격유형 검사, 사주와 이름 궁합까지 로그인 없이 해 보세요.`, path: '/play.html', img: 'play', ld: [crumbs([['몽글테스트', '/'], ['심심할 때', '/play.html']])] })}
+out['play.html'] = `${head({ title: '무료 심리테스트 모음 · 심심할 때 1분 테스트와 게임 | 몽글테스트', desc: `심심할 때 바로 할 수 있는 무료 테스트와 게임 ${PLAY.length}개. 1분 심리테스트, 매일 바뀌는 단어 맞히기와 스도쿠, 성격유형 검사, 사주와 이름 궁합까지 로그인 없이 해 보세요.`, path: '/play.html', img: 'play', ld: [crumbs([['몽글테스트', '/'], ['심심할 때', '/play.html']])] })}
 <body class="blog">
 ${top('play')}
 <main class="b-wrap">
