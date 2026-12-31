@@ -21,6 +21,7 @@ const TESTS=[
  {f:'clock.html',n:'나랑 닮은 시계는?',c:'#b8862b'},
  {f:'vehicle.html',n:'나랑 닮은 탈것은?',c:'#6c7fd8'},
  {f:'bird.html',n:'나랑 닮은 새는?',c:'#3d9ac4'},
+ {f:'memory.html',n:'나랑 닮은 추억의 물건은?',c:'#b4583c'},
  {f:'sunrise.html',n:'2027 새해 첫 해돋이 시간',c:'#f08a4b'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'bingo.html',n:'2027 새해 다짐 빙고',c:'#f0605d'},
