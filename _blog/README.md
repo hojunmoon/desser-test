@@ -33,6 +33,7 @@
 - 테스트나 게임 추가: 페이지와 `engine.js`의 TESTS를 만든 뒤 `play.json`에 한 줄, `icons.json`에 그림을 더하고 build.
 - 공휴일·인사말·해돋이처럼 따로 만든 정보 페이지: `external.json`. 그 페이지 안의 `<!--b:…-->` 자리에 메뉴와 놀거리가 들어가요.
 - 인쇄용 달력: `node _tools/calendar.mjs`가 `_blog/posts/2027-calendar.html`의 `<!--cal-->` 자리와 `files/`의 PDF 두 개를 만들어요. 임시공휴일이 생기면 그 파일의 RED에 한 줄 더하고 실행한 뒤 build.
+- 달력 글의 '우리 집 달력'(#fam)은 글 안 달력 표에서 음력을 읽어요. 표 모양(칸의 small, 아래 목록)을 바꾸면 이것도 다시 확인해요. 넣은 이름과 날짜는 보는 사람 기기(localStorage mg_fam27)에만 남아요.
 - 글 속 계산기(`.b-tool`)의 보내기 단추 이름과 끝말은 `data-send`, `data-tail`로 바꿀 수 있어요.
 - 끝난 행사 글: 지우지 말고 첫머리에 끝났다고 적고 `updated`를 바꿔요. 다음 해에 같은 주소를 다시 쓰면 검색에 유리해요.
 
