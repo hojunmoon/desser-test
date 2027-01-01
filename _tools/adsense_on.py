@@ -38,7 +38,7 @@ def main():
         sys.exit('ads.txt의 게시자 ID와 이 도구의 CLIENT가 달라요. 확인해 주세요.')
     changed = []
     # post/ 글과 index.html, play.html 은 _tools/build.mjs 가 만들어요. 광고가 켜져 있으면 build.mjs 도 같은 코드를 넣어요.
-    for path in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'post', '*.html'))):
+    for path in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'post', '*.html')) + glob.glob(os.path.join(ROOT, 'board', '*.html'))):
         made = os.path.basename(os.path.dirname(path)) == 'post' or os.path.basename(path) in ('index.html', 'play.html')
         code = block(CLIENT, '/' if made else '')
         s = open(path, encoding='utf-8').read()

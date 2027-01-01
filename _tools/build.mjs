@@ -97,8 +97,12 @@ ${PLACE}${adBlock ? '\n' + adBlock : ''}
 <meta name="apple-mobile-web-app-title" content="몽글테스트">
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>\n`).join('')}${extra}<script src="/ga.js?v=2" async></script>
 </head>`;
-const top = (cur) => `<header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="글 주제">${S.cats.map((c) => `<a href="/post/#${c.id}"${cur === c.id ? ' aria-current="true"' : ''}>${c.n}</a>`).join('')}</nav><a class="b-go" href="/play.html"${cur === 'play' ? ' aria-current="page"' : ''}>심심할 때</a></div></header>`;
-const foot = `<footer class="b-foot"><div><b>몽글테스트</b>${S.cats.map((c) => `<a href="/post/#${c.id}">${c.n}</a>`).join('')}<a href="/play.html">심심할 때</a><a href="/about.html">몽글테스트 소개</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>`;
+// 게시판 6개: 글 게시판(site.json의 cats)과 놀거리 게시판. 위쪽 메뉴와 홈 첫 화면이 같은 순서로 보여요
+const BOARDS = [...S.cats.map((c) => ({ id: c.id, n: c.n, s: c.s, d: c.d, i: c.i, c: c.c, f: `/board/${c.id}.html` })), ...S.boards];
+const top = (cur) => `<header class="b-top"><div class="b-in"><a class="b-logo" href="/">몽글테스트</a><nav class="b-nav" aria-label="게시판">${BOARDS.map((c) => `<a href="${c.f}"${cur === c.id ? ' aria-current="true"' : ''}>${c.n}</a>`).join('')}</nav></div></header>`;
+const foot = `<footer class="b-foot"><div><b>몽글테스트</b>${BOARDS.map((c) => `<a href="${c.f}">${c.n}</a>`).join('')}<a href="/post/">글 전체 보기</a><a href="/about.html">몽글테스트 소개</a><a href="/contact.html">제작자에게 쪽지</a><a href="/privacy.html">개인정보 처리방침</a><a href="/rss.xml">새 글 받아 보기(RSS)</a></div></footer>`;
+const row = (p) => `<li><a href="${p.f}"><b>${esc(p.short)}</b>${(Date.parse(TODAY) - Date.parse(p.date)) / 864e5 < 3 ? '<em>새 글</em>' : ''}<time datetime="${p.updated}">${+p.updated.slice(5, 7)}.${+p.updated.slice(8)}</time></a></li>`;
+const bhead = (b) => `<div class="b-bh"><span class="ic" style="--c:${b.c}" aria-hidden="true">${icon(b.i)}</span><h2><a href="${b.f}">${b.n}</a></h2><a class="m" href="${b.f}" aria-label="${b.n} 더 보기">더 보기</a></div>`;
 const item = (p, h = 'h3') => `<a class="b-item" href="${p.f}"><div><span class="k">${catOf[p.cat].n}</span><${h}>${esc(p.title)}</${h}><p>${esc(p.desc)}</p><time datetime="${p.updated}">${kdate(p.updated)}</time></div><span class="b-th" style="--c:${p.color}">${icon(p.icon)}</span></a>`;
 const li = (p) => `<li data-cat="${p.cat}">${item(p)}</li>`;
 const widget = (f, k = '읽다가 잠깐, 1분 테스트') => {
@@ -135,14 +139,14 @@ function render(p) {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.h1, description: p.desc, inLanguage: 'ko', mainEntityOfPage: SITE + p.f,
     datePublished: p.date + 'T12:00:00+09:00', dateModified: p.updated + 'T12:00:00+09:00', image: [`${SITE}/og/${p.slug}.jpg`],
     author: { '@type': 'Organization', name: '몽글테스트', url: SITE + '/' }, publisher: { '@type': 'Organization', name: '몽글테스트', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icons/icon-512.png' } },
-  }, crumbs([['몽글테스트', '/'], [catOf[p.cat].n, '/post/#' + p.cat], [p.short, p.f]])];
+  }, crumbs([['몽글테스트', '/'], [catOf[p.cat].n, `/board/${p.cat}.html`], [p.short, p.f]])];
   return `${head({ title: p.title + ' | 몽글테스트', desc: p.desc, path: p.f, img: p.slug, type: 'article', ld })}
 <body class="blog" data-short="${esc(p.short)}">
 ${top(p.cat)}
 <main>
 <article class="b-post">
 <header>
-<p class="b-crumb"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/post/#${p.cat}">${catOf[p.cat].n}</a></p>
+<p class="b-crumb"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/board/${p.cat}.html">${catOf[p.cat].n}</a></p>
 <h1>${esc(p.h1)}</h1>
 <p class="b-meta"><time datetime="${p.date}">${kdate(p.date)}</time> · 몽글테스트${p.updated !== p.date ? ` · ${kdate(p.updated)}에 고침` : ''}</p>
 </header>
@@ -168,37 +172,30 @@ for (const p of posts) {
 
 /* ───────── 홈 ───────── */
 const lead = (S.top.find((t) => t.until >= TODAY && post(t.slug)) || {}).slug, hero = post(lead) || posts.find((p) => !S.top.some((t) => t.slug === p.slug)) || posts[0]; // 정해 둔 글이 모두 지났으면 때가 지난 글은 빼고 새 글로
-const list = posts.filter((p) => p !== hero), N = 3;
+const list = posts.filter((p) => p !== hero);
 const up = DATES.filter((x) => x.d >= TODAY).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 9);
-const HD = { title: '몽글테스트 - 생활 정보 블로그와 1분 심리테스트 모음', desc: '제야의 종 시간, 2027년 달라지는 제도, 공휴일과 나이표처럼 요즘 많이 찾는 정보를 공식 발표로 확인해 정리해요. 읽다가 심심하면 1분 테스트와 두뇌 게임도 해 보세요.' };
+const HD = { title: '몽글테스트 - 생활 정보 블로그와 1분 심리테스트 모음', desc: '세금과 제도, 설 기차표, 공휴일과 음력 달력처럼 요즘 많이 찾는 생활 정보를 공식 발표로 확인해 게시판별로 정리해요. 심심할 때 하는 무료 테스트와 게임, 운세도 있어요.' };
 out['index.html'] = `${head({ ...HD, path: '/', img: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: '몽글테스트', alternateName: ['몽글 테스트', 'mongletest'], url: SITE + '/', inLanguage: 'ko' }], extra: `<script>if(/^#(cute|mind|fortune|game)$/.test(location.hash))location.replace('/play.html'+location.hash)</script>\n` })}
 <body class="blog">
 ${top('home')}
 <main class="b-wrap">
-<h1 class="b-tag">필요한 건 짧게 확인하고,<br>심심하면 한 판 하고 가세요</h1>
-<ul class="b-up" aria-label="다가오는 날">${up.map((x) => { const p = post(x.to); if (!p) { bad(`dates.json: 없는 글이에요 (${x.to})`); return ''; } return `<li data-d="${x.d}"><a href="${p.f}"><b></b><span>${x.n}</span><small>${mdw(x.d)}</small></a></li>`; }).join('')}</ul>
-<div class="b-cols">
-<div class="b-m1">
-<a class="b-hero" href="${hero.f}" style="--c:${hero.color}">${icon(hero.icon)}<span class="k">지금 필요한 글</span><h2>${esc(hero.title)}</h2><p>${esc(hero.desc)}</p></a>
-<div class="b-hd"><h2>새로 올라온 글</h2><a href="/post/">전체 보기</a></div>
-<div class="b-chips" role="group" aria-label="주제 고르기" hidden><button type="button" data-cat="" aria-pressed="true">전체</button>${S.cats.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="false">${c.n}</button>`).join('')}</div>
-<ul class="b-list">${list.slice(0, N).map(li).join('')}</ul>
+<section class="b-hi"><h1>생활 정보 보고,<br>심심하면 테스트 한 판!</h1><p>세금·명절·달력 정보와 무료 테스트를 모아 둔 곳이에요. 보고 싶은 게시판을 눌러 주세요.</p></section>
+<nav class="b-menu" aria-label="게시판 고르기">${BOARDS.map((b) => `<a href="${b.f}" style="--c:${b.c}">${icon(b.i)}<b>${b.n}</b><small>${b.s}</small></a>`).join('')}</nav>
+<a class="b-now" href="${hero.f}" style="--c:${hero.color}"><span class="ic" aria-hidden="true">${icon(hero.icon)}</span><span><small>지금 필요한 글</small><b>${esc(hero.title)}</b></span></a>
+<div class="b-bds">
+${BOARDS.filter((b) => catOf[b.id]).map((b) => `<section class="b-bd">${bhead(b)}<ul class="b-rows">${posts.filter((p) => p.cat === b.id).sort((a, c) => (c === hero) - (a === hero)).slice(0, 6).map(row).join('')}</ul></section>`).join('\n')}
+<section class="b-bd"><div class="b-bh"><span class="ic" style="--c:#d6336c" aria-hidden="true">${icon('bell')}</span><h2>다가오는 날</h2></div><ul class="b-up b-rows">${up.map((x) => { const p = post(x.to); if (!p) { bad(`dates.json: 없는 글이에요 (${x.to})`); return ''; } return `<li data-d="${x.d}"><a href="${p.f}"><b></b><span>${x.n}</span><small>${mdw(x.d)}</small></a></li>`; }).join('')}</ul></section>
 </div>
-<aside class="b-side" aria-label="심심할 때">
-${widget(S.homePlay, '심심할 때, 1분 테스트')}
-<ul class="b-mini">${mini('word.html', '유사도 힌트로 비밀 단어 맞히기')}${mini('sudoku.html', '모두 같은 문제, 누가 빠를까')}<li><a href="/card.html"><span class="ic" id="mcav" style="--c:var(--soft)"></span><span><b id="mct">내 몽글 카드</b><small id="mcp">해 본 결과를 모으고 캐릭터를 꾸며요</small></span><i aria-hidden="true">›</i></a></li><li><button type="button" data-app><span class="ic"><img src="/icons/icon-192.png" alt="" width="48" height="48"></span><span><b>앱처럼 설치하기</b><small>무료, 홈 화면에서 바로 열려요</small></span><i aria-hidden="true">›</i></button></li></ul>
-</aside>
-<div class="b-m2">
-<ul class="b-list">${list.slice(N, 14).map(li).join('')}</ul>
-<p class="b-none" hidden>이 주제의 글은 곧 올라와요.</p>
-<div class="b-hd"><h2>심심할 때 하는 것</h2><a href="/play.html">${PLAY.length}개 모두 보기</a></div>
-<ul class="b-tiles">${['animal.html', 'love.html', 'mbti-quick.html', 'newyear.html'].map(play).map(tile).join('')}</ul>
+<section class="b-bd b-wide">${bhead(BOARDS.find((b) => b.id === 'test'))}<ul class="b-tiles">${[...new Set([S.homePlay, 'memory.html', 'animal.html', 'travel.html', 'mbti-quick.html'])].slice(0, 4).map(play).map(tile).join('')}</ul></section>
+<div class="b-bds">
+<section class="b-bd">${bhead(BOARDS.find((b) => b.id === 'game'))}<ul class="b-mini">${mini('word.html', '비밀 단어 맞히기, 매일 새 문제')}${mini('sudoku.html', '숫자 퍼즐, 매일 새 문제')}</ul></section>
+<section class="b-bd">${bhead(BOARDS.find((b) => b.id === 'fortune'))}<ul class="b-mini">${mini('newyear.html', '띠별 운세와 나의 2027년')}${mini('namefit.html', '획수로 보는 두 사람 궁합')}</ul></section>
 </div>
-</div>
-<div class="ad"></div>
+<ul class="b-mini b-two"><li><a href="/card.html"><span class="ic" id="mcav" style="--c:var(--soft)"></span><span><b id="mct">내 몽글 카드</b><small id="mcp">해 본 결과를 모으고 캐릭터를 꾸며요</small></span><i aria-hidden="true">›</i></a></li><li><button type="button" data-app><span class="ic"><img src="/icons/icon-192.png" alt="" width="48" height="48"></span><span><b>앱처럼 설치하기</b><small>무료, 홈 화면에서 바로 열려요</small></span><i aria-hidden="true">›</i></button></li></ul>
 <section class="b-about"><h2>몽글테스트는요</h2>
 <p>요즘 많이 찾는 생활 정보를 짧게 정리해요. 날짜, 금액, 제도처럼 틀리면 곤란한 내용은 정부와 기관의 발표를 확인하고, 글 끝에 출처와 확인한 날짜를 적어 둬요. 틀린 곳을 발견하면 <a href="/contact.html">쪽지</a>로 알려 주세요. 확인해서 고칠게요.</p>
 <p>읽다가 심심하면 1분 테스트와 두뇌 게임을 해 보세요. 회원가입 없이 모두 무료예요. 테스트 결과는 재미로 보는 것이고 심리학적 진단이 아니에요.</p>
+<div class="ad"></div>
 <p class="vc" id="vc" hidden style="justify-content:flex-start"><i aria-hidden="true"></i><span>오늘 <b data-t>0</b>명 방문 · 누적 <b data-a>0</b>번 이용</span></p>
 </section>
 </main>
@@ -215,7 +212,7 @@ out['post/index.html'] = `${head({ title: '글 전체 보기 - 생활 정보, �
 ${top('list')}
 <main class="b-wrap">
 <h1 class="b-tag">글 전체 보기</h1>
-<div class="b-chips">${S.cats.map((c) => `<a href="#${c.id}">${c.n}</a>`).join('')}</div>
+<div class="b-chips">${S.cats.map((c) => `<a href="/board/${c.id}.html">${c.n}</a>`).join('')}</div>
 ${S.cats.map((c) => { const l = posts.filter((p) => p.cat === c.id); return l.length ? `<section class="b-grp" id="${c.id}"><div class="b-hd"><h2>${c.n}</h2><p>${c.d}</p></div><ul class="b-list">${l.map(li).join('')}</ul></section>` : ''; }).join('\n')}
 </main>
 ${foot}
@@ -223,6 +220,26 @@ ${JS}
 </body>
 </html>
 `;
+
+/* ───────── 게시판 (board/*.html) ───────── */
+const board = (b, body, title, desc) => `${head({ title: title + ' | 몽글테스트', desc, path: b.f, img: catOf[b.id] ? 'home' : 'play', ld: [crumbs([['몽글테스트', '/'], [b.n, b.f]])] })}
+<body class="blog">
+${top(b.id)}
+<main class="b-wrap">
+<section class="b-bt" style="--c:${b.c}"><span aria-hidden="true">${icon(b.i)}</span><div><h1>${b.n}</h1><p>${b.d}</p></div></section>
+${body}
+</main>
+${foot}
+${JS}
+</body>
+</html>
+`;
+for (const b of BOARDS) {
+  if (!b.f.startsWith('/board/')) continue;
+  const c = catOf[b.id] || b, l = posts.filter((p) => p.cat === b.id).sort((x, y) => (y === hero) - (x === hero)), t = PLAY.filter((x) => x.cat === b.id);
+  const rest = `<section class="b-bd b-wide">${bhead(BOARDS.find((x) => x.id === 'test'))}<ul class="b-tiles">${[S.homePlay, 'memory.html', 'animal.html', 'travel.html'].map(play).map(tile).join('')}</ul></section>`;
+  out[b.f.slice(1)] = board(b, catOf[b.id] ? `<ul class="b-list b-one">${l.map(li).join('')}</ul>\n${rest}` : `<ul class="b-tiles">${t.map(tile).join('')}</ul>\n${b.about || ''}\n${rest}`, c.title, c.desc);
+}
 
 /* ───────── 사이트 소개 (_blog/about.html) ───────── */
 {
@@ -242,10 +259,10 @@ ${JS}
 
 /* ───────── 심심할 때 ───────── */
 const G = [
-  ['game', '오늘의 두뇌 게임', '매일 0시에 새 문제가 나오고, 같은 문제로 순위를 겨뤄요'],
   ['cute', '1분 테스트', '질문 10개면 끝나요. 친구 결과랑 비교하면 더 재밌어요'],
   ['mind', '성격 검사', '조금 더 진지하게 나를 알아보고 싶을 때'],
   ['fortune', '사주·운세·궁합', '태어난 날과 이름으로 재미로 보는 풀이'],
+  ['game', '오늘의 두뇌 게임', '매일 0시에 새 문제가 나오고, 같은 문제로 순위를 겨뤄요'],
   ['make', '만들고 꾸미기', '내 이야기로 카드와 빙고판을 만들어요'],
 ];
 const FLAG = ['animal.html', 'love.html', 'dessert.html', 'travel.html'];
@@ -253,9 +270,9 @@ const order = (id) => { const l = PLAY.filter((t) => t.cat === id); if (id !== '
 for (const t of PLAY) if (!G.some((g) => g[0] === t.cat)) bad(`play.json: cat 이 이상해요 (${t.f}: ${t.cat})`);
 out['play.html'] = `${head({ title: '무료 심리테스트 모음 · 심심할 때 1분 테스트와 게임 | 몽글테스트', desc: `심심할 때 바로 할 수 있는 무료 테스트와 게임 ${PLAY.length}개. 1분 심리테스트, 매일 바뀌는 단어 맞히기와 스도쿠, 성격유형 검사, 사주와 이름 궁합까지 로그인 없이 해 보세요.`, path: '/play.html', img: 'play', ld: [crumbs([['몽글테스트', '/'], ['심심할 때', '/play.html']])] })}
 <body class="blog">
-${top('play')}
+${top('test')}
 <main class="b-wrap">
-<section class="b-ph"><div class="fs" aria-hidden="true">${['#9be7c4', '#ffb3c7', '#8fd0ff'].map(blob).join('')}</div><h1>얼마나 심심하세요?</h1><p>시간만 골라 주세요. 딱 그만큼 놀 수 있는 걸 보여 드릴게요. 로그인도 설치도 필요 없어요.</p>
+<section class="b-ph"><div class="fs" aria-hidden="true">${['#9be7c4', '#ffb3c7', '#8fd0ff'].map(blob).join('')}</div><h1>무료 테스트 모음</h1><p>시간만 골라 주세요. 딱 그만큼 할 수 있는 테스트와 게임을 보여 드릴게요. 로그인도 설치도 필요 없어요.</p>
 <div class="r" role="group" aria-label="시간 고르기"><button type="button" data-time="1" aria-pressed="false">1분만</button><button type="button" data-time="5" aria-pressed="false">5분쯤</button><button type="button" data-time="10" aria-pressed="false">10분 넘게</button></div>
 <button type="button" class="any" data-any>아무거나 골라 줘</button></section>
 ${G.map(([id, n, d]) => `<section class="b-grp" id="${id}"><div class="b-hd"><h2>${n}</h2><p>${d}</p></div><ul class="b-tiles">${order(id).map(tile).join('')}</ul></section>`).join('\n')}
@@ -289,6 +306,7 @@ for (const t of PLAY) if (!sm.has(t.f)) sm.set(t.f, t.add);
 sm.set('about.html', sm.get('about.html') || TODAY);
 sm.set('play.html', PLAY.reduce((a, t) => (t.add > a ? t.add : a), '2026-12-27'));
 for (const p of posts) sm.set(p.f.slice(1), p.updated);
+for (const b of BOARDS) if (b.f.startsWith('/board/')) sm.set(b.f.slice(1), posts.filter((p) => p.cat === b.id).reduce((a, p) => (p.updated > a ? p.updated : a), '') || sm.get(b.f.slice(1)) || TODAY);
 for (const k of [...sm.keys()]) if (/^post\/.+/.test(k) && !posts.some((p) => p.f === '/' + k)) sm.delete(k);
 const seq = (k) => (k === '' ? 0 : k === 'post/' ? 1 : k === 'play.html' ? 2 : k.startsWith('post/') ? 3 : 4);
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...sm].map((x, i) => [...x, i]).sort((a, b) => seq(a[0]) - seq(b[0]) || a[2] - b[2]).map(([k, d]) => `  <url><loc>${SITE}/${k}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`;
@@ -310,7 +328,7 @@ for (const [f, s] of Object.entries(out)) {
   const old = existsSync(at(f)) ? read(f) : null;
   if (old === s) continue;
   n++; notes.push((old === null ? '새로 ' : '바뀜 ') + f);
-  if (!CHECK) { if (f.startsWith('post/')) mkdirSync(at('post'), { recursive: true }); writeFileSync(at(f), s); }
+  if (!CHECK) { if (f.includes('/')) mkdirSync(at(f.replace(/\/[^/]*$/, '')), { recursive: true }); writeFileSync(at(f), s); }
 }
 for (const f of existsSync(at('post')) ? readdirSync(at('post')) : []) if (f.endsWith('.html') && !(`post/${f}` in out)) bad(`post/${f}: 원본(_blog/posts)이 없는 글이 남아 있어요`);
 console.log(`${CHECK ? '[검사만] ' : ''}글 ${posts.length}개, 놀거리 ${PLAY.length}개 · 맨 위 글: ${hero.slug} · 파일 ${n}개 ${CHECK ? '바뀔 예정' : '저장'}`);
