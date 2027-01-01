@@ -5,7 +5,7 @@
   {"id": "date", "n": "달력·나이", "d": "공휴일, 연휴, 나이처럼 날짜로 따지는 것"}
  ],
  "top": [
-  {"slug": "bell-2026", "until": "2026-12-31"},
+  {"slug": "seollal-train-ticket", "until": "2027-01-13"},
   {"slug": "2027-changes", "until": "2027-01-03"},
   {"slug": "stock-market-close-2026", "until": "2027-01-04"},
   {"slug": "health-checkup-2027", "until": "2027-01-08"},
