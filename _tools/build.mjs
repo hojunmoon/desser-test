@@ -238,7 +238,7 @@ for (const b of BOARDS) {
   if (!b.f.startsWith('/board/')) continue;
   const c = catOf[b.id] || b, l = posts.filter((p) => p.cat === b.id).sort((x, y) => (y === hero) - (x === hero)), t = PLAY.filter((x) => x.cat === b.id);
   const rest = `<section class="b-bd b-wide">${bhead(BOARDS.find((x) => x.id === 'test'))}<ul class="b-tiles">${[S.homePlay, 'memory.html', 'animal.html', 'travel.html'].map(play).map(tile).join('')}</ul></section>`;
-  out[b.f.slice(1)] = board(b, catOf[b.id] ? `<ul class="b-list b-one">${l.map(li).join('')}</ul>\n${rest}` : `<ul class="b-tiles">${t.map(tile).join('')}</ul>\n${b.about || ''}\n${rest}`, c.title, c.desc);
+  out[b.f.slice(1)] = board(b, catOf[b.id] ? `<ul class="b-list b-one">${l.map(li).join('')}</ul>\n${existsSync(at(`_blog/board-${b.id}.html`)) ? read(`_blog/board-${b.id}.html`).trim() + '\n' : ''}${rest}` : `<ul class="b-tiles">${t.map(tile).join('')}</ul>\n${b.about || ''}\n${rest}`, c.title, c.desc);
 }
 
 /* ───────── 사이트 소개 (_blog/about.html) ───────── */
