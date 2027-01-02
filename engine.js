@@ -23,6 +23,7 @@ const TESTS=[
  {f:'bird.html',n:'나랑 닮은 새는?',c:'#3d9ac4'},
  {f:'memory.html',n:'나랑 닮은 추억의 물건은?',c:'#b4583c'},
  {f:'trainsnack.html',n:'나랑 닮은 기차 간식은?',c:'#4a7c59'},
+ {f:'banchan.html',n:'나랑 닮은 밥반찬은?',c:'#c25a2e'},
  {f:'sunrise.html',n:'2027 새해 첫 해돋이 시간',c:'#f08a4b'},
  {f:'recap.html',n:'2026 나의 한 해 결산 카드',c:'#2d3a8c'},
  {f:'bingo.html',n:'2027 새해 다짐 빙고',c:'#f0605d'},
