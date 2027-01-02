@@ -18,6 +18,6 @@
   {"slug": "car-tax-prepay-2027", "until": "2027-01-13"},
   {"slug": "year-end-tax-2026", "until": "2027-01-31"}
  ],
- "verify": {"google": "", "naver": ""},
+ "verify": {"google": "2zQ6TjszJEySdCAwQg3RwAXLSizLDDkKIkVK0OaS6FM", "naver": ""},
  "homePlay": "banchan.html"
 }
